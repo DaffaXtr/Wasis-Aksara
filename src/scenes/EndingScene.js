@@ -22,7 +22,7 @@ export default class EndingScene extends Phaser.Scene {
 
     this.gameContainer = document.getElementById('wasis-aksara-game')?.parentElement;
     if (this.gameContainer) {
-      this.gameContainer.style.backgroundImage = "linear-gradient(rgba(20,14,8,.6), rgba(20,14,8,.6)), url('/assets/images/Bg_CandiTikusNew.webp')";
+      this.gameContainer.style.backgroundImage = "linear-gradient(rgba(20,14,8,.6), rgba(20,14,8,.6)), url('/assets/images/candi-wringin-lawang.webp')";
       this.gameContainer.style.backgroundSize = 'cover';
       this.gameContainer.style.backgroundPosition = 'center';
     }

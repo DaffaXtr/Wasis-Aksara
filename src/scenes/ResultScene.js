@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import SaveManager from '../managers/SaveManager.js';
 import resultTemplate from '../templates/ResultOverlay.html?raw';
-import { TOTAL_LEVELS, getLevel } from '../data/levelData.js';
+import { TOTAL_LEVELS, getCandi, getLevel } from '../data/levelData.js';
 import { showItemReward } from '../ui/overlayKit.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
@@ -9,7 +9,8 @@ import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
  * ResultScene: Papan skor per level — skor, bintang, rekap jawaban bener, lalu item hadiah.
  * Setelah level terakhir, lanjut ke rekap petualangan (EndingScene), bukan ke peta.
  *
- * Data dari level: { level, score, stars, answers }
+ * Data dari level: { level, score, stars, answers, labels?, theme? }
+ * labels (opsional): judul kolom/hitungan, mis. Level 4 komik { question, answer, correct }.
  * answers: [{ question, playerAnswer, playerImage?, correctAnswer, correct, note? }]
  *   question → teks Latin/biasa, playerAnswer & correctAnswer → teks aksara Jawa,
  *   playerImage → data URL goresan papan tulis (hanya ditampilkan, tidak disimpan).
@@ -32,7 +33,7 @@ export default class ResultScene extends Phaser.Scene {
 
     this.gameContainer = document.getElementById('wasis-aksara-game')?.parentElement;
     if (this.gameContainer) {
-      this.gameContainer.style.backgroundImage = "linear-gradient(rgba(20,18,15,.72), rgba(20,18,15,.72)), url('/assets/images/Bg_CandiTikusNew.webp')";
+      this.gameContainer.style.backgroundImage = `linear-gradient(rgba(20,18,15,.72), rgba(20,18,15,.72)), url('${getCandi(level)?.background || '/assets/images/Bg_CandiTikusNew.webp'}')`;
       this.gameContainer.style.backgroundSize = 'cover';
       this.gameContainer.style.backgroundPosition = 'center';
     }
@@ -41,7 +42,10 @@ export default class ResultScene extends Phaser.Scene {
     if (this.uiContainer) this.uiContainer.innerHTML = resultTemplate;
     const $ = (id) => document.getElementById(id);
 
-    $('result-level').textContent = `Level ${level} · ${levelInfo?.title || ''}`;
+    $('result-level').textContent = `Level ${level} · ${levelInfo?.title || ''}${data.theme ? ` · ${data.theme}` : ''}`;
+    if (data.labels?.question) $('result-col-question').textContent = data.labels.question;
+    if (data.labels?.answer) $('result-col-answer').textContent = data.labels.answer;
+    if (data.labels?.correct) $('result-correct-label').textContent = data.labels.correct;
     $('result-score').textContent = score;
     $('result-stars').innerHTML = [0, 1, 2]
       .map((index) => `<span class="${index < stars ? 'text-majapahit-gold' : 'text-stone-light'}">★</span>`)
