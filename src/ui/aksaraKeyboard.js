@@ -1,7 +1,7 @@
 import { aksaraData } from '../data/aksaraData.js';
 
 /**
- * aksaraKeyboard: Keyboard aksara Jawa di layar (Level 3 & TTS Level 4).
+ * aksaraKeyboard: Keyboard aksara Jawa di layar (Level 3 & komik Level 4).
  * Ketikan disimpan per tombol, sehingga ⌫ menghapus satu ketikan utuh
  * (mis. pasangan = pangkon + aksara dihapus sekaligus).
  *
@@ -41,7 +41,7 @@ const EXTRA_KEYS = [
 
 /**
  * @param {{ onChange?: (value: string) => void }} options
- * @returns {{ element: HTMLElement, readonly value: string, clear(): void, setDisabled(disabled: boolean): void }}
+ * @returns {{ element: HTMLElement, readonly value: string, tokens: string[], clear(): void, setTokens(tokens: string[]): void, setDisabled(disabled: boolean): void }}
  */
 export function createAksaraKeyboard({ onChange = () => {} } = {}) {
   let tokens = [];
@@ -104,6 +104,9 @@ export function createAksaraKeyboard({ onChange = () => {} } = {}) {
   return {
     element: root,
     get value() { return tokens.join(''); },
+    // Ketikan per tombol, untuk menyimpan/memulihkan isi saat berpindah kolom (mis. gelembung komik)
+    get tokens() { return [...tokens]; },
+    setTokens(value) { tokens = [...value]; emit(); },
     clear() { tokens = []; emit(); },
     setDisabled(value) {
       disabled = value;

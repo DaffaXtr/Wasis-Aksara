@@ -28,7 +28,7 @@ export function isSameAksara(answer, key, options) {
 }
 
 /**
- * Memecah teks aksara menjadi kluster yang tampil sebagai satu kesatuan visual (1 kotak TTS),
+ * Memecah teks aksara menjadi kluster yang tampil sebagai satu kesatuan visual (satu suku kata),
  * mis. 'ꦕꦤ꧀ꦢꦶ' → ['ꦕ', 'ꦤ꧀ꦢꦶ'] dan 'ꦥꦠꦶꦂꦠꦤ꧀' → ['ꦥ', 'ꦠꦶꦂ', 'ꦠ', 'ꦤ꧀'].
  * Aksara + pangkon + aksara (pasangan) digabung dalam satu kluster, kecuali dipisah ZWNJ
  * (pangkon yang sengaja ditampilkan, mis. 'ꦠ꧀\u200Cꦤ꧀ꦝꦶ' → ['ꦠ꧀', 'ꦤ꧀ꦝꦶ']).
@@ -56,4 +56,21 @@ export function splitAksara(text = '') {
   }
   if (current) clusters.push(current);
   return clusters;
+}
+
+const isPada = (char) => char >= '\uA9C1' && char <= '\uA9CD';
+
+/**
+ * Pemeriksaan panulisan bebas (mis. gelembung komik Level 4): cukup dawa lan saben sandhangan
+ * utawa pasangan nempel ing aksara (ora ana sandhangan/pangkon ing wiwitan suku kata).
+ * @returns {{ ok: boolean, reason?: string, count: number }}
+ */
+export function checkAksaraWriting(text = '', { minClusters = 3 } = {}) {
+  const clusters = splitAksara(text).filter((cluster) => !isPada(cluster[0]));
+  const count = clusters.length;
+  if (!count) return { ok: false, reason: 'Gelembung iki durung diisi.', count };
+  const loose = clusters.find((cluster) => isMark(cluster[0]) || cluster[0] === PANGKON);
+  if (loose) return { ok: false, reason: 'Sandhangan utawa pangkon kudu diketik sawise aksara.', count };
+  if (count < minClusters) return { ok: false, reason: `Tulisen ukara sing luwih dawa (paling sethithik ${minClusters} aksara).`, count };
+  return { ok: true, count };
 }
