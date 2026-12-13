@@ -107,6 +107,17 @@ class SaveManager {
   }
 
   /**
+   * Menyimpan hasil Evaluasi terakhir (biji 0–100) dan biji terbaik.
+   */
+  recordEvaluation({ score, correct, total }) {
+    const state = this.load();
+    const best = Math.max(state.evaluation?.best || 0, score);
+    state.evaluation = { score, correct, total, best, completedAt: new Date().toISOString() };
+    this.save(state);
+    return state.evaluation;
+  }
+
+  /**
    * Meriset seluruh progres game.
    */
   reset() {

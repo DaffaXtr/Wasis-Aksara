@@ -1,5 +1,8 @@
 import { aksaraData } from '../data/aksaraData.js';
+import { evaluasiData } from '../data/evaluasiData.js';
 import { capaianPembelajaran, materi, pandhuanDolanan, profilPangembang, tujuanPembelajaran } from '../data/menuData.js';
+import SaveManager from '../managers/SaveManager.js';
+import { sfxError, sfxReward, sfxSuccess } from '../utils/sfx.js';
 
 /**
  * menuPanels: Pengisi modal informasi menu utama (#menu-info-modal): CP, TP, Materi, Pandhuan,
@@ -168,12 +171,121 @@ export function renderPandhuan({ body, footer, close }) {
   return { title: 'Pandhuan Dolanan', subtitle: 'Tutorial' };
 }
 
-export function renderEvaluasi({ body }) {
-  body.innerHTML = `
-    <div class="flex h-full flex-col items-center justify-center text-center">
-      <div class="flex h-24 w-24 items-center justify-center rounded-full border-2 border-majapahit-gold bg-stone-dark text-[44px]">📝</div>
-      <h3 class="mt-5 font-cinzel text-[22px] font-bold tracking-wider text-majapahit-cream">Evaluasi Durung Kasedhiya</h3>
-      <p class="mt-2 max-w-[520px] font-poppins text-[14px] leading-relaxed text-stone-soft">Soal evaluasi babagan aksara Jawa lagi disiapake. Sauntara iki, ayo rampungna petualangan ing candi-candi dhisik!</p>
-    </div>`;
+const shuffle = (items) => {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+};
+
+/**
+ * Evaluasi: soal pilihan ganda siji-siji, umpan balik saben soal, banjur biji pungkasan
+ * (disimpen ing SaveManager, bisa dibaleni).
+ */
+export function renderEvaluasi({ body, footer, close }) {
+  const { questions, passingScore } = evaluasiData;
+  const OPTION = 'flex w-full cursor-pointer items-center gap-4 rounded-xl border-2 border-majapahit-dark-gold/60 bg-[#251d16] px-4 text-left transition hover:border-majapahit-gold hover:bg-stone-light/30 disabled:cursor-default';
+  let quiz;
+
+  const showIntro = () => {
+    const last = SaveManager.load().evaluation;
+    footer.classList.replace('flex', 'hidden');
+    body.innerHTML = `
+      <div class="flex h-full flex-col items-center justify-center text-center">
+        <div class="flex h-24 w-24 items-center justify-center rounded-full border-2 border-majapahit-gold bg-stone-dark text-[44px]">📝</div>
+        <h3 class="mt-5 font-cinzel text-[22px] font-bold tracking-wider text-majapahit-cream">Uji Kawasisan Aksara Jawa</h3>
+        <p class="mt-2 max-w-[560px] font-poppins text-[14px] leading-relaxed text-stone-soft">Ana ${questions.length} pitakon babagan aksara Jawa lan sejarah candi ing petualangan Baskara. Pilihen wangsulan sing paling trep.</p>
+        ${last ? `<p class="mt-3 font-poppins text-[12px] text-majapahit-light-gold/80">Biji pungkasan: <b>${last.score}</b> (${last.correct} / ${last.total} bener)</p>` : ''}
+        <button data-slot="start" class="kenney-button mt-6 h-12 w-[220px] cursor-pointer font-poppins text-[13px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">${last ? 'Baleni Evaluasi' : 'Wiwiti Evaluasi'}</button>
+      </div>`;
+    body.querySelector('[data-slot="start"]').onclick = start;
+  };
+
+  const start = () => {
+    quiz = { index: 0, correct: 0, order: shuffle(questions.map((_, index) => index)) };
+    footer.innerHTML = `
+      <span data-slot="progress" class="font-poppins text-[12px] font-bold text-majapahit-light-gold"></span>
+      <button data-slot="next" class="kenney-button h-11 w-[180px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"></button>`;
+    footer.classList.replace('hidden', 'flex');
+    footer.querySelector('[data-slot="next"]').onclick = next;
+    showQuestion();
+  };
+
+  const showQuestion = () => {
+    const item = questions[quiz.order[quiz.index]];
+    const options = shuffle(item.options.map((text, index) => ({ text, correct: index === item.answer })));
+    footer.querySelector('[data-slot="progress"]').textContent = `Pitakon ${quiz.index + 1} / ${questions.length} · Bener ${quiz.correct}`;
+    const nextButton = footer.querySelector('[data-slot="next"]');
+    nextButton.disabled = true;
+    nextButton.textContent = quiz.index === questions.length - 1 ? 'Delengen Biji' : 'Sabanjure ›';
+    body.innerHTML = `
+      <div class="flex h-full flex-col">
+        <p class="font-poppins text-[16px] font-semibold leading-relaxed text-majapahit-cream">${escapeHtml(item.question)}</p>
+        <div data-slot="options" class="mt-4 grid grid-cols-2 gap-3"></div>
+        <p data-slot="explain" class="mt-4 hidden rounded-lg border px-4 py-2.5 font-poppins text-[13px] leading-relaxed"></p>
+      </div>`;
+    const list = body.querySelector('[data-slot="options"]');
+    options.forEach((option, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `${OPTION} ${item.aksara ? 'min-h-[84px]' : 'min-h-[64px]'}`;
+      button.innerHTML = `<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-majapahit-gold font-cinzel text-[14px] font-bold text-majapahit-light-gold">${'ABCD'[index]}</span><span class="${item.aksara ? 'whitespace-nowrap pb-5 pt-2 font-local-javanese text-[28px] leading-none' : 'font-poppins text-[14px] font-semibold'} text-stone-soft"></span>`;
+      button.lastElementChild.textContent = option.text;
+      button.dataset.correct = String(option.correct);
+      button.onclick = () => choose(button, option, list, item);
+      list.appendChild(button);
+    });
+  };
+
+  const choose = (button, option, list, item) => {
+    [...list.children].forEach((child) => {
+      child.disabled = true;
+      child.classList.remove('hover:border-majapahit-gold', 'hover:bg-stone-light/30');
+      // Pilihan sing bener tansah ditandhani ijo; pilihan pemain sing salah abang
+      if (child.dataset.correct === 'true') child.classList.add('border-state-success!', 'bg-state-success/15');
+      else if (child === button) child.classList.add('border-state-error!', 'bg-state-error/15');
+    });
+    if (option.correct) quiz.correct += 1;
+    (option.correct ? sfxSuccess : sfxError)();
+    const explain = body.querySelector('[data-slot="explain"]');
+    explain.textContent = `${option.correct ? 'Wangsulanmu Bener!' : 'Wangsulanmu Salah.'} ${item.explanation}`;
+    explain.classList.remove('hidden');
+    explain.classList.add(option.correct ? 'border-state-success/50' : 'border-state-error/50', option.correct ? 'text-[#bfe3bf]' : 'text-[#f0b5ad]');
+    footer.querySelector('[data-slot="progress"]').textContent = `Pitakon ${quiz.index + 1} / ${questions.length} · Bener ${quiz.correct}`;
+    footer.querySelector('[data-slot="next"]').disabled = false;
+  };
+
+  const next = () => {
+    if (quiz.index < questions.length - 1) {
+      quiz.index += 1;
+      showQuestion();
+      return;
+    }
+    showResult();
+  };
+
+  const showResult = () => {
+    const total = questions.length;
+    const score = Math.round((quiz.correct / total) * 100);
+    SaveManager.recordEvaluation({ score, correct: quiz.correct, total });
+    const passed = score >= passingScore;
+    sfxReward();
+    body.innerHTML = `
+      <div class="flex h-full flex-col items-center justify-center text-center">
+        <p class="font-poppins text-[11px] font-bold uppercase tracking-widest text-majapahit-light-gold/80">Biji Evaluasi</p>
+        <p class="mt-1 font-cinzel text-[72px] font-bold leading-none ${passed ? 'text-majapahit-light-gold' : 'text-[#f0b5ad]'}">${score}</p>
+        <p class="mt-2 font-poppins text-[14px] text-stone-soft">${quiz.correct} saka ${total} wangsulan bener</p>
+        <p class="mt-4 max-w-[520px] font-poppins text-[14px] leading-relaxed text-majapahit-cream">${passed ? 'Apik banget! Kowe wis wasis ing aksara Jawa lan sejarah candi-candi Trowulan.' : 'Isih kudu sinau maneh. Bukaken Materi lan Kamus Aksara, banjur baleni evaluasi iki.'}</p>
+      </div>`;
+    footer.innerHTML = `
+      <button data-slot="close" class="wa-util h-10 w-[140px] cursor-pointer">Tutup</button>
+      <button data-slot="retry" class="kenney-button h-11 w-[200px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">↺ Baleni</button>`;
+    footer.querySelector('[data-slot="close"]').onclick = close;
+    footer.querySelector('[data-slot="retry"]').onclick = start;
+  };
+
+  showIntro();
   return { title: 'Evaluasi', subtitle: 'Uji Kawasisan' };
 }
