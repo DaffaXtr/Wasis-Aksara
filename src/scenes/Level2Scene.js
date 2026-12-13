@@ -4,7 +4,7 @@ import ScoreManager from '../managers/ScoreManager.js';
 import { level2Data } from '../data/level2Data.js';
 import { getCandi } from '../data/levelData.js';
 import level2Template from '../templates/Level2Overlay.html?raw';
-import { addAudioToggle, confirmLeaveLevel, fitText, showFeedback, showGuide, showHistoryPopup } from '../ui/overlayKit.js';
+import { addAudioToggle, addSkipButton, confirmLeaveLevel, fitText, showFeedback, showGuide, showHistoryPopup } from '../ui/overlayKit.js';
 import { isSameAksara } from '../utils/aksara.js';
 import { sfxOpen, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
@@ -73,6 +73,7 @@ export default class Level2Scene extends Phaser.Scene {
     this.els['l2-btn-check'].onclick = () => this.checkAnswer();
     this.els['l2-btn-exit'].onclick = () => this.leaveToMap();
     addAudioToggle(this.els['l2-btn-exit']);
+    addSkipButton(this.els['l2-btn-exit'], () => this.skip());
     this.boundElements = Object.values(this.els);
   }
 
@@ -90,10 +91,16 @@ export default class Level2Scene extends Phaser.Scene {
     this.els['l2-chest-glow'].classList.replace('opacity-0', 'opacity-100');
     this.els['l2-chest-hint'].classList.add('invisible');
     sfxOpen();
-    this.time.delayedCall(1000, () => this.showModal(this.els['l2-command']));
+    this.time.delayedCall(1000, () => {
+      if (this.state.phase !== 'opening') return;
+      this.state.phase = 'command';
+      this.showModal(this.els['l2-command']);
+    });
   }
 
   showScroll() {
+    if (this.state.phase !== 'command') return;
+    this.state.phase = 'to-scroll';
     this.hideModal(this.els['l2-command']);
     this.time.delayedCall(320, () => {
       this.state.phase = 'scroll';
@@ -256,6 +263,28 @@ export default class Level2Scene extends Phaser.Scene {
     const empty = !this.state.placed || this.state.busy;
     this.els['l2-btn-check'].disabled = empty;
     this.els['l2-btn-reset'].disabled = empty;
+  }
+
+  /** Uji coba: lompat tahap (kothak → perintah → gulungan → papan) utawa lewati ukara (dicathet salah). */
+  skip() {
+    const { phase } = this.state;
+    if (phase === 'chest') { this.openChest(); return; }
+    if (phase === 'command') { this.showScroll(); return; }
+    if (phase === 'scroll') { this.startPuzzle(); return; }
+    if (phase !== 'puzzle' || this.state.busy) return;
+    this.state.busy = true;
+    this.endDrag();
+    const sentence = SENTENCES[this.state.index];
+    this.answers.push({
+      question: `${sentence.latin[0]}____${sentence.latin[1]} (${sentence.latinAnswer})`,
+      playerAnswer: '',
+      correctAnswer: sentence.answer,
+      correct: false,
+      note: 'Dilewati'
+    });
+    this.updateHud();
+    if (this.state.index < SENTENCES.length - 1) this.showSentence(this.state.index + 1);
+    else this.finishLevel();
   }
 
   async checkAnswer() {
