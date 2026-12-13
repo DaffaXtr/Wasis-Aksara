@@ -3,7 +3,7 @@ import AudioManager from '../managers/AudioManager.js';
 import mainMenuTemplate from '../templates/MainMenuOverlay.html?raw';
 import SaveManager from '../managers/SaveManager.js';
 import { levelData } from '../data/levelData.js';
-import { renderCP, renderEvaluasi, renderMateri, renderPandhuan, renderProfil, renderTP } from '../ui/menuPanels.js';
+import { renderCP, renderEvaluasi, renderKamus, renderMateri, renderPandhuan, renderProfil, renderTP } from '../ui/menuPanels.js';
 import { showConfirm } from '../ui/overlayKit.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
@@ -21,7 +21,7 @@ export default class MainMenuScene extends Phaser.Scene {
     // 0. FADE IN MAIN CAMERA & FULLSCREEN CURTAIN
     fadeTransitionIn(this, 500);
 
-    // Inject Main Menu & Kamus HTML template
+    // Inject Main Menu HTML template
     const uiContainer = document.getElementById('ui-overlay-container');
     if (uiContainer) {
       uiContainer.innerHTML = mainMenuTemplate;
@@ -133,7 +133,7 @@ export default class MainMenuScene extends Phaser.Scene {
       });
     };
 
-    // Modal helper: Kamus & modal informasi memakai pola buka/tutup yang sama
+    // Modal informasi: buka/tutup dengan transisi opacity
     const openModal = (modal) => {
       if (!modal) return;
       modal.classList.remove('hidden');
@@ -149,13 +149,12 @@ export default class MainMenuScene extends Phaser.Scene {
       });
     };
 
-    const kamusModal = document.getElementById('kamus-modal');
     const infoModal = document.getElementById('menu-info-modal');
     const infoBody = document.getElementById('menu-info-body');
     const infoFooter = document.getElementById('menu-info-footer');
     const closeInfo = () => closeModal(infoModal);
 
-    // Membuka modal informasi dengan isi dari menuPanels (CP, TP, Profil, Materi, Pandhuan, Evaluasi)
+    // Membuka modal informasi dengan isi dari menuPanels (CP, TP, Materi, Pandhuan, Evaluasi, Profil, Kamus)
     const openInfo = (renderPanel) => {
       infoBody.innerHTML = '';
       infoBody.scrollTop = 0;
@@ -190,7 +189,7 @@ export default class MainMenuScene extends Phaser.Scene {
       'menu-btn-evaluasi': () => openInfo(renderEvaluasi),
       'nav-btn-cp': () => openInfo(renderCP),
       'nav-btn-tp': () => openInfo(renderTP),
-      'nav-btn-kamus': () => openModal(kamusModal),
+      'nav-btn-kamus': () => openInfo(renderKamus),
       'nav-btn-profil': () => openInfo(renderProfil),
       'quick-btn-pandhuan': () => openInfo(renderPandhuan),
       'quick-btn-audio': () => updateAudioIcon(AudioManager.toggleMute()),
@@ -205,7 +204,6 @@ export default class MainMenuScene extends Phaser.Scene {
         SaveManager.reset();
         this.scene.restart();
       },
-      'kamus-btn-close': () => closeModal(kamusModal),
       'menu-info-close': closeInfo
     };
     Object.entries(actions).forEach(([id, action]) => {
