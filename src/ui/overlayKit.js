@@ -299,6 +299,24 @@ export async function showGuide(level, { finishLabel = 'Miwiti Misi' } = {}) {
 }
 
 /**
+ * Mengecilkan ukuran huruf teks satu baris (mis. ukara aksara panjang) sampai muat di wadahnya.
+ * @param {HTMLElement} element - teks berkelas whitespace-nowrap
+ * @param {number} maxSize - ukuran huruf awal (px)
+ * @param {number} minSize - ukuran huruf terkecil (px)
+ */
+export function fitText(element, maxSize, minSize = 18) {
+  const container = element.parentElement;
+  const style = getComputedStyle(container);
+  const available = container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  let size = maxSize;
+  element.style.fontSize = `${size}px`;
+  while (element.scrollWidth > available && size > minSize) {
+    size -= 2;
+    element.style.fontSize = `${size}px`;
+  }
+}
+
+/**
  * Umpan balik setelah pemain menjawab: "Wangsulanmu Bener" / "Wangsulanmu Salah".
  * Tampil sebentar lalu hilang sendiri.
  */
