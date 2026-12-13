@@ -1,5 +1,6 @@
 import AudioManager from '../managers/AudioManager.js';
 import { getCandi, getLevel } from '../data/levelData.js';
+import { SKIP_BUTTON } from '../config/devConfig.js';
 import { sfxError, sfxOpen, sfxReward, sfxSuccess } from '../utils/sfx.js';
 
 /**
@@ -475,6 +476,32 @@ export function addAudioToggle(exitButton) {
   };
   render();
   exitButton.before(button);
+}
+
+/**
+ * Tombol "Lewati" (uji coba): melayang di tengah atas, di atas modal perintah level, dan
+ * tampil bareng HUD. Hanya ada bila SKIP_BUTTON di devConfig bernilai true.
+ * @param {HTMLElement} exitButton - tombol keluar HUD (dipakai mencari HUD dan root overlay)
+ * @param {() => void} onSkip - lompat ke soal/tahap berikutnya
+ */
+export function addSkipButton(exitButton, onSkip) {
+  if (!SKIP_BUTTON || !exitButton) return;
+  const hud = exitButton.closest('[id$="-hud"]');
+  const root = hud?.parentElement;
+  if (!root) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'absolute left-1/2 top-[22px] flex h-10 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-state-warning bg-stone-dark/90 px-4 font-poppins text-[11px] font-bold uppercase tracking-wider text-[#f3c58a] shadow-lg transition hover:bg-stone-light active:scale-95';
+  button.title = 'Lewati soal (mode uji coba)';
+  button.innerHTML = 'Lewati <span class="text-[14px] leading-none">⏭</span>';
+  // Gaya inline supaya selalu di atas modal level (z-50) lan bisa diklik walau root overlay pointer-events: none.
+  button.style.zIndex = '60';
+  button.style.pointerEvents = 'auto';
+  button.onclick = onSkip;
+  const sync = () => button.classList.toggle('hidden', hud.classList.contains('opacity-0'));
+  sync();
+  new MutationObserver(sync).observe(hud, { attributes: true, attributeFilter: ['class'] });
+  root.appendChild(button);
 }
 
 /**
