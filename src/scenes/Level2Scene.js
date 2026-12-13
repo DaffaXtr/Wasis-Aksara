@@ -2,8 +2,9 @@ import Phaser from 'phaser';
 import SaveManager from '../managers/SaveManager.js';
 import ScoreManager from '../managers/ScoreManager.js';
 import { level2Data } from '../data/level2Data.js';
+import { getCandi } from '../data/levelData.js';
 import level2Template from '../templates/Level2Overlay.html?raw';
-import { addAudioToggle, confirmLeaveLevel, showFeedback, showHistoryPopup } from '../ui/overlayKit.js';
+import { addAudioToggle, confirmLeaveLevel, fitText, showFeedback, showGuide, showHistoryPopup } from '../ui/overlayKit.js';
 import { isSameAksara } from '../utils/aksara.js';
 import { sfxOpen, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
@@ -13,7 +14,7 @@ const DRAG_THRESHOLD = 6;
 
 /**
  * Level2Scene: "Ndandani Prasasti Kuno".
- * Alur: sejarah candi → kothak prasasti dibukak → perintah → gulungan 5 ukara rumpang
+ * Alur: sejarah Candi Brahu (3D/AR) → Ki Pandhu → kothak prasasti dibukak → perintah → gulungan 10 ukara rumpang
  *       → ukara siji-siji: seret (utawa klik) aksara menyang papan kosong → Priksa → papan skor.
  */
 export default class Level2Scene extends Phaser.Scene {
@@ -35,7 +36,7 @@ export default class Level2Scene extends Phaser.Scene {
 
     this.gameContainer = document.getElementById('wasis-aksara-game')?.parentElement;
     if (this.gameContainer) {
-      this.gameContainer.style.backgroundImage = "linear-gradient(rgba(20,14,8,.45), rgba(20,14,8,.45)), url('/assets/images/Bg_CandiTikusNew.webp')";
+      this.gameContainer.style.backgroundImage = `linear-gradient(rgba(20,14,8,.5), rgba(20,14,8,.5)), url('${getCandi(2).background}')`;
       this.gameContainer.style.backgroundSize = 'cover';
       this.gameContainer.style.backgroundPosition = 'center';
     }
@@ -56,6 +57,8 @@ export default class Level2Scene extends Phaser.Scene {
     this.time.delayedCall(150, () => this.els['l2-hud'].classList.replace('opacity-0', 'opacity-100'));
     this.time.delayedCall(400, async () => {
       await showHistoryPopup(2);
+      if (!this.sys.isActive()) return;
+      await showGuide(2);
       if (this.sys.isActive()) this.showChest();
     });
     this.time.addEvent({ delay: 1000, loop: true, callback: () => this.updateTime() });
@@ -99,16 +102,16 @@ export default class Level2Scene extends Phaser.Scene {
     });
   }
 
-  /** Gulungan berisi kelima ukara rumpang (aksara + Latin) sebagai gambaran awal. */
+  /** Gulungan berisi kabeh ukara rumpang (aksara + Latin) sebagai gambaran awal. */
   buildScrollList() {
     SENTENCES.forEach((sentence, index) => {
       const item = document.createElement('li');
       item.className = 'flex items-center gap-4 border-b border-[#b9975a]/50 pb-2 last:border-0';
       item.innerHTML = `
-        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#6b4a22] font-cinzel text-[14px] font-bold text-[#4a2f14]">${index + 1}</span>
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#6b4a22] font-cinzel text-[13px] font-bold text-[#4a2f14]">${index + 1}</span>
         <div class="flex flex-col">
-          <p class="whitespace-nowrap font-local-javanese pb-3 pt-1 text-[26px] leading-none text-[#3a2410]" data-slot="aksara"></p>
-          <p class="font-poppins text-[12px] font-semibold text-[#6b4a22]" data-slot="latin"></p>
+          <p class="whitespace-nowrap font-local-javanese pb-3 pt-1 text-[22px] leading-none text-[#3a2410]" data-slot="aksara"></p>
+          <p class="font-poppins text-[11.5px] font-semibold text-[#6b4a22]" data-slot="latin"></p>
         </div>`;
       const aksara = item.querySelector('[data-slot="aksara"]');
       aksara.append(sentence.before, this.blankBox('mx-2 inline-block h-8 w-20 rounded-md border-2 border-dashed border-[#8b6a2b] align-middle'), sentence.after);
@@ -149,6 +152,7 @@ export default class Level2Scene extends Phaser.Scene {
     this.slot.className = 'l2-slot';
     this.slot.onclick = () => this.clearSlot();
     this.els['l2-sentence'].replaceChildren(sentence.before, this.slot, sentence.after);
+    fitText(this.els['l2-sentence'], 42, 24);
 
     const target = document.createElement('span');
     target.className = 'mx-1 rounded-md border-b-2 border-dashed border-[#2c2924] bg-[#2c2924]/10 px-2';
@@ -234,6 +238,7 @@ export default class Level2Scene extends Phaser.Scene {
     tile.classList.add('is-used');
     this.slot.textContent = tile.dataset.value;
     this.slot.classList.add('is-filled');
+    fitText(this.els['l2-sentence'], 42, 24);
     sfxWrite();
     this.updateButtons();
   }

@@ -1,9 +1,9 @@
 /**
- * level2Data: Isi Level 2 "Ndandani Prasasti Kuno" (Brief Prototipe).
- * Setiap ukara rumpang: aksara sebelum & sesudah bagian kosong, kunci, dan pengecoh
- * (beda satu sandhangan/pasangan). Bagian kosong selalu di batas tembung yang tidak
- * berubah bentuk karena huruf sebelumnya, sehingga ukara bisa dirender utuh.
- * DRAF SEMENTARA: menunggu soal final dari pengembang materi.
+ * level2Data: Isi Level 2 "Ndandani Prasasti Kuno" — Candi Brahu (Brief Prototipe REVISI).
+ * 10 ukara saka brief. Saben ukara rumpang: aksara sadurunge & sawise papan kosong, kunci, lan
+ * pengecoh (beda sandhangan/pasangan). Papan kosong tansah ana ing wates tembung sing wujude ora
+ * owah amarga aksara ing sacedhake (aksara sadurunge mungkasi swara utawa sandhangan panyigeg),
+ * saengga ukara bisa dirender wutuh. Pasangan ing antarane tembung ana ing njero kunci.
  */
 export const level2Data = {
   command: {
@@ -12,44 +12,84 @@ export const level2Data = {
   },
   sentences: [
     {
-      latin: ['Candi Tikus ana ing ', '.'],
-      latinAnswer: 'Mojokerto',
-      before: 'ꦕꦤ꧀ꦢꦶꦠꦶꦏꦸꦱ꧀ꦲꦤꦲꦶꦁ',
+      latin: ['Candi Brahu ana ing ', '.'],
+      latinAnswer: 'Trowulan',
+      before: 'ꦕꦤ꧀ꦢꦶꦧꦿꦲꦸꦲꦤꦲꦶꦁ',
       after: '꧉',
-      answer: 'ꦩꦺꦴꦗꦺꦴꦏꦼꦂꦠꦺꦴ',
-      distractors: ['ꦩꦗꦏꦂꦠ', 'ꦩꦺꦴꦗꦺꦴꦏꦺꦂꦠꦺꦴ', 'ꦩꦸꦗꦸꦏꦼꦂꦠꦸ']
+      answer: 'ꦠꦿꦺꦴꦮꦸꦭꦤ꧀',
+      distractors: ['ꦠꦺꦴꦮꦸꦭꦤ꧀', 'ꦠꦿꦮꦸꦭꦤ꧀', 'ꦠꦿꦺꦴꦮꦸꦭꦤ']
     },
     {
-      latin: ['Patirtan iki dadi ', ' banyu.'],
-      latinAnswer: 'sumber',
-      before: 'ꦥꦠꦶꦂꦠꦤ꧀ꦲꦶꦏꦶꦢꦢꦶ',
-      after: 'ꦧꦚꦸ꧉',
-      answer: 'ꦱꦸꦩ꧀ꦧꦼꦂ',
-      distractors: ['ꦱꦸꦩꦧꦼꦂ', 'ꦱꦸꦩ꧀ꦧꦺꦂ', 'ꦱꦸꦩ꧀ꦧꦼꦁ']
+      latin: ['Candi Brahu ', ' saka bata.'],
+      latinAnswer: 'digawe',
+      before: 'ꦕꦤ꧀ꦢꦶꦧꦿꦲꦸ',
+      after: 'ꦱꦏꦧꦠ꧉',
+      answer: 'ꦢꦶꦒꦮꦺ',
+      distractors: ['ꦢꦶꦒꦮꦼ', 'ꦢꦒꦮꦺ', 'ꦢꦶꦒꦮꦶ']
     },
     {
-      latin: ['Ing tengah blumbang ana ', ' cilik.'],
+      latin: ['Bata ing ', ' katon abang.'],
       latinAnswer: 'candi',
-      before: 'ꦲꦶꦁꦠꦼꦔꦃꦧ꧀ꦭꦸꦩ꧀ꦧꦁꦲꦤ',
-      after: 'ꦕꦶꦭꦶꦏ꧀꧉',
+      before: 'ꦧꦠꦲꦶꦁ',
+      after: 'ꦏꦠꦺꦴꦤ꧀ꦲꦧꦁ꧉',
       answer: 'ꦕꦤ꧀ꦢꦶ',
       distractors: ['ꦕꦤꦢꦶ', 'ꦕꦤ꧀ꦢꦸ', 'ꦕꦁꦢꦶ']
     },
     {
-      latin: ['Biyen para putri ', ' patirtan.'],
-      latinAnswer: 'adus ing',
-      before: 'ꦧꦶꦪꦺꦤ꧀ꦥꦫꦥꦸꦠꦿꦶ',
-      after: 'ꦥꦠꦶꦂꦠꦤ꧀꧉',
-      answer: 'ꦲꦢꦸꦱ꧀ꦲꦶꦁ',
-      distractors: ['ꦲꦢꦸꦱꦲꦶꦁ', 'ꦲꦢꦸꦱꦶꦁ', 'ꦲꦝꦸꦱ꧀ꦲꦶꦁ']
+      latin: ['Candi Brahu dadi ', '.'],
+      latinAnswer: 'papan wisata',
+      before: 'ꦕꦤ꧀ꦢꦶꦧꦿꦲꦸꦢꦢꦶ',
+      after: '꧉',
+      answer: 'ꦥꦥꦤ꧀ꦮꦶꦱꦠ',
+      distractors: ['ꦥꦥꦤꦮꦶꦱꦠ', 'ꦥꦥꦤ꧀ꦮꦸꦱꦠ', 'ꦥꦥꦤ꧀ꦮꦶꦱꦠꦶ']
     },
     {
-      latin: ['', ' ratu tindak menyang patirtan.'],
-      latinAnswer: 'Kanjeng',
+      latin: ['Akeh wong teka ', ' Candi Brahu.'],
+      latinAnswer: 'menyang',
+      before: 'ꦲꦏꦺꦃꦮꦺꦴꦁꦠꦼꦏ',
+      after: 'ꦕꦤ꧀ꦢꦶꦧꦿꦲꦸ꧉',
+      answer: 'ꦩꦼꦚꦁ',
+      distractors: ['ꦩꦺꦚꦁ', 'ꦩꦼꦤꦪꦁ', 'ꦩꦼꦚꦃ']
+    },
+    {
+      latin: ['', ' sinau sejarah ing Candi Brahu.'],
+      latinAnswer: 'Siswa',
       before: '',
-      after: 'ꦫꦠꦸꦠꦶꦤ꧀ꦢꦏ꧀ꦩꦼꦚꦁꦥꦠꦶꦂꦠꦤ꧀꧉',
-      answer: 'ꦏꦚ꧀ꦗꦼꦁ',
-      distractors: ['ꦏꦤ꧀ꦗꦼꦁ', 'ꦏꦚ꧀ꦗꦺꦁ', 'ꦏꦚ꧀ꦗꦼꦤ꧀']
+      after: 'ꦱꦶꦤꦲꦸꦱꦼꦗꦫꦃꦲꦶꦁꦕꦤ꧀ꦢꦶꦧꦿꦲꦸ꧉',
+      answer: 'ꦱꦶꦱ꧀ꦮ',
+      distractors: ['ꦱꦶꦱꦮ', 'ꦱꦸꦱ꧀ꦮ', 'ꦱꦶꦱ꧀ꦮꦶ']
+    },
+    {
+      latin: ['Candi Brahu kalebu ', '.'],
+      latinAnswer: 'situs sejarah',
+      before: 'ꦕꦤ꧀ꦢꦶꦧꦿꦲꦸꦏꦭꦼꦧꦸ',
+      after: '꧉',
+      answer: 'ꦱꦶꦠꦸꦱ꧀ꦱꦼꦗꦫꦃ',
+      distractors: ['ꦱꦶꦠꦸꦱꦱꦼꦗꦫꦃ', 'ꦱꦶꦠꦸꦱ꧀ꦱꦺꦗꦫꦃ', 'ꦱꦶꦠꦸꦱ꧀ꦱꦼꦗꦫ']
+    },
+    {
+      latin: ['', ' kudu njaga karesikan candi.'],
+      latinAnswer: 'Pengunjung',
+      before: '',
+      after: 'ꦏꦸꦢꦸꦚ꧀ꦗꦒꦏꦫꦼꦱꦶꦏꦤ꧀ꦕꦤ꧀ꦢꦶ꧉',
+      answer: 'ꦥꦼꦔꦸꦚ꧀ꦗꦸꦁ',
+      distractors: ['ꦥꦼꦔꦸꦤ꧀ꦗꦸꦁ', 'ꦥꦺꦔꦸꦚ꧀ꦗꦸꦁ', 'ꦥꦼꦔꦸꦚ꧀ꦗꦸꦤ꧀']
+    },
+    {
+      latin: ['Kita ora kena ', ' candi.'],
+      latinAnswer: 'ngrusak bata',
+      before: 'ꦏꦶꦠꦲꦺꦴꦫꦏꦼꦤ',
+      after: 'ꦕꦤ꧀ꦢꦶ꧉',
+      answer: 'ꦔꦿꦸꦱꦏ꧀ꦧꦠ',
+      distractors: ['ꦔꦿꦸꦱꦏꦧꦠ', 'ꦔꦫꦸꦱꦏ꧀ꦧꦠ', 'ꦔꦿꦸꦱꦏ꧀ꦧꦠꦸ']
+    },
+    {
+      latin: ['Candi Brahu minangka ', '.'],
+      latinAnswer: 'warisan budaya',
+      before: 'ꦕꦤ꧀ꦢꦶꦧꦿꦲꦸꦩꦶꦤꦁꦏ',
+      after: '꧉',
+      answer: 'ꦮꦫꦶꦱꦤ꧀ꦧꦸꦢꦪ',
+      distractors: ['ꦮꦫꦶꦱꦤꦧꦸꦢꦪ', 'ꦮꦫꦶꦱꦤ꧀ꦧꦸꦝꦪ', 'ꦮꦫꦶꦱꦤ꧀ꦧꦸꦢꦶꦪ']
     }
   ],
   scoring: { correct: 100 }
