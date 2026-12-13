@@ -3,8 +3,9 @@ import SaveManager from '../managers/SaveManager.js';
 import ScoreManager from '../managers/ScoreManager.js';
 import HintManager from '../managers/HintManager.js';
 import { level1Data } from '../data/level1Data.js';
+import { getCandi } from '../data/levelData.js';
 import level1Template from '../templates/Level1Overlay.html?raw';
-import { addAudioToggle, confirmLeaveLevel, showFeedback, showHistoryPopup } from '../ui/overlayKit.js';
+import { addAudioToggle, confirmLeaveLevel, showFeedback, showGuide, showHistoryPopup } from '../ui/overlayKit.js';
 import { sfxError, sfxOpen, sfxReward, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
@@ -13,8 +14,9 @@ const MOSS_COLORS = ['#2f4a1f', '#3b5a28', '#4f7a35', '#5f8f3f', '#26401a', '#6d
 
 /**
  * Level1Scene: "Misteri Cathetan Patirtan".
- * Alur: sejarah candi → dialog permukaan → nyilem ke dhasar blumbang → usap lumut ing watu
- *       → nulis 5 tembung ing papan tulis (sepisan kirim, umpan balik saben tembung) → papan skor.
+ * Alur: sejarah candi (3D/AR) → Ki Pandhu nyapa lan nerangake misi → nyilem ke dhasar blumbang
+ *       → usap lumut ing watu → nulis 10 tembung ing papan tulis (sepisan kirim, umpan balik saben
+ *       tembung) → papan skor.
  */
 export default class Level1Scene extends Phaser.Scene {
   constructor() {
@@ -29,7 +31,6 @@ export default class Level1Scene extends Phaser.Scene {
     this.answers = [];
     this.elapsed = 0;
     this.hintInterval = null;
-    this.typewriterInterval = null;
 
     const save = SaveManager.load();
     save.lastActiveScene = 'Level1Scene';
@@ -37,7 +38,7 @@ export default class Level1Scene extends Phaser.Scene {
 
     this.gameContainer = document.getElementById('wasis-aksara-game')?.parentElement;
     if (this.gameContainer) {
-      this.gameContainer.style.backgroundImage = "url('/assets/images/Bg_CandiTikusNew.webp')";
+      this.gameContainer.style.backgroundImage = `url('${getCandi(1).background}')`;
       this.gameContainer.style.backgroundSize = 'cover';
       this.gameContainer.style.backgroundPosition = 'center';
     }
@@ -58,19 +59,20 @@ export default class Level1Scene extends Phaser.Scene {
     this.time.delayedCall(150, () => this.els['l1-hud']?.classList.replace('opacity-0', 'opacity-100'));
     this.time.delayedCall(400, async () => {
       await showHistoryPopup(1);
-      if (this.sys.isActive()) this.showNarrative(0);
+      if (!this.sys.isActive()) return;
+      await showGuide(1, { finishLabel: 'Nyilem' });
+      if (this.sys.isActive()) this.dive();
     });
     this.time.addEvent({ delay: 1000, loop: true, callback: () => this.updateTime() });
     this.events.once('shutdown', () => this.cleanup());
   }
 
   cacheElements() {
-    const ids = ['level1-overlay', 'l1-hud', 'l1-time-val', 'l1-score-val', 'l1-progress-val', 'l1-btn-exit', 'l1-underwater', 'l1-weeds', 'l1-bubbles', 'l1-stone-wrap', 'l1-stone-title', 'l1-stone-instruction', 'l1-stone-words', 'l1-moss', 'l1-moss-hint', 'l1-moss-progress', 'l1-start-wrap', 'l1-btn-start-board', 'l1-dialog', 'l1-dialog-text', 'l1-dialog-next', 'l1-dialog-next-label', 'l1-board', 'l1-board-title', 'l1-board-step', 'l1-target-card', 'l1-target-label', 'l1-target-latin', 'l1-wordchips', 'l1-board-msg-box', 'l1-board-msg', 'l1-canvas-wrap', 'l1-writing-canvas', 'l1-canvas-placeholder', 'l1-btn-pen', 'l1-btn-eraser', 'l1-btn-clear', 'l1-btn-hint', 'l1-hint-label', 'l1-btn-materi-board', 'l1-btn-submit', 'l1-hint-preview', 'l1-hint-preview-text', 'l1-materi-modal', 'l1-btn-close-materi', 'l1-btn-close-materi-bottom', 'l1-tab-legena', 'l1-tab-sandhangan', 'l1-panel-legena', 'l1-panel-sandhangan'];
+    const ids = ['level1-overlay', 'l1-hud', 'l1-time-val', 'l1-score-val', 'l1-progress-val', 'l1-btn-exit', 'l1-underwater', 'l1-weeds', 'l1-bubbles', 'l1-stone-wrap', 'l1-stone-title', 'l1-stone-instruction', 'l1-stone-words', 'l1-moss', 'l1-moss-hint', 'l1-moss-progress', 'l1-start-wrap', 'l1-btn-start-board', 'l1-board', 'l1-board-title', 'l1-board-step', 'l1-target-card', 'l1-target-label', 'l1-target-latin', 'l1-wordchips', 'l1-board-msg-box', 'l1-board-msg', 'l1-canvas-wrap', 'l1-writing-canvas', 'l1-canvas-placeholder', 'l1-btn-pen', 'l1-btn-eraser', 'l1-btn-clear', 'l1-btn-hint', 'l1-hint-label', 'l1-btn-materi-board', 'l1-btn-submit', 'l1-hint-preview', 'l1-hint-preview-text', 'l1-materi-modal', 'l1-btn-close-materi', 'l1-btn-close-materi-bottom', 'l1-tab-legena', 'l1-tab-sandhangan', 'l1-panel-legena', 'l1-panel-sandhangan'];
     this.els = Object.fromEntries(ids.map((id) => [id, this.$(id)]));
   }
 
   bindEvents() {
-    this.els['l1-dialog-next'].onclick = () => this.nextNarrative();
     this.els['l1-btn-start-board'].onclick = () => this.startBoard();
     this.els['l1-btn-pen'].onclick = () => this.setDrawingTool('pen');
     this.els['l1-btn-eraser'].onclick = () => this.setDrawingTool('eraser');
@@ -87,52 +89,10 @@ export default class Level1Scene extends Phaser.Scene {
     this.boundElements = Object.values(this.els).filter(Boolean);
   }
 
-  // ─── 1. Dialog ing permukaan blumbang ───────────────────────────────────────
-
-  showNarrative(step) {
-    this.state.step = step;
-    this.state.phase = 'narrative';
-    const dialog = this.els['l1-dialog'];
-    dialog.classList.remove('hidden');
-    dialog.classList.add('flex');
-    this.els['l1-dialog-next-label'].textContent = step === level1Data.narrative.length - 1 ? 'NYILEM' : 'LANJUT';
-    this.typeText(level1Data.narrative[step]);
-    this.fadeIn(dialog);
-  }
-
-  typeText(text) {
-    clearInterval(this.typewriterInterval);
-    this.els['l1-dialog-text'].textContent = '';
-    let index = 0;
-    this.typewriterInterval = setInterval(() => {
-      this.els['l1-dialog-text'].textContent += text[index++];
-      if (index >= text.length) {
-        clearInterval(this.typewriterInterval);
-        this.typewriterInterval = null;
-      }
-    }, 22);
-  }
-
-  nextNarrative() {
-    if (this.state.phase !== 'narrative') return;
-    if (this.typewriterInterval) {
-      clearInterval(this.typewriterInterval);
-      this.typewriterInterval = null;
-      this.els['l1-dialog-text'].textContent = level1Data.narrative[this.state.step];
-      return;
-    }
-    if (this.state.step < level1Data.narrative.length - 1) {
-      this.showNarrative(this.state.step + 1);
-      return;
-    }
-    this.dive();
-  }
-
-  // ─── 2. Nyilem: ganti tampilan dadi dhasar blumbang ─────────────────────────
+  // ─── 1. Nyilem: ganti tampilan dadi dhasar blumbang ─────────────────────────
 
   dive() {
     this.state.phase = 'dive';
-    this.fadeOut(this.els['l1-dialog'], true);
     sfxOpen();
     const underwater = this.els['l1-underwater'];
     underwater.classList.remove('hidden');
@@ -174,7 +134,7 @@ export default class Level1Scene extends Phaser.Scene {
     this.els['l1-weeds'].innerHTML = weeds.join('');
   }
 
-  // ─── 3. Usap lumut ing watu kanggo maca cathetan ────────────────────────────
+  // ─── 2. Usap lumut ing watu kanggo maca cathetan ────────────────────────────
 
   buildStone() {
     this.els['l1-stone-title'].textContent = level1Data.stone.title;
@@ -289,7 +249,7 @@ export default class Level1Scene extends Phaser.Scene {
     });
   }
 
-  // ─── 4. Papan tulis: 5 tembung, sepisan kirim saben tembung ─────────────────
+  // ─── 3. Papan tulis: 10 tembung, sepisan kirim saben tembung ─────────────────
 
   buildWordChips() {
     WORDS.forEach((word, index) => {
@@ -725,7 +685,6 @@ export default class Level1Scene extends Phaser.Scene {
   }
 
   cleanup() {
-    clearInterval(this.typewriterInterval);
     clearInterval(this.hintInterval);
     this.boundElements?.forEach((element) => { element.onclick = null; });
     if (this.uiContainer) this.uiContainer.innerHTML = '';
