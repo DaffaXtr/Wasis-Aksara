@@ -1,15 +1,16 @@
 /**
- * candiData: Informasi sejarah candi yang ditampilkan pada popup sebelum level dimulai.
+ * candiData: Gambar & sejarah candi (Brief Prototipe REVISI, bagian "Gambar lan Sejarah Candi").
+ * Ditampilkan pada popup sebelum level dimulai.
  * model3d: model .glb yang dimuat <model-viewer> saat pemain menekan "Deleng 3D" (bisa diputar & AR).
  *          scan (opsional): embed Sketchfab hasil pindai asli, dibuka dari tautan di bawah viewer (butuh internet).
- *          Tanpa model3d, popup hanya menampilkan gambar.
- * DRAF SEMENTARA: teks sejarah menunggu naskah final dari pengembang.
+ * background: latar layar level.
  */
 export const candiData = {
   tikus: {
     name: 'Candi Tikus',
-    location: 'Trowulan, Mojokerto',
-    image: '/assets/images/CandiTikus-Glow.webp',
+    location: 'Dhukuh Dinuk, Desa Temon, Trowulan, Mojokerto',
+    image: '/assets/images/candi-tikus.webp',
+    background: '/assets/images/Bg_CandiTikusNew.webp',
     model3d: {
       // Dibuat ulang dengan: node tools/build_candi_tikus.mjs
       src: '/assets/models/candi-tikus.glb',
@@ -19,16 +20,57 @@ export const candiData = {
       }
     },
     history: [
-      'Candi Tikus yaiku patirtan (papan adus suci) peninggalan Karajan Majapahit ing Trowulan, Mojokerto.',
-      'Candi iki ditemokake taun 1914. Jenenge asale saka crita warga sing nemokake candi iki nalika mburu tikus sing akeh banget ing papan kono.',
-      'Bangunan candi digawe saka bata abang, wujude kaya blumbang sing ana undhak-undhakane. Bangunan ing tengah dipercaya minangka lambang Gunung Mahameru, sumbering banyu urip.'
+      'Candi Tikus minangka salah sawijining candi kang misuwur ing Trowulan, Mojokerto, mapan ing Dhukuh Dinuk, Desa Temon. Candi iki ditemokake maneh ing taun 1914 sawise kakubur lemah. Banjur dipugar kanthi jangkep ing taun 1984–1985.',
+      'Jeneng Tikus dijupuk saka sebutan masyarakat amarga papan panggonane biyen dipercaya minangka susuh tikus. Candi iki diprakirakake dibangun ing abad kaping 13–14, nanging durung ana cathetan kang nerangake sapa lan kapan candi iki dibangun.',
+      'Wujude candi nduweni kolam utawa patirtan, mula fungsine isih dadi rembugan para ahli. Ana kang nganggep minangka papan adus kulawarga raja, papan penampungan lan panyalur banyu, uga papan pangibadahan.',
+      'Ciri khas Candi Tikus yaiku anane menara utama kang diubengi wolung menara cilik, sarta 17 pancuran banyu awujud kembang teratai lan makara. Bangunan iki uga nggunakake rong ukuran bata abang, yaiku bata gedhe lan bata cilik, dene pancurane digawe saka bata lan watu andesit.'
+    ]
+  },
+  brahu: {
+    name: 'Candi Brahu',
+    location: 'Dhusun Muteran, Desa Kejagan, Trowulan, Mojokerto',
+    image: '/assets/images/candi-brahu.webp',
+    background: '/assets/images/candi-brahu.webp',
+    // Dibuat ulang dengan: node tools/build_candi_trowulan.mjs
+    model3d: { src: '/assets/models/candi-brahu.glb' },
+    history: [
+      'Candi Brahu dumunung ing Dhusun Muteran, Desa Kejagan, Kecamatan Trowulan, Kabupaten Mojokerto. Candi iki wiwit kacathet ing taun 1815 dening Wardenaar nalika nindakake panliten tinggalan arkeologi ing Mojokerto.',
+      'Candi Brahu diprakirakake minangka candi paling tuwa ing Trowulan. Jenenge dipercaya asal saka tembung Waharu utawa Warahu kang kasebut ing Prasasti Alasantan taun 939 Masehi nalika jaman Raja Mpu Sindok.',
+      'Candi Brahu diprakirakake nduweni latar agama Buddha. Bab iki katon saka wujud bangunan lan rerenggan payone kang mirip stupa. Bangunan candi awujud persegi kang dumadi saka sikil, awak, lan payon. Lawang mlebu menyang selasar ana ing sisih kulon kanthi undhak-undhakan.',
+      'Miturut crita kang sumebar, Candi Brahu biyen digunakake minangka papan kremasi utawa pangobongan layon para raja Majapahit. Nanging, asil panliten durung nemokake tilas awu utawa sisa kremasi ing njero bilik candi.'
+    ]
+  },
+  bajang_ratu: {
+    name: 'Candi Bajang Ratu',
+    location: 'Dhusun Kraton, Desa Temon, Trowulan, Mojokerto',
+    image: '/assets/images/candi-bajang-ratu.webp',
+    background: '/assets/images/candi-bajang-ratu.webp',
+    model3d: { src: '/assets/models/candi-bajang-ratu.glb' },
+    history: [
+      'Candi Bajang Ratu dumunung ing Dhusun Kraton, Desa Temon, Kecamatan Trowulan, Kabupaten Mojokerto, Jawa Timur. Candi iki minangka gapura suci kang nduweni corak agama Hindu lan dipercaya dibangun kanggo ngurmati sedahe Raja Jayanegara, raja kapindho ing Karajan Majapahit.',
+      'Raja Jayanegara jumeneng nata wiwit taun 1309 nganti 1328 Masehi. Miturut Kitab Pararaton, sedahe Jayanegara kasebut diarani bali menyang alam Wisnu. Gapura Bajang Ratu dipercaya dibangun dening Tribhuwana Wijayatunggadewi minangka pangurmatan marang Jayanegara, kang sabanjure dianakake upacara Sradha kanggo ngurmati arwahe.',
+      'Jeneng Bajang Ratu dumadi saka tembung bajang kang tegese cilik lan ratu kang tegese raja. Jeneng kasebut digayutake karo Jayanegara kang munggah tahta nalika umur 15 taun. Wujude bangunan kang kaya candi iki dipercaya minangka gapura mlebu menyang papan suci.'
+    ]
+  },
+  wringin_lawang: {
+    name: 'Candi Wringin Lawang',
+    location: 'Desa Jatipasar, Trowulan, Mojokerto',
+    image: '/assets/images/candi-wringin-lawang.webp',
+    background: '/assets/images/candi-wringin-lawang.webp',
+    model3d: { src: '/assets/models/candi-wringin-lawang.glb' },
+    history: [
+      'Candi Wringin Lawang dumunung ing Desa Jatipasar, Kecamatan Trowulan, Kabupaten Mojokerto. Candi iki minangka salah sawijining tinggalan arkeologi saka Karajan Majapahit kang diprakirakake dibangun ing abad kaping 14.',
+      'Candi Wringin Lawang awujud gapura bentar, yaiku gapura kang dumadi saka rong bangunan kapisah tanpa payon. Bangunan iki digawe saka bata abang lan nggambarake gaya arsitektur Hindu-Buddha. Candi iki diprakirakake minangka lawang mlebu menyang kompleks kraton Majapahit.',
+      'Saliyane nduweni nilai sejarah lan arsitektur, Candi Wringin Lawang uga raket karo mitos kang dipercaya dening masyarakat. Ana kapercayan yen gapura iki dijaga dening roh alus lan wit ringin ing sakiwa tengene dianggep minangka papan panggonane makhluk alus.',
+      'Masyarakat uga percaya yen ana pasangan kekasih kang ngalami crita tragis ing papan kasebut. Maneka warna mitos kasebut dadi bagean saka crita rakyat lan narik kawigaten para wisatawan.'
     ]
   }
 };
 
 /**
- * levelData: Konfigurasi level permainan sesuai Brief Prototipe.
+ * levelData: Konfigurasi level permainan sesuai Brief Prototipe REVISI.
  * reward: item yang didapat pemain setelah menyelesaikan level.
+ * guide: ucapan karakter pemandu (sapaan, sejarah ringkas, misi) yang tampil setelah popup sejarah/AR.
  * map: posisi pada map-4candi.webp dalam persen — temple: titik tengah bangunan [x, y],
  *      plate: kotak papan nama bawaan gambar [x0, y0, x1, y1] yang ditutup papan nama DOM.
  */
@@ -38,35 +80,55 @@ export const levelData = [
     sceneKey: 'Level1Scene',
     candi: 'tikus',
     title: 'Misteri Cathetan Patirtan',
-    description: 'Usap lumut ing watu dhasar blumbang, banjur tulis 5 tembung Latin dadi aksara Jawa.',
+    description: 'Nyilem ing patirtan, usap lumut ing watu, banjur tulis 10 tembung Latin dadi aksara Jawa.',
     reward: { id: 'kunci', name: 'Kunci', icon: '🔑' },
+    guide: [
+      'Sugeng rawuh ing Candi Tikus, Baskara! Aku Ki Pandhu, pemandu sing bakal ngancani lakumu ing Trowulan.',
+      'Candi Tikus iki patirtan peninggalan Majapahit. Menara utamane diubengi wolung menara cilik, lan ana 17 pancuran banyu awujud kembang teratai lan makara.',
+      'Misimu: nyilema menyang dhasar blumbang, usapen lumut ing watu kuna, banjur tulisen 10 tembung sing ana ing kono nganggo aksara Jawa. Yen kasil, kowe oleh Kunci!'
+    ],
     map: { temple: [19.7, 63.5], plate: [11.96, 71.41, 27.87, 76.3] }
   },
   {
     level: 2,
     sceneKey: 'Level2Scene',
-    candi: 'tikus',
+    candi: 'brahu',
     title: 'Ndandani Prasasti Kuno',
-    description: 'Bukak kothak prasasti, banjur jangkepi 5 ukara rumpang kanthi nyeret aksara sing trep.',
+    description: 'Bukak kothak prasasti, banjur jangkepi 10 ukara rumpang kanthi nyeret aksara sing trep.',
     reward: { id: 'kaca_pembesar', name: 'Kaca Pembesar', icon: '🔍' },
+    guide: [
+      'Kowe wis tekan Candi Brahu, Baskara. Candi iki diprakirakake candi paling tuwa ing Trowulan, lan payone mirip stupa.',
+      'Jenenge dipercaya asal saka tembung Waharu utawa Warahu ing Prasasti Alasantan taun 939 Masehi, jaman Raja Mpu Sindok.',
+      'Misimu: bukaken kothak prasasti iki. Prasastine wis rusak, mula jangkepana 10 ukara rumpang kanthi nyeret aksara sing trep. Ganjarane Kaca Pembesar!'
+    ],
     map: { temple: [36.2, 39.5], plate: [30.74, 47.82, 41.51, 52.39] }
   },
   {
     level: 3,
     sceneKey: 'Level3Scene',
-    candi: 'tikus',
+    candi: 'bajang_ratu',
     title: 'Nemokke Ukara',
-    description: 'Golekana aksara sing salah ing 5 ukara, banjur bener-ake nganggo keyboard aksara.',
+    description: 'Golekana tembung sing salah ing 10 ukara, banjur bener-ake nganggo keyboard aksara.',
     reward: { id: 'gulungan_kertas', name: 'Gulungan Kertas', icon: '📜' },
+    guide: [
+      'Iki Gapura Bajang Ratu, Baskara. Gapura suci iki dibangun kanggo ngurmati Raja Jayanegara, raja kapindho Majapahit.',
+      'Bajang tegese cilik, ratu tegese raja, amarga Jayanegara munggah tahta nalika umur 15 taun.',
+      'Misimu: ing kene ana gulungan kertas. Ing njerone ana 10 ukara sing panulisane salah. Golekana tembung sing salah, banjur bener-ake nganggo keyboard aksara!'
+    ],
     map: { temple: [61.6, 21.5], plate: [55.56, 29.97, 67.46, 34.75] }
   },
   {
     level: 4,
     sceneKey: 'Level4Scene',
-    candi: 'tikus',
-    title: 'TTS Aksara Jawa',
-    description: 'Rampungna 10 pitakon teka-teki silang nganggo aksara Jawa.',
+    candi: 'wringin_lawang',
+    title: 'Komik Mini Aksara',
+    description: 'Pilih tema, banjur isenana gelembung pacelathon ing 3 panel komik nganggo aksara Jawa.',
     reward: { id: 'mahkota', name: 'Mahkota', icon: '👑' },
+    guide: [
+      'Saiki kowe ana ing Candi Wringin Lawang, gapura bentar sing dumadi saka rong bangunan kapisah tanpa payon.',
+      'Gapura iki diprakirakake lawang mlebu menyang kompleks kraton Majapahit, lan wit ringin ing sacedhake akeh mitose.',
+      'Iki tantangan pungkasan, Baskara! Gawea komik mini nganggo aksara Jawa supaya gerbang pungkasan kabukak.'
+    ],
     map: { temple: [81.3, 40.4], plate: [74.64, 49.42, 87.92, 54.2] }
   }
 ];
