@@ -1,5 +1,5 @@
 /**
- * menuData: Isi halaman informasi di menu utama (Brief Prototipe bagian 1).
+ * menuData: Isi halaman informasi di menu utama (Brief Prototipe REVISI, "Tampilan Awal Website").
  * Teks CP, TP, profil, dan kaidah materi disalin dari brief; conto aksara & pandhuan masih draf
  * dan perlu dicek pengembang materi.
  */
@@ -15,13 +15,23 @@ export const tujuanPembelajaran = [
   'Peserta didik mampu menghasilkan kalimat, pesan, atau teks pendek menggunakan aksara Jawa berdasarkan konteks, fakta, pengalaman, atau imajinasi secara tepat dan kreatif.'
 ];
 
-export const profilPangembang = {
-  name: 'Purba Larang',
-  program: 'S1 Pendidikan Basa lan Sastra Jawa',
-  university: 'Universitas Negeri Surabaya',
-  // Taruh foto di public/assets/images/ dengan nama ini; selama belum ada, tampil inisial.
-  photo: '/assets/images/profil-pengembang.webp'
-};
+// Taruh foto di public/assets/images/ dengan nama `photo`; selama belum ada, tampil inisial.
+export const profilPangembang = [
+  {
+    role: 'Pangembang',
+    name: 'Purba Larang',
+    program: 'S1 Pendidikan Basa lan Sastra Jawa',
+    university: 'Universitas Negeri Surabaya',
+    photo: '/assets/images/profil-pengembang.webp'
+  },
+  {
+    role: 'Dosen Pembimbing',
+    name: 'Dr. Octo Dendy Andriyanto, S.Pd., M.Pd.',
+    initials: 'OD',
+    university: 'Universitas Negeri Surabaya',
+    photo: '/assets/images/profil-pembimbing.webp'
+  }
+];
 
 // U+200C (ZWNJ) setelah pangkon memaksa pangkon tampil, bukan berubah jadi pasangan.
 export const materi = [
@@ -74,22 +84,22 @@ export const pandhuanDolanan = [
   {
     icon: '▶',
     title: 'Miwiti Petualangan',
-    text: 'Pencet "Mulai Petualangan" kanggo maca crita Baskara. Sawise prolog rampung, kowe bakal mlebu ing Peta Jelajah Candi.'
+    text: 'Pencet tombol "Wiwiti" kanggo maca crita Baskara. Sawise prolog rampung, kowe bakal mlebu ing Peta Jelajah Candi.'
   },
   {
     icon: '🗺',
     title: 'Milih Candi',
-    text: 'Pilih candi sing wis kabukak ing peta. Candi sabanjure kabukak sawise kowe ngrampungake tantangan ing candi sadurunge.'
+    text: 'Ana 4 candi: Candi Tikus, Candi Brahu, Gapura Bajang Ratu, lan Candi Wringin Lawang. Candi sabanjure kabukak sawise kowe ngrampungake tantangan ing candi sadurunge.'
   },
   {
     icon: '🏛',
-    title: 'Sejarah lan Perintah',
-    text: 'Waca sejarah candi dhisik, banjur tindakake perintah tantangan sing katon ing layar.'
+    title: 'Sejarah, 3D, lan Pemandu',
+    text: 'Waca sejarah candi lan delengen model 3D-ne (ing HP bisa dibukak ing AR). Banjur Ki Pandhu, pemandu candi, bakal nyapa lan nerangake misimu.'
   },
   {
     icon: '✍',
     title: 'Wangsulana Pitakon',
-    text: 'Saben level duwe cara mangsuli dhewe: nulis ing papan tulis, nyeret aksara, nganggo keyboard aksara, lan ngisi TTS. Saben wangsulan bakal oleh umpan balik "Wangsulanmu Bener" utawa "Wangsulanmu Salah".'
+    text: 'Saben level duwe cara mangsuli dhewe: nulis ing papan tulis, nyeret aksara, mbenerake ukara nganggo keyboard aksara, lan ngisi gelembung komik. Saben wangsulan bakal oleh umpan balik "Wangsulanmu Bener" utawa "Wangsulanmu Salah".'
   },
   {
     icon: '🏆',

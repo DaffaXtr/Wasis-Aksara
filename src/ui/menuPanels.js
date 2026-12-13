@@ -1,7 +1,8 @@
 import { capaianPembelajaran, materi, pandhuanDolanan, profilPangembang, tujuanPembelajaran } from '../data/menuData.js';
 
 /**
- * menuPanels: Pengisi modal informasi menu utama (#menu-info-modal).
+ * menuPanels: Pengisi modal informasi menu utama (#menu-info-modal): CP, TP, Materi, Pandhuan,
+ * Evaluasi, Profil Pangembang, lan Kamus Aksara.
  * Setiap panel menerima { body, footer, close } dan mengembalikan { title, subtitle }.
  */
 
@@ -28,27 +29,30 @@ export function renderTP({ body }) {
 }
 
 export function renderProfil({ body }) {
-  const initials = profilPangembang.name.split(' ').map((word) => word[0]).join('').slice(0, 2);
-  body.innerHTML = `
-    <div class="flex h-full items-center justify-center gap-10">
-      <div class="relative flex h-[260px] w-[220px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-majapahit-gold bg-stone-dark shadow-[0_8px_24px_rgba(0,0,0,.6)]">
-        <span class="font-cinzel text-[64px] font-bold text-majapahit-gold/70">${escapeHtml(initials)}</span>
-        <img data-slot="photo" alt="Foto ${escapeHtml(profilPangembang.name)}" class="absolute inset-0 h-full w-full object-cover" />
-      </div>
-      <div class="flex flex-col gap-4">
-        <div>
-          <p class="font-poppins text-[10px] font-bold uppercase tracking-widest text-majapahit-light-gold/70">Pangembang</p>
-          <h3 class="font-cinzel text-[30px] font-bold tracking-wider text-majapahit-cream">${escapeHtml(profilPangembang.name)}</h3>
+  body.innerHTML = `<div class="grid h-full grid-cols-2 items-center gap-6">${profilPangembang.map((person) => {
+    const initials = person.initials || person.name.split(' ').map((word) => word[0]).join('').slice(0, 2);
+    return `
+      <div class="${CARD} flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
+        <div class="relative flex h-[190px] w-[160px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-majapahit-gold bg-stone-dark shadow-[0_8px_24px_rgba(0,0,0,.6)]">
+          <span class="font-cinzel text-[52px] font-bold text-majapahit-gold/70">${escapeHtml(initials)}</span>
+          <img data-photo="${escapeHtml(person.photo)}" alt="Foto ${escapeHtml(person.name)}" class="absolute inset-0 h-full w-full object-cover" />
         </div>
-        <div class="h-0.5 w-32 bg-linear-to-r from-majapahit-gold to-transparent"></div>
-        <p class="font-poppins text-[16px] font-semibold text-majapahit-light-gold">${escapeHtml(profilPangembang.program)}</p>
-        <p class="font-poppins text-[14px] text-stone-soft">${escapeHtml(profilPangembang.university)}</p>
-      </div>
-    </div>`;
+        <div>
+          <p class="font-poppins text-[10px] font-bold uppercase tracking-widest text-majapahit-light-gold/70">${escapeHtml(person.role)}</p>
+          <h3 class="mt-1 font-cinzel text-[20px] font-bold leading-snug tracking-wide text-majapahit-cream">${escapeHtml(person.name)}</h3>
+        </div>
+        <div class="h-0.5 w-24 bg-linear-to-r from-transparent via-majapahit-gold to-transparent"></div>
+        <div>
+          ${person.program ? `<p class="font-poppins text-[14px] font-semibold text-majapahit-light-gold">${escapeHtml(person.program)}</p>` : ''}
+          <p class="font-poppins text-[13px] text-stone-soft">${escapeHtml(person.university)}</p>
+        </div>
+      </div>`;
+  }).join('')}</div>`;
   // Foto opsional: jika berkas belum ada, inisial di belakangnya tetap terlihat.
-  const photo = body.querySelector('[data-slot="photo"]');
-  photo.addEventListener('error', () => photo.remove(), { once: true });
-  photo.src = profilPangembang.photo;
+  body.querySelectorAll('img[data-photo]').forEach((photo) => {
+    photo.addEventListener('error', () => photo.remove(), { once: true });
+    photo.src = photo.dataset.photo;
+  });
   return { title: 'Profil Pangembang', subtitle: 'Tentang' };
 }
 
