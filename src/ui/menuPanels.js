@@ -1,3 +1,4 @@
+import { aksaraData } from '../data/aksaraData.js';
 import { capaianPembelajaran, materi, pandhuanDolanan, profilPangembang, tujuanPembelajaran } from '../data/menuData.js';
 
 /**
@@ -54,6 +55,55 @@ export function renderProfil({ body }) {
     photo.src = photo.dataset.photo;
   });
   return { title: 'Profil Pangembang', subtitle: 'Tentang' };
+}
+
+/** Kamus aksara Jawa jangkep: legena, pasangan, sandhangan, murda, swara, rekan, angka, pada. */
+export function renderKamus({ body }) {
+  const CARRIER = 'ꦲ';
+  const sections = [
+    { key: 'legena', label: 'Legena', note: '20 aksara dhasar (nglegena).', items: aksaraData.legena },
+    { key: 'pasangan', label: 'Pasangan', note: 'Ditulis sawise aksara mati kanggo nyambung konsonan. Conto ing ngisor ditempelake ing aksara ha (ꦲ).', items: aksaraData.pasangan.map(({ latin, aksara }) => ({ latin: `+${latin}`, aksara: CARRIER + aksara })) },
+    { key: 'sandhangan', label: 'Sandhangan', note: 'Tandha swara lan panyigeg, ditempelake ing aksara ha (ꦲ).', items: aksaraData.sandhangan.map(({ latin, aksara }) => ({ latin, aksara: CARRIER + aksara })) },
+    { key: 'murda', label: 'Murda', note: 'Aksara kanggo nulis jeneng wong utawa papan sing diajeni.', items: aksaraData.murda },
+    { key: 'swara', label: 'Swara', note: 'Aksara swara kanggo tembung manca utawa jeneng.', items: aksaraData.swara },
+    { key: 'rekan', label: 'Rekan', note: 'Aksara kanggo nulis tembung saka basa manca.', items: aksaraData.rekan },
+    { key: 'angka', label: 'Angka', note: 'Angka Jawa. Yen ana ing ukara, diapit pada pangkat (꧇).', items: aksaraData.angka },
+    { key: 'pada', label: 'Pada', note: 'Tandha wacan.', items: aksaraData.pada }
+  ];
+
+  body.innerHTML = `
+    <div class="flex h-full flex-col">
+      <div data-slot="tabs" class="flex flex-wrap gap-1.5"></div>
+      <p data-slot="note" class="mt-3 font-poppins text-[12px] text-stone-soft/75"></p>
+      <div data-slot="grid" class="mt-3 grid min-h-0 flex-1 auto-rows-min grid-cols-6 gap-2.5 overflow-y-auto pr-1"></div>
+    </div>`;
+  const tabs = body.querySelector('[data-slot="tabs"]');
+  const grid = body.querySelector('[data-slot="grid"]');
+  const note = body.querySelector('[data-slot="note"]');
+
+  const show = (key) => {
+    const section = sections.find((item) => item.key === key);
+    [...tabs.children].forEach((tab) => tab.classList.toggle('is-active', tab.dataset.key === key));
+    note.textContent = section.note;
+    grid.innerHTML = section.items.map(({ latin, aksara }) => `
+      <div class="flex flex-col items-center justify-center rounded-xl border border-majapahit-dark-gold/70 bg-[#251d16] px-2 pb-2 pt-1 transition hover:border-majapahit-gold hover:bg-stone-light/30">
+        <span class="whitespace-nowrap pb-5 pt-2 font-local-javanese text-[30px] leading-none text-majapahit-cream">${escapeHtml(aksara)}</span>
+        <span class="text-center font-poppins text-[11px] font-bold tracking-wide text-majapahit-gold">${escapeHtml(latin)}</span>
+      </div>`).join('');
+    grid.scrollTop = 0;
+  };
+
+  sections.forEach(({ key, label }) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'wa-kb-tab';
+    tab.dataset.key = key;
+    tab.textContent = label;
+    tab.onclick = () => show(key);
+    tabs.appendChild(tab);
+  });
+  show('legena');
+  return { title: 'Kamus Aksara Jawa', subtitle: 'Kamus' };
 }
 
 export function renderMateri({ body }) {

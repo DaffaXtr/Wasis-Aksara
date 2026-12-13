@@ -1,6 +1,6 @@
 /**
  * aksaraData: Pemetaan Latin → Aksara Jawa (Unicode blok U+A980–U+A9DF).
- * Dipakai oleh keyboard aksara (Level 3 & 4) dan halaman Materi.
+ * Dipakai oleh keyboard aksara (Level 3 & 4) lan Kamus Aksara ing menu utama.
  */
 export const aksaraData = {
   legena: [
@@ -39,9 +39,12 @@ export const aksaraData = {
   swara: [
     { latin: 'A', aksara: 'ꦄ' }, { latin: 'I', aksara: 'ꦆ' }, { latin: 'U', aksara: 'ꦈ' }, { latin: 'É', aksara: 'ꦌ' }, { latin: 'O', aksara: 'ꦎ' }
   ],
+  angka: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].map((latin, index) => ({ latin, aksara: String.fromCharCode(0xa9d0 + index) })),
   pada: [
     { latin: 'pada lingsa (,)', aksara: '꧈' },
     { latin: 'pada lungsi (.)', aksara: '꧉' },
-    { latin: 'pada adeg-adeg', aksara: '꧋' }
+    { latin: 'pada adeg-adeg', aksara: '꧋' },
+    { latin: 'pada pangkat', aksara: '꧇' },
+    { latin: 'pada luhur', aksara: '꧅' }
   ]
 };
