@@ -1,12 +1,17 @@
 # Wasis Aksara - Petualangan Belajar Aksara Jawa 🏛️
 
-**Wasis Aksara** adalah sebuah game edukasi interaktif berbasis web browser bertema sejarah Kerajaan Majapahit. Game ini dirancang khusus untuk membantu pemain mempelajari Aksara Jawa kuno melalui petualangan karakter Baskara dalam mengumpulkan 4 pusaka (Kunci, Kaca Pembesar, Gulungan Kertas, Mahkota) melalui 4 tantangan di Candi Tikus.
+**Wasis Aksara** adalah sebuah game edukasi interaktif berbasis web browser bertema sejarah Kerajaan Majapahit. Game ini dirancang khusus untuk membantu pemain mempelajari Aksara Jawa kuno melalui petualangan karakter Baskara dalam mengumpulkan 4 pusaka (Kunci, Kaca Pembesar, Gulungan Kertas, Mahkota) melalui 4 tantangan di candi-candi Trowulan: Candi Tikus, Candi Brahu, Gapura Bajang Ratu, dan Candi Wringin Lawang.
 
 Game ini dikembangkan menggunakan **Phaser 3** untuk rendering grafis kanvas (gameplay) dan **Tailwind CSS v4** untuk rendering antarmuka pengguna (UI) DOM overlay yang responsif dan berestetika premium.
 
 ---
 
 ## 🚀 Fitur Utama
+
+- **Menu Utama (Brief Revisi)**: CP, TP, Materi, Peta Jelajah Candi, Pandhuan Dolanan, Evaluasi, tombol **WIWITI**, serta Profil Pangembang dan Kamus Aksara lengkap.
+- **4 Level**: Misteri Cathetan Patirtan (papan tulis, 10 tembung), Ndandani Prasasti Kuno (seret aksara, 10 ukara), Nemokke Ukara (keyboard aksara, 10 ukara), Komik Mini Aksara (3 tema, 3 panel).
+- **Sejarah + 3D/AR + Pemandu**: popup sejarah tiap candi dengan model 3D (bisa AR di HP), lalu karakter pemandu Ki Pandhu menyapa dan menjelaskan misi (teks + suara browser).
+- **Evaluasi**: 10 soal pilihan ganda dengan nilai tersimpan.
 
 - **Transisi Scene yang Mulus (Smooth Transitions)**: Perpindahan antar scene disinkronkan secara presisi menggunakan kombinasi efek Phaser Camera Fade (`fadeIn`/`fadeOut`) dan transisi opacity CSS pada UI overlay DOM.
 - **Peta Seleksi Level Interaktif**: Peta seleksi tingkat permainan berbasis gambar `map-4candi.webp` (dibuat dari `map.webp` dengan `tools/clean_map.py`) lengkap dengan:

@@ -1,15 +1,15 @@
 # Rencana Pengembangan Wasis Aksara
 
-Acuan: *Brief Prototipe* (menu, 4 level permainan, evaluasi).
+Acuan: *Brief Prototipe REVISI* (menu, 4 level permainan, evaluasi).
 
 ## Keputusan yang sudah disepakati
 
 | # | Keputusan |
 |---|---|
 | 1 | Input jawaban Level 1 tetap memakai **papan tulis kanvas** yang sudah ada. |
-| 2 | Untuk sementara **keempat level berlatar Candi Tikus**. Nama candi tiap level cukup diubah di `src/data/levelData.js`. |
+| 2 | Sesuai brief revisi: Level 1 Candi Tikus, Level 2 Candi Brahu, Level 3 Gapura Bajang Ratu, Level 4 Candi Wringin Lawang. |
 | 3 | Konten Level 1 lama (4 tembung + 1 ukara, hadiah lentera) **diganti total** oleh brief baru. |
-| 4 | TTS Level 4: **1 kotak = 1 suku kata aksara** (mis. `ꦕ`, `ꦤ꧀ꦢꦶ`). |
+| 4 | Level 4 diganti dari TTS menjadi **Komik Mini Aksara** (brief revisi). |
 | 5 | Alur akhir semua level disamakan: soal → papan skor + jawaban bener → item → peta. |
 
 ## Tahapan
@@ -85,19 +85,28 @@ Acuan: *Brief Prototipe* (menu, 4 level permainan, evaluasi).
 ### Tahap 8 — Evaluasi
 Kuis aksara Jawa & isi game; nilai disimpan, bisa diulang.
 
+### Revisi sesuai *Brief Prototipe REVISI*
+- [x] Menu: tengah = CP, TP, Materi, Peta Jelajah Candi, Pandhuan Dolanan, Evaluasi + tombol **WIWITI**; samping = Profil Pangembang (pangembang + dosen pembimbing) dan Kamus Aksara lengkap (legena, pasangan, sandhangan, murda, swara, rekan, angka, pada).
+- [x] Evaluasi: 10 soal pilihan ganda (draf, `src/data/evaluasiData.js`), umpan balik tiap soal, nilai disimpan (`SaveManager.recordEvaluation`), bisa diulang.
+- [x] Karakter pemandu **Ki Pandhu** (`showGuide` di `overlayKit.js`) tampil setelah popup sejarah/3D: menyapa, sejarah ringkas, misi. Teks diketik + dibacakan suara browser (Jawa/Indonesia jika tersedia, ikut tombol bisu). Gambar karakter masih SVG sementara.
+- [x] Sejarah & foto 4 candi dari brief (`candiData`), foto jadi latar level. Model 3D sederhana Brahu, Bajang Ratu, Wringin Lawang (`tools/build_candi_trowulan.mjs`).
+- [x] Level 1: 10 tembung brief; dialog permukaan diganti Ki Pandhu ("Nyilem").
+- [x] Level 2: 10 ukara Candi Brahu (rumpang + pengecoh), gulungan bisa digulir, ukara panjang mengecil otomatis (`fitText`).
+- [x] Level 3: 10 ukara Bajang Ratu, satu tembung salah per ukara + alasan.
+- [x] Level 4: Komik Mini Aksara — prompt prasasti → pilih 1 dari 3 tema → 3 panel dengan gelembung kosong diisi lewat keyboard aksara → diperiksa (panjang & urutan sandhangan) → papan skor menampilkan wangsulan + conto → Mahkota. Kode TTS dihapus.
+
 ### Tahap 9 — Uji coba & penyempurnaan
 `npm run build`, uji laptop + HP/tablet lanskap (sentuh, drag, keyboard aksara), SFX, README.
 
 ## Konten & aset yang dibutuhkan dari pengembang
 
-- [ ] Soal L1: 5 tembung final (Latin → aksara) — saat ini draf
+- [x] Soal L1–L3 dari brief revisi (letak rumpang L2 & kesalahan L3 dipilih pengembang game — mohon dicek)
 - [ ] Uji papan tulis dengan siswa: ambang kemiripan goresan mungkin perlu dilonggarkan karena tiap tembung hanya sekali kirim
-- [ ] Soal L2: 5 kalimat rumpang final + pilihan + kunci — saat ini draf (Mojokerto, sumber, candi, adus ing, Kanjeng)
-- [ ] Soal L3: 5 ukara final + letak salah + jawaban bener — saat ini draf
-- [ ] Soal L4: 10 pitakon TTS final — saat ini draf (Tikus, agama, patirtan, wulan, kutha, adus, Majapahit, Trowulan, taman, kraton)
-- [ ] Soal Evaluasi
-- [ ] Teks sejarah tiap candi (saat ini memakai draf sementara Candi Tikus)
-- [ ] Foto pengembang
+- [ ] L4: cek conto wangsulan komik (`level4Data.js`); ilustrasi panel masih emoji
+- [ ] Soal Evaluasi final (saat ini draf 10 soal)
+- [x] Teks sejarah & foto tiap candi (dari brief revisi)
+- [ ] Foto pengembang & dosen pembimbing (`public/assets/images/profil-pengembang.webp`, `profil-pembimbing.webp`)
+- [ ] Gambar karakter pemandu Ki Pandhu (sementara SVG) dan rekaman suara narasi (sementara suara browser)
 - [ ] Model 3D candi (`.glb`, opsional `.usdz` untuk iOS)
 - [ ] Gambar latar: bawah kolam, kotak prasasti, gulungan
 - [ ] (Opsional) Gambar peta 4 candi versi final — `map-4candi.webp` adalah hasil edit `map.webp`; ilustrasi candi 1–4 masih bangunan berbeda (Wringin Lawang, Jago, Penataran, Prambanan) dan candi 1 masih bercahaya + bendera
