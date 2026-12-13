@@ -5,7 +5,7 @@ import { level3Data } from '../data/level3Data.js';
 import { getCandi } from '../data/levelData.js';
 import level3Template from '../templates/Level3Overlay.html?raw';
 import { createAksaraKeyboard } from '../ui/aksaraKeyboard.js';
-import { addAudioToggle, confirmLeaveLevel, fitText, showFeedback, showGuide, showHistoryPopup, showKeyboardTutorial } from '../ui/overlayKit.js';
+import { addAudioToggle, addSkipButton, confirmLeaveLevel, fitText, showFeedback, showGuide, showHistoryPopup, showKeyboardTutorial } from '../ui/overlayKit.js';
 import { isSameAksara } from '../utils/aksara.js';
 import { sfxOpen, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
@@ -72,6 +72,7 @@ export default class Level3Scene extends Phaser.Scene {
     this.els['l3-btn-check'].onclick = () => this.checkAnswer();
     this.els['l3-btn-exit'].onclick = () => this.leaveToMap();
     addAudioToggle(this.els['l3-btn-exit']);
+    addSkipButton(this.els['l3-btn-exit'], () => this.skip());
     this.boundElements = Object.values(this.els);
   }
 
@@ -154,6 +155,21 @@ export default class Level3Scene extends Phaser.Scene {
 
   updateCheckButton() {
     this.els['l3-btn-check'].disabled = this.state.busy || this.state.selected === null || !this.keyboard.value;
+  }
+
+  /** Uji coba: lompat tahap (gulungan → perintah → papan) utawa lewati ukara (dicathet salah). */
+  skip() {
+    const { phase } = this.state;
+    if (phase === 'scroll') { this.openScroll(); return; }
+    if (phase === 'command') { this.startPuzzle(); return; }
+    if (phase !== 'puzzle' || this.state.busy) return;
+    this.state.busy = true;
+    const sentence = SENTENCES[this.state.index];
+    const [answer, answerLatin] = sentence.chunks[sentence.wrongIndex];
+    this.answers.push({ question: `${latinOf(sentence)} (${answerLatin})`, playerAnswer: '', correctAnswer: answer, correct: false, note: `Dilewati. ${sentence.reason}` });
+    this.updateHud();
+    if (this.state.index < SENTENCES.length - 1) this.showSentence(this.state.index + 1);
+    else this.finishLevel();
   }
 
   async checkAnswer() {
