@@ -5,7 +5,7 @@ import HintManager from '../managers/HintManager.js';
 import { level1Data } from '../data/level1Data.js';
 import { getCandi } from '../data/levelData.js';
 import level1Template from '../templates/Level1Overlay.html?raw';
-import { addAudioToggle, confirmLeaveLevel, showFeedback, showGuide, showHistoryPopup } from '../ui/overlayKit.js';
+import { addAudioToggle, addSkipButton, confirmLeaveLevel, showFeedback, showGuide, showHistoryPopup } from '../ui/overlayKit.js';
 import { sfxError, sfxOpen, sfxReward, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
@@ -86,6 +86,7 @@ export default class Level1Scene extends Phaser.Scene {
     this.els['l1-tab-sandhangan'].onclick = () => this.switchMateriTab('sandhangan');
     this.els['l1-btn-exit'].onclick = () => this.leaveToMap();
     addAudioToggle(this.els['l1-btn-exit']);
+    addSkipButton(this.els['l1-btn-exit'], () => this.skip());
     this.boundElements = Object.values(this.els).filter(Boolean);
   }
 
@@ -245,7 +246,7 @@ export default class Level1Scene extends Phaser.Scene {
     sfxReward();
     this.time.delayedCall(900, () => {
       this.els['l1-moss'].classList.add('hidden');
-      this.els['l1-start-wrap'].classList.remove('hidden');
+      if (this.state.phase === 'revealed') this.els['l1-start-wrap'].classList.remove('hidden');
     });
   }
 
@@ -322,6 +323,24 @@ export default class Level1Scene extends Phaser.Scene {
 
     await showFeedback(correct);
     if (!this.sys.isActive()) return;
+    if (index < WORDS.length - 1) this.showWord(index + 1);
+    else this.finishLevel();
+  }
+
+  /** Uji coba: lompat tahap (lumut → papan tulis) utawa lewati tembung (dicathet salah). */
+  skip() {
+    const { phase } = this.state;
+    if (phase === 'moss') { this.revealStone(); return; }
+    if (phase === 'revealed') { this.startBoard(); return; }
+    if (phase !== 'board' || this.state.busy) return;
+    this.state.busy = true;
+    const index = this.state.wordIndex;
+    const word = WORDS[index];
+    this.answers.push({ question: word.latin, playerAnswer: '', correctAnswer: word.aksara, correct: false, note: 'Dilewati' });
+    const chip = this.$(`l1-chip-${index}`);
+    chip.classList.remove('wa-chip-active');
+    chip.classList.add('wa-chip-wrong');
+    this.updateHud();
     if (index < WORDS.length - 1) this.showWord(index + 1);
     else this.finishLevel();
   }
