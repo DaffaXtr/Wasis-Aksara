@@ -2,9 +2,10 @@ import Phaser from 'phaser';
 import SaveManager from '../managers/SaveManager.js';
 import ScoreManager from '../managers/ScoreManager.js';
 import { level3Data } from '../data/level3Data.js';
+import { getCandi } from '../data/levelData.js';
 import level3Template from '../templates/Level3Overlay.html?raw';
 import { createAksaraKeyboard } from '../ui/aksaraKeyboard.js';
-import { addAudioToggle, confirmLeaveLevel, showFeedback, showHistoryPopup, showKeyboardTutorial } from '../ui/overlayKit.js';
+import { addAudioToggle, confirmLeaveLevel, fitText, showFeedback, showGuide, showHistoryPopup, showKeyboardTutorial } from '../ui/overlayKit.js';
 import { isSameAksara } from '../utils/aksara.js';
 import { sfxOpen, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
@@ -14,7 +15,7 @@ const latinOf = (sentence) => `${sentence.chunks.map(([, latin]) => latin).join(
 
 /**
  * Level3Scene: "Nemokke Ukara".
- * Alur: sejarah candi → nemu gulungan kertas → perintah → 5 ukara siji-siji:
+ * Alur: sejarah Gapura Bajang Ratu (3D/AR) → Ki Pandhu → nemu gulungan kertas → perintah → 10 ukara siji-siji:
  *       klik tembung sing salah → tulis sing bener nganggo keyboard aksara (tutorial sepisan) → papan skor.
  */
 export default class Level3Scene extends Phaser.Scene {
@@ -35,7 +36,7 @@ export default class Level3Scene extends Phaser.Scene {
 
     this.gameContainer = document.getElementById('wasis-aksara-game')?.parentElement;
     if (this.gameContainer) {
-      this.gameContainer.style.backgroundImage = "linear-gradient(rgba(20,14,8,.45), rgba(20,14,8,.45)), url('/assets/images/Bg_CandiTikusNew.webp')";
+      this.gameContainer.style.backgroundImage = `linear-gradient(rgba(20,14,8,.5), rgba(20,14,8,.5)), url('${getCandi(3).background}')`;
       this.gameContainer.style.backgroundSize = 'cover';
       this.gameContainer.style.backgroundPosition = 'center';
     }
@@ -56,6 +57,8 @@ export default class Level3Scene extends Phaser.Scene {
     this.time.delayedCall(150, () => this.els['l3-hud'].classList.replace('opacity-0', 'opacity-100'));
     this.time.delayedCall(400, async () => {
       await showHistoryPopup(3);
+      if (!this.sys.isActive()) return;
+      await showGuide(3);
       if (this.sys.isActive()) this.showRolledScroll();
     });
     this.time.addEvent({ delay: 1000, loop: true, callback: () => this.updateTime() });
@@ -118,6 +121,7 @@ export default class Level3Scene extends Phaser.Scene {
       return chunk;
     });
     this.els['l3-sentence'].replaceChildren(...this.chunkEls, '꧉');
+    fitText(this.els['l3-sentence'], 40, 22);
 
     this.els['l3-prompt'].classList.remove('invisible');
     this.closePanel();
