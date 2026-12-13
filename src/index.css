@@ -266,6 +266,11 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .wa-chip-done { border-color: var(--color-state-success); background: rgba(109,181,109,.2); color: #bfe3bf; }
 .wa-chip-wrong { border-color: var(--color-state-error); background: rgba(201,91,79,.2); color: #f0b5ad; text-decoration: line-through; }
 
+/* Karakter pemandu Ki Pandhu: cangkem obah nalika ngomong */
+@keyframes wa-talk { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1.25); } }
+.kp-mouth { transform-box: fill-box; transform-origin: center; transform: scaleY(.35); }
+.kp-guide.is-talking .kp-mouth { animation: wa-talk .26s ease-in-out infinite; }
+
 /* Full-viewport Modal Container & Backdrop that seamlessly covers 100% of any screen aspect ratio */
 .wa-modal-container {
   position: absolute;

@@ -3,7 +3,7 @@ import { getCandi, getLevel } from '../data/levelData.js';
 import { sfxError, sfxOpen, sfxReward, sfxSuccess } from '../utils/sfx.js';
 
 /**
- * overlayKit: Komponen DOM bersama untuk semua level (popup sejarah, feedback jawaban, item hadiah).
+ * overlayKit: Komponen DOM bersama untuk semua level (popup sejarah, karakter pemandu, feedback jawaban, item hadiah).
  * Semua elemen ditempel ke #ui-overlay-container (kanvas UI 1280×720) dan dihapus setelah selesai.
  * Setiap fungsi mengembalikan Promise yang selesai saat pemain menutup komponen.
  */
@@ -154,6 +154,147 @@ export function showHistoryPopup(level) {
   openModal(modal);
   return new Promise((resolve) => {
     slot('next').onclick = () => closeModal(modal, resolve);
+  });
+}
+
+// Karakter pemandu "Ki Pandhu" (SVG sauntara, bisa diganti gambar): blangkon, beskap, lan kumis.
+const GUIDE_SVG = `
+<svg viewBox="0 0 220 260" class="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="kp-beskap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b20"/><stop offset="1" stop-color="#1f1510"/></linearGradient>
+    <linearGradient id="kp-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d5e"/><stop offset="1" stop-color="#a86f45"/></linearGradient>
+    <pattern id="kp-batik" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#5a3418"/><circle cx="6" cy="6" r="3" fill="none" stroke="#d4a64a" stroke-width="1.2"/><circle cx="0" cy="0" r="1.4" fill="#d4a64a"/><circle cx="12" cy="12" r="1.4" fill="#d4a64a"/></pattern>
+  </defs>
+  <path d="M22 260 Q26 182 110 172 Q194 182 198 260 Z" fill="url(#kp-beskap)"/>
+  <path d="M110 174 L88 260 H132 Z" fill="#f3e6c8"/>
+  <path d="M110 176 L96 260 H124 Z" fill="url(#kp-batik)"/>
+  <circle cx="134" cy="206" r="3.5" fill="#d4a64a"/><circle cx="136" cy="226" r="3.5" fill="#d4a64a"/><circle cx="138" cy="246" r="3.5" fill="#d4a64a"/>
+  <rect x="96" y="150" width="28" height="28" rx="8" fill="url(#kp-skin)"/>
+  <ellipse cx="110" cy="112" rx="46" ry="52" fill="url(#kp-skin)"/>
+  <ellipse cx="64" cy="116" rx="7" ry="11" fill="#b67a4e"/><ellipse cx="156" cy="116" rx="7" ry="11" fill="#b67a4e"/>
+  <path d="M60 96 Q60 46 110 44 Q160 46 160 96 Q150 78 110 76 Q70 78 60 96 Z" fill="url(#kp-batik)" stroke="#3a220c" stroke-width="2"/>
+  <path d="M60 96 Q110 70 160 96" fill="none" stroke="#d4a64a" stroke-width="3"/>
+  <ellipse cx="160" cy="92" rx="10" ry="14" fill="url(#kp-batik)" stroke="#3a220c" stroke-width="2"/>
+  <path d="M84 104 Q93 99 101 104" fill="none" stroke="#3a2416" stroke-width="3" stroke-linecap="round"/>
+  <path d="M119 104 Q127 99 136 104" fill="none" stroke="#3a2416" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="93" cy="113" rx="4" ry="4.5" fill="#2a1a10"/><ellipse cx="127" cy="113" rx="4" ry="4.5" fill="#2a1a10"/>
+  <circle cx="94.5" cy="111.5" r="1.3" fill="#fff"/><circle cx="128.5" cy="111.5" r="1.3" fill="#fff"/>
+  <path d="M110 116 Q106 130 110 133 Q114 134 116 131" fill="none" stroke="#8a5534" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M90 140 Q110 132 130 140 Q120 146 110 142 Q100 146 90 140 Z" fill="#e8e1d4"/>
+  <ellipse class="kp-mouth" cx="110" cy="148" rx="7" ry="3.5" fill="#6b2d1c"/>
+</svg>`;
+
+/** Suara Jawa/Indonesia saka mesin teks-dadi-swara browser (yen ana). */
+function pickVoice() {
+  const voices = window.speechSynthesis?.getVoices() || [];
+  return voices.find((voice) => /^jv/i.test(voice.lang)) || voices.find((voice) => /^id/i.test(voice.lang)) || null;
+}
+
+function waitForVoices() {
+  if (!window.speechSynthesis) return Promise.resolve(null);
+  if (window.speechSynthesis.getVoices().length) return Promise.resolve(pickVoice());
+  return new Promise((resolve) => {
+    const done = () => resolve(pickVoice());
+    window.speechSynthesis.addEventListener('voiceschanged', done, { once: true });
+    setTimeout(done, 800);
+  });
+}
+
+/**
+ * Karakter pemandu (audiovisual) sing tampil sawise popup sejarah/AR candi: nyapa, nerangake
+ * sejarah ringkes, lan misi tantangan ing level kasebut (`levelData[].guide`).
+ * Teks diketik alon-alon lan diwaca nganggo swara browser (yen ana swara Jawa/Indonesia lan ora bisu).
+ * @param {number} level
+ * @param {{ finishLabel?: string }} options - label tombol ing ukara pungkasan
+ */
+export async function showGuide(level, { finishLabel = 'Miwiti Misi' } = {}) {
+  const lines = getLevel(level)?.guide || [];
+  if (!lines.length) return;
+  const voice = await waitForVoices();
+  const modal = mount(`
+    <div class="wa-modal-container z-60 opacity-0 transition-opacity duration-300" style="background-color: rgba(0,0,0,.55); backdrop-filter: none;">
+      <div class="relative flex h-[720px] w-[1280px] items-end justify-center gap-0 pb-10">
+        <div class="kp-guide relative h-[300px] w-[254px] shrink-0 animate-wa-float drop-shadow-[0_14px_24px_rgba(0,0,0,.6)]">${GUIDE_SVG}</div>
+        <div class="relative mb-16 flex min-h-[200px] w-[700px] flex-col rounded-2xl border-2 border-majapahit-gold bg-stone-dark/97 px-7 pb-5 pt-5 shadow-[0_15px_40px_rgba(0,0,0,0.85)]">
+          <span class="absolute -left-[14px] bottom-10 h-6 w-6 rotate-45 border-b-2 border-l-2 border-majapahit-gold bg-stone-dark"></span>
+          <div class="flex items-center justify-between">
+            <p class="font-cinzel text-[16px] font-bold tracking-wider text-majapahit-light-gold">Ki Pandhu <span class="font-poppins text-[10px] font-semibold uppercase tracking-widest text-stone-soft/60">· Pemandu Candi</span></p>
+            <span data-slot="step" class="font-poppins text-[11px] font-bold text-stone-soft/60"></span>
+          </div>
+          <p data-slot="text" class="mt-3 min-h-[84px] flex-1 font-poppins text-[16px] leading-relaxed text-majapahit-cream"></p>
+          <div class="mt-3 flex items-center justify-between">
+            <button data-slot="voice" class="wa-util h-10 gap-2 px-4 cursor-pointer" title="Rungokake maneh"></button>
+            <button data-slot="next" class="kenney-button h-11 w-[200px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95"></button>
+          </div>
+        </div>
+      </div>
+    </div>`);
+
+  const slot = (name) => modal.querySelector(`[data-slot="${name}"]`);
+  const guide = modal.querySelector('.kp-guide');
+  const canSpeak = Boolean(window.speechSynthesis && voice);
+  let step = 0;
+  let typing = null;
+
+  const stopSpeech = () => { if (canSpeak) window.speechSynthesis.cancel(); };
+  const speak = (text) => {
+    stopSpeech();
+    if (!canSpeak || AudioManager.isMuted) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.rate = 0.95;
+    utterance.onstart = () => guide.classList.add('is-talking');
+    utterance.onend = () => guide.classList.remove('is-talking');
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const finishTyping = () => {
+    clearInterval(typing);
+    typing = null;
+    slot('text').textContent = lines[step];
+    if (!window.speechSynthesis?.speaking) guide.classList.remove('is-talking');
+  };
+
+  const show = () => {
+    const text = lines[step];
+    slot('step').textContent = `${step + 1} / ${lines.length}`;
+    slot('next').textContent = step === lines.length - 1 ? `${finishLabel} ›` : 'Lanjut ›';
+    slot('text').textContent = '';
+    guide.classList.add('is-talking');
+    let index = 0;
+    clearInterval(typing);
+    typing = setInterval(() => {
+      slot('text').textContent += text[index++];
+      if (index >= text.length) finishTyping();
+    }, 24);
+    speak(text);
+  };
+
+  slot('voice').innerHTML = canSpeak
+    ? '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span>Rungokake</span>'
+    : '<span class="text-stone-soft/50">Swara ora kasedhiya</span>';
+  slot('voice').disabled = !canSpeak;
+  slot('voice').onclick = () => {
+    if (AudioManager.isMuted) AudioManager.toggleMute();
+    speak(lines[step]);
+  };
+
+  sfxOpen();
+  show();
+  openModal(modal);
+  return new Promise((resolve) => {
+    slot('next').onclick = () => {
+      if (typing) { finishTyping(); return; }
+      if (step < lines.length - 1) {
+        step += 1;
+        show();
+        return;
+      }
+      stopSpeech();
+      slot('next').onclick = null;
+      closeModal(modal, resolve);
+    };
   });
 }
 
