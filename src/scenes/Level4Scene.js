@@ -5,7 +5,7 @@ import { level4Data } from '../data/level4Data.js';
 import { getCandi } from '../data/levelData.js';
 import level4Template from '../templates/Level4Overlay.html?raw';
 import { createAksaraKeyboard } from '../ui/aksaraKeyboard.js';
-import { addAudioToggle, confirmLeaveLevel, showFeedback, showGuide, showHistoryPopup, showKeyboardTutorial } from '../ui/overlayKit.js';
+import { addAudioToggle, addSkipButton, confirmLeaveLevel, showFeedback, showGuide, showHistoryPopup, showKeyboardTutorial } from '../ui/overlayKit.js';
 import { checkAksaraWriting } from '../utils/aksara.js';
 import { sfxError, sfxOpen, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
@@ -61,6 +61,7 @@ export default class Level4Scene extends Phaser.Scene {
     this.els['l4-btn-finish'].onclick = () => this.finishComic();
     this.els['l4-btn-exit'].onclick = () => this.leaveToMap();
     addAudioToggle(this.els['l4-btn-exit']);
+    addSkipButton(this.els['l4-btn-exit'], () => this.skip());
 
     this.time.delayedCall(150, () => this.els['l4-hud'].classList.replace('opacity-0', 'opacity-100'));
     this.time.delayedCall(400, async () => {
@@ -207,6 +208,28 @@ export default class Level4Scene extends Phaser.Scene {
     this.els['l4-msg'].className = `flex flex-1 items-center justify-center text-center font-poppins text-[11px] font-semibold leading-snug ${text ? colorClass : 'text-stone-soft/70'}`;
   }
 
+  /**
+   * Uji coba: lompat tahap (prompt → tema pertama) utawa isi gelembung kosong nganggo conto
+   * wangsulan banjur rampungake komik.
+   */
+  skip() {
+    const { phase } = this.state;
+    if (phase === 'prompt') { this.showThemes(); return; }
+    if (phase === 'themes') { this.chooseTheme(level4Data.themes[0]); return; }
+    if (phase !== 'comic' || this.state.busy) return;
+    this.bubbles.forEach((entry) => {
+      if (checkAksaraWriting(entry.value, { minClusters: level4Data.minClusters }).ok) return;
+      entry.tokens = [...entry.info.example.aksara];
+      entry.value = entry.info.example.aksara;
+      entry.skipped = true;
+      entry.element.querySelector('.l4-bubble-text').textContent = entry.value;
+      entry.element.classList.add('is-filled');
+      entry.element.classList.remove('is-invalid');
+    });
+    this.updateHud();
+    this.finishComic();
+  }
+
   // ─── 4. Rampungake: priksa panulisan saben gelembung ────────────────────────
 
   async finishComic() {
@@ -230,22 +253,22 @@ export default class Level4Scene extends Phaser.Scene {
     this.keyboard.setDisabled(true);
     this.els['l4-btn-finish'].disabled = true;
     this.bubbles.forEach((entry) => entry.element.classList.remove('is-active'));
-    const answers = this.bubbles.map(({ info, panelIndex, value }) => ({
+    const answers = this.bubbles.map(({ info, panelIndex, value, skipped }) => ({
       question: `Panel ${panelIndex + 1} · ${info.speaker}: ${info.prompt}`,
       playerAnswer: value,
       correctAnswer: info.example.aksara,
-      correct: true,
-      note: `Conto: “${info.example.latin}”`
+      correct: !skipped,
+      note: skipped ? `Dilewati (diisi conto). Conto: “${info.example.latin}”` : `Conto: “${info.example.latin}”`
     }));
-    answers.forEach(() => ScoreManager.addBonus(level4Data.scoring.perBubble));
+    answers.filter((answer) => answer.correct).forEach(() => ScoreManager.addBonus(level4Data.scoring.perBubble));
 
-    await showFeedback(true);
+    await showFeedback(answers.some((answer) => answer.correct));
     if (!this.sys.isActive()) return;
     this.state.phase = 'finished';
     this.state.timerRunning = false;
     this.els['l4-kb-panel'].classList.add('translate-y-full');
     const score = ScoreManager.currentScore;
-    const stars = ScoreManager.starsFromCorrect(answers.length, answers.length);
+    const stars = ScoreManager.starsFromCorrect(answers.filter((answer) => answer.correct).length, answers.length);
     this.time.delayedCall(1400, () => {
       this.els['level4-overlay'].style.opacity = '0';
       fadeTransitionOut(this, 500, () => this.scene.start('ResultScene', {
