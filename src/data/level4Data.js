@@ -1,24 +1,115 @@
 /**
- * level4Data: Isi Level 4 "TTS Aksara Jawa" (Brief Prototipe).
- * Grid 10×7, 1 kotak = 1 suku kata aksara (kluster, lihat splitAksara).
- * Susunan dibuat otomatis agar persilangan selalu pada kluster yang sama dan
- * tidak ada tembung yang menempel sejajar. row/col = kotak pertama tembung.
- * DRAF SEMENTARA: pitakon & tembung menunggu naskah final dari pengembang materi.
+ * level4Data: Isi Level 4 "Komik Mini Aksara" — Candi Wringin Lawang (Brief Prototipe REVISI).
+ * Siswa milih 1 saka 3 tema. Saben tema ana 3 panel; saben panel ana gelembung pacelathon kosong
+ * sing kudu diisi nganggo aksara Jawa. Wangsulan bebas (kreatif), mula sing dipriksa yaiku
+ * panulisan sing trep (aksara dhisik, sandhangan sawise) lan dawane, dudu tembung sing persis.
+ * `example` dituduhake ing papan skor minangka conto wangsulan.
+ *
+ * scene: latar panel — 'home' (omah), 'candi' (foto Wringin Lawang), 'class' (kelas).
+ * cast: paraga ing panel (emoji sauntara, bisa diganti gambar).
  */
 export const level4Data = {
-  width: 10,
-  height: 7,
-  words: [
-    { latin: 'Tikus', answer: 'ꦠꦶꦏꦸꦱ꧀', row: 4, col: 0, dir: 'across', clue: 'Jenenge candi patirtan ing Trowulan: Candi ….' },
-    { latin: 'agama', answer: 'ꦲꦒꦩ', row: 2, col: 2, dir: 'across', clue: 'Hindu lan Buddha iku jenenge ….' },
-    { latin: 'patirtan', answer: 'ꦥꦠꦶꦂꦠꦤ꧀', row: 4, col: 4, dir: 'across', clue: 'Papan adus suci jaman biyen, wujude Candi Tikus.' },
-    { latin: 'wulan', answer: 'ꦮꦸꦭꦤ꧀', row: 2, col: 7, dir: 'across', clue: 'Rembulan; uga tegese sasi ing tanggalan.' },
-    { latin: 'kutha', answer: 'ꦏꦸꦛ', row: 4, col: 1, dir: 'down', clue: 'Papan sing akeh omah lan wonge, kosok baline desa.' },
-    { latin: 'adus', answer: 'ꦲꦢꦸꦱ꧀', row: 2, col: 2, dir: 'down', clue: 'Ngresiki awak nganggo banyu, kaya ing patirtan.' },
-    { latin: 'Majapahit', answer: 'ꦩꦗꦥꦲꦶꦠ꧀', row: 2, col: 4, dir: 'down', clue: 'Karajan gedhe sing mbangun Candi Tikus.' },
-    { latin: 'Trowulan', answer: 'ꦠꦿꦺꦴꦮꦸꦭꦤ꧀', row: 1, col: 7, dir: 'down', clue: 'Papan dumunung Candi Tikus ing Mojokerto.' },
-    { latin: 'taman', answer: 'ꦠꦩꦤ꧀', row: 4, col: 6, dir: 'down', clue: 'Papan sing akeh kembang lan wit-witan.' },
-    { latin: 'kraton', answer: 'ꦏꦿꦠꦺꦴꦤ꧀', row: 0, col: 9, dir: 'down', clue: 'Omahe ratu utawa raja.' }
+  prompt: 'Ing Gapura Wringin Lawang, Baskara nemokake lembaran prasasti kang isine crita ora rampung. Kanggo mbukak gerbang pungkasan, dheweke kudu ngrampungake crita kasebut kanthi nggawe komik nggunakake aksara Jawa.',
+  // Minimal suku kata aksara ing saben gelembung
+  minClusters: 3,
+  themes: [
+    {
+      id: 'dolan',
+      title: 'Dolan Menyang Wringin Lawang',
+      icon: '🚗',
+      summary: 'Ngrancang dolan karo kulawarga, takon sejarah marang pemandu, banjur crita ing ngarep kelas.',
+      panels: [
+        {
+          caption: 'Siswa ngrancang dolan menyang Candi Wringin Lawang bareng kulawargane.',
+          scene: 'home',
+          cast: ['🧒', '👨‍👩‍👧'],
+          bubbles: [
+            { speaker: 'Siswa', prompt: 'Ajaken kulawargamu dolan menyang candi.', example: { latin: 'Ayo dolan menyang candi!', aksara: 'ꦲꦪꦺꦴꦢꦺꦴꦭꦤ꧀ꦩꦼꦚꦁꦕꦤ꧀ꦢꦶ꧉' } }
+          ]
+        },
+        {
+          caption: 'Tekan candi, siswa ngamati bangunan lan takon sejarahe marang pemandu. Pemandu banjur mangsuli.',
+          scene: 'candi',
+          cast: ['🧒', '👨‍🦳'],
+          bubbles: [
+            { speaker: 'Siswa', prompt: 'Takona sejarah candi marang pemandu.', example: { latin: 'Candi iki dibangun kapan?', aksara: 'ꦕꦤ꧀ꦢꦶꦲꦶꦏꦶꦢꦶꦧꦔꦸꦤ꧀ꦏꦥꦤ꧀' } },
+            { speaker: 'Pemandu', prompt: 'Wangsulana pitakone siswa.', example: { latin: 'Iki tinggalan Majapahit.', aksara: 'ꦲꦶꦏꦶꦠꦶꦁꦒꦭꦤ꧀ꦩꦗꦥꦲꦶꦠ꧀꧉' } }
+          ]
+        },
+        {
+          caption: 'Esuke ing sekolah, siswa nyritakake pengalamane ing ngarep kelas.',
+          scene: 'class',
+          cast: ['🧒', '👩‍🏫'],
+          bubbles: [
+            { speaker: 'Siswa', prompt: 'Critakna pengalamanmu ing ngarep kelas.', example: { latin: 'Aku wingi dolan menyang Wringin Lawang.', aksara: 'ꦲꦏꦸꦮꦶꦔꦶꦢꦺꦴꦭꦤ꧀ꦩꦼꦚꦁꦮꦿꦶꦔꦶꦤ꧀ꦭꦮꦁ꧉' } }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'nguri',
+      title: 'Nguri-Uri Budaya',
+      icon: '🛡️',
+      summary: 'Study tour bareng kanca, weruh kanca ngrusak candi, banjur ngelingake supaya njaga peninggalan sejarah.',
+      panels: [
+        {
+          caption: 'Siswa study tour menyang Wringin Lawang bareng kanca-kancane.',
+          scene: 'candi',
+          cast: ['🧒', '👫'],
+          bubbles: [
+            { speaker: 'Siswa', prompt: 'Ajaken kanca-kancamu sinau ing candi.', example: { latin: 'Ayo sinau ing Wringin Lawang!', aksara: 'ꦲꦪꦺꦴꦱꦶꦤꦲꦸꦲꦶꦁꦮꦿꦶꦔꦶꦤ꧀ꦭꦮꦁ꧉' } }
+          ]
+        },
+        {
+          caption: 'Siswa weruh kancane liyane tumindak ngrusak bangunan candi.',
+          scene: 'candi',
+          cast: ['😈', '🧒'],
+          bubbles: [
+            { speaker: 'Kanca', prompt: 'Tulisen apa sing diucapake kanca sing arep ngrusak candi.', example: { latin: 'Aku arep nulis ing bata.', aksara: 'ꦲꦏꦸꦲꦫꦼꦥ꧀ꦤꦸꦭꦶꦱ꧀ꦲꦶꦁꦧꦠ꧉' } }
+          ]
+        },
+        {
+          caption: 'Siswa nyenyuda tumindake kancane lan ngelingake supaya tansah njaga lan ngrumat peninggalan sejarah.',
+          scene: 'candi',
+          cast: ['🧒', '😔'],
+          bubbles: [
+            { speaker: 'Siswa', prompt: 'Elingna kancamu supaya ora ngrusak candi.', example: { latin: 'Aja ngrusak candi, ayo dijaga!', aksara: 'ꦲꦗꦔꦿꦸꦱꦏ꧀ꦕꦤ꧀ꦢꦶ꧈ꦲꦪꦺꦴꦢꦶꦗꦒ꧉' } }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'sinau',
+      title: 'Sinau Sejarah',
+      icon: '📚',
+      summary: 'Takon marang pemandu apa gunane sinau sejarah, banjur ngajak kanca-kanca nepungi peninggalan sejarah.',
+      panels: [
+        {
+          caption: 'Siswa ana ing lingkungan candi, banjur takon marang pemandu kenapa kita perlu sinau sejarah candi.',
+          scene: 'candi',
+          cast: ['🧒', '👨‍🦳'],
+          bubbles: [
+            { speaker: 'Siswa', prompt: 'Takona marang pemandu kenapa kudu sinau sejarah.', example: { latin: 'Kenapa kita kudu sinau sejarah?', aksara: 'ꦏꦼꦤꦥꦏꦶꦠꦏꦸꦢꦸꦱꦶꦤꦲꦸꦱꦼꦗꦫꦃ' } }
+          ]
+        },
+        {
+          caption: 'Pemandu nerangake wangsulane.',
+          scene: 'candi',
+          cast: ['👨‍🦳', '🧒'],
+          bubbles: [
+            { speaker: 'Pemandu', prompt: 'Terangna gunane sinau sejarah.', example: { latin: 'Sejarah iku guru kang becik.', aksara: 'ꦱꦼꦗꦫꦃꦲꦶꦏꦸꦒꦸꦫꦸꦏꦁꦧꦼꦕꦶꦏ꧀꧉' } }
+          ]
+        },
+        {
+          caption: 'Siswa ngerti pentinge sinau sejarah, lan ngajak kanca-kancane nepungi peninggalan sejarah.',
+          scene: 'candi',
+          cast: ['🧒', '👫'],
+          bubbles: [
+            { speaker: 'Siswa', prompt: 'Ajaken kanca-kancamu nepungi peninggalan sejarah.', example: { latin: 'Ayo kanca, padha sinau sejarah!', aksara: 'ꦲꦪꦺꦴꦏꦚ꧀ꦕ꧈ꦥꦝꦱꦶꦤꦲꦸꦱꦼꦗꦫꦃ꧉' } }
+          ]
+        }
+      ]
+    }
   ],
-  scoring: { correct: 100 }
+  scoring: { perBubble: 100 }
 };
