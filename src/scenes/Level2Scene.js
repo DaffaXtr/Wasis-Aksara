@@ -6,16 +6,18 @@ import { getCandi } from '../data/levelData.js';
 import level2Template from '../templates/Level2Overlay.html?raw';
 import { addAudioToggle, addSkipButton, confirmLeaveLevel, fitText, showFeedback, showGuide, showHistoryPopup } from '../ui/overlayKit.js';
 import { isSameAksara } from '../utils/aksara.js';
-import { sfxOpen, sfxWrite } from '../utils/sfx.js';
+import { sfxOpen, sfxReward, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
 const SENTENCES = level2Data.sentences;
 const DRAG_THRESHOLD = 6;
+const RUNE_MOTES = ['✦', 'ꦲ', 'ꦤ', 'ꦕ', '✦', 'ꦫ', 'ꦏ', '✦'];
 
 /**
- * Level2Scene: "Ndandani Prasasti Kuno".
- * Alur: sejarah Candi Brahu (3D/AR) → Ki Pandhu → kothak prasasti dibukak → perintah → gulungan 10 ukara rumpang
- *       → ukara siji-siji: seret (utawa klik) aksara menyang papan kosong → Priksa → papan skor.
+ * Level2Scene: "Ndandani Prasasti Kuno" — Candi Brahu.
+ * Alur: sejarah Candi Brahu (3D/AR) → Ki Pandhu → sorotan relung bilik Candi Brahu →
+ *       peti relik watu ing ndhuwur umpak bata abang → gulungan lontar (perintah + 10 lempeng rumpang) →
+ *       papan prasasti watu & pecahan watu aksara → momen prasasti wutuh sumunar → papan skor.
  */
 export default class Level2Scene extends Phaser.Scene {
   constructor() {
@@ -34,9 +36,10 @@ export default class Level2Scene extends Phaser.Scene {
     save.lastActiveScene = 'Level2Scene';
     SaveManager.save(save);
 
+    // Latar njaba kanvas 16:9 (letterbox) digawe senada karo senja Candi Brahu
     this.gameContainer = document.getElementById('wasis-aksara-game')?.parentElement;
     if (this.gameContainer) {
-      this.gameContainer.style.backgroundImage = `linear-gradient(rgba(20,14,8,.5), rgba(20,14,8,.5)), url('${getCandi(2).background}')`;
+      this.gameContainer.style.backgroundImage = `linear-gradient(rgba(28,16,9,.72), rgba(18,10,6,.82)), url('${getCandi(2).background}')`;
       this.gameContainer.style.backgroundSize = 'cover';
       this.gameContainer.style.backgroundPosition = 'center';
     }
@@ -44,13 +47,23 @@ export default class Level2Scene extends Phaser.Scene {
     this.uiContainer = document.getElementById('ui-overlay-container');
     if (this.uiContainer) this.uiContainer.innerHTML = level2Template;
     this.$ = (id) => document.getElementById(id);
-    const ids = ['level2-overlay', 'l2-hud', 'l2-time-val', 'l2-progress-val', 'l2-score-val', 'l2-btn-exit', 'l2-chest-stage', 'l2-chest-glow', 'l2-chest', 'l2-chest-hint', 'l2-command', 'l2-command-title', 'l2-command-text', 'l2-btn-command-next', 'l2-scroll', 'l2-scroll-list', 'l2-btn-scroll-next', 'l2-puzzle', 'l2-step', 'l2-sentence', 'l2-latin', 'l2-options', 'l2-btn-reset', 'l2-btn-check'];
+    const ids = [
+      'level2-overlay', 'l2-bg-scene', 'l2-bg-dim', 'l2-embers',
+      'l2-hud', 'l2-time-val', 'l2-progress-val', 'l2-score-val', 'l2-btn-exit',
+      'l2-niche-stage', 'l2-niche-btn',
+      'l2-chest-stage', 'l2-chest-glow', 'l2-chest-sparks', 'l2-chest', 'l2-chest-hint',
+      'l2-scroll', 'l2-command-title', 'l2-command-text', 'l2-scroll-list', 'l2-btn-scroll-next',
+      'l2-puzzle', 'l2-step', 'l2-pips', 'l2-tablet-card', 'l2-tablet-inner', 'l2-sentence', 'l2-latin', 'l2-correction', 'l2-options', 'l2-btn-reset', 'l2-btn-check',
+      'l2-finale', 'l2-finale-lines', 'l2-finale-summary', 'l2-btn-finale-next'
+    ];
     this.els = Object.fromEntries(ids.map((id) => [id, this.$(id)]));
     this.els['level2-overlay'].classList.remove('hidden');
 
     this.els['l2-command-title'].textContent = level2Data.command.title;
     this.els['l2-command-text'].textContent = level2Data.command.text;
+    this.buildAtmosphere();
     this.buildScrollList();
+    this.buildPips();
     this.bindEvents();
     this.updateHud();
 
@@ -58,30 +71,74 @@ export default class Level2Scene extends Phaser.Scene {
     this.time.delayedCall(400, async () => {
       await showHistoryPopup(2);
       if (!this.sys.isActive()) return;
-      await showGuide(2);
-      if (this.sys.isActive()) this.showChest();
+      await showGuide(2, { finishLabel: 'Tilikana Relung' });
+      if (this.sys.isActive()) this.showNiche();
     });
     this.time.addEvent({ delay: 1000, loop: true, callback: () => this.updateTime() });
     this.events.once('shutdown', () => this.cleanup());
   }
 
   bindEvents() {
+    this.els['l2-niche-btn'].onclick = () => this.inspectNiche();
     this.els['l2-chest'].onclick = () => this.openChest();
-    this.els['l2-btn-command-next'].onclick = () => this.showScroll();
     this.els['l2-btn-scroll-next'].onclick = () => this.startPuzzle();
     this.els['l2-btn-reset'].onclick = () => this.clearSlot();
     this.els['l2-btn-check'].onclick = () => this.checkAnswer();
+    this.els['l2-btn-finale-next'].onclick = () => this.finishLevel();
     this.els['l2-btn-exit'].onclick = () => this.leaveToMap();
     addAudioToggle(this.els['l2-btn-exit']);
     addSkipButton(this.els['l2-btn-exit'], () => this.skip());
     this.boundElements = Object.values(this.els);
   }
 
-  // ─── 1–3. Kothak prasasti → perintah → gulungan ─────────────────────────────
+  /** Partikel bledug emas & bara alus sing ngambang ing latar senja Candi Brahu. */
+  buildAtmosphere() {
+    const host = this.els['l2-embers'];
+    if (!host) return;
+    for (let i = 0; i < 22; i += 1) {
+      const ember = document.createElement('span');
+      const size = 3 + (i % 4) * 1.5;
+      const drift = ((i % 7) - 3) * 24;
+      ember.className = 'l2-ember';
+      Object.assign(ember.style, {
+        left: `${4 + ((i * 43) % 92)}%`,
+        width: `${size}px`,
+        height: `${size}px`,
+        animationDuration: `${8 + (i % 6) * 1.8}s`,
+        animationDelay: `${-(i * 1.1)}s`,
+        '--drift': `${drift}px`
+      });
+      host.appendChild(ember);
+    }
+  }
+
+  // ─── 1–3. Relung Candi Brahu → Peti Relik Watu → Gulungan Lontar ────────────
+
+  showNiche() {
+    this.state.phase = 'niche';
+    const stage = this.els['l2-niche-stage'];
+    stage.classList.remove('hidden');
+    this.fadeIn(stage);
+  }
+
+  inspectNiche() {
+    if (this.state.phase !== 'niche') return;
+    this.state.phase = 'zooming';
+    sfxOpen();
+    this.els['l2-bg-scene'].classList.add('is-zoomed');
+    this.els['l2-bg-dim'].style.backgroundColor = 'rgba(18, 11, 6, 0.42)';
+    this.fadeOut(this.els['l2-niche-stage'], true);
+    this.time.delayedCall(460, () => {
+      if (!this.sys.isActive()) return;
+      this.showChest();
+    });
+  }
 
   showChest() {
     this.state.phase = 'chest';
-    this.fadeIn(this.els['l2-chest-stage']);
+    const stage = this.els['l2-chest-stage'];
+    stage.classList.replace('hidden', 'flex');
+    this.fadeIn(stage);
   }
 
   openChest() {
@@ -90,40 +147,52 @@ export default class Level2Scene extends Phaser.Scene {
     this.els['l2-chest'].classList.add('is-open');
     this.els['l2-chest-glow'].classList.replace('opacity-0', 'opacity-100');
     this.els['l2-chest-hint'].classList.add('invisible');
+    this.spawnChestSparks();
     sfxOpen();
-    this.time.delayedCall(1000, () => {
-      if (this.state.phase !== 'opening') return;
-      this.state.phase = 'command';
-      this.showModal(this.els['l2-command']);
-    });
-  }
-
-  showScroll() {
-    if (this.state.phase !== 'command') return;
-    this.state.phase = 'to-scroll';
-    this.hideModal(this.els['l2-command']);
-    this.time.delayedCall(320, () => {
+    this.time.delayedCall(1120, () => {
+      if (this.state.phase !== 'opening' || !this.sys.isActive()) return;
       this.state.phase = 'scroll';
       this.showModal(this.els['l2-scroll']);
       sfxOpen();
     });
   }
 
-  /** Gulungan berisi kabeh ukara rumpang (aksara + Latin) sebagai gambaran awal. */
+  /** Pletikan cahya emas & aksara kuno sing mumbul nalika tutup peti watu mbukak. */
+  spawnChestSparks() {
+    const host = this.els['l2-chest-sparks'];
+    if (!host) return;
+    host.innerHTML = '';
+    for (let i = 0; i < 14; i += 1) {
+      const spark = document.createElement('span');
+      spark.className = 'l2-spark font-local-javanese';
+      spark.textContent = RUNE_MOTES[i % RUNE_MOTES.length];
+      const tx = ((i % 7) - 3) * 38 + (i % 2 ? 12 : -12);
+      const ty = -85 - (i % 5) * 26;
+      Object.assign(spark.style, {
+        fontSize: i % 3 === 0 ? '18px' : '14px',
+        animationDelay: `${(i % 5) * 0.07}s`,
+        '--tx': `${tx}px`,
+        '--ty': `${ty}px`
+      });
+      host.appendChild(spark);
+    }
+  }
+
+  /** Gulungan lontar: perintah + 10 bilah lempeng prasasti rumpang minangka gambaran awal. */
   buildScrollList() {
     SENTENCES.forEach((sentence, index) => {
       const item = document.createElement('li');
-      item.className = 'flex items-center gap-4 border-b border-[#b9975a]/50 pb-2 last:border-0';
+      item.className = 'l2-plaque-item';
       item.innerHTML = `
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#6b4a22] font-cinzel text-[13px] font-bold text-[#4a2f14]">${index + 1}</span>
-        <div class="flex flex-col">
-          <p class="whitespace-nowrap font-local-javanese pb-3 pt-1 text-[22px] leading-none text-[#3a2410]" data-slot="aksara"></p>
-          <p class="font-poppins text-[11.5px] font-semibold text-[#6b4a22]" data-slot="latin"></p>
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#6b421b] bg-[#523014] font-cinzel text-[12px] font-bold text-[#fbe5b2] shadow-xs">${index + 1}</span>
+        <div class="min-w-0 flex-1">
+          <p class="overflow-hidden text-ellipsis whitespace-nowrap pb-2.5 pt-1 font-local-javanese text-[17.5px] leading-none text-[#341e0c]" data-slot="aksara"></p>
+          <p class="truncate font-poppins text-[10.5px] font-semibold text-[#66431e]" data-slot="latin"></p>
         </div>`;
       const aksara = item.querySelector('[data-slot="aksara"]');
-      aksara.append(sentence.before, this.blankBox('mx-2 inline-block h-8 w-20 rounded-md border-2 border-dashed border-[#8b6a2b] align-middle'), sentence.after);
+      aksara.append(sentence.before, this.blankBox('l2-eroded-gap'), sentence.after);
       const latin = item.querySelector('[data-slot="latin"]');
-      latin.append(sentence.latin[0], this.blankBox('mx-1 inline-block w-16 border-b-2 border-dashed border-[#8b6a2b]'), sentence.latin[1]);
+      latin.append(sentence.latin[0], this.blankBox('mx-1 inline-block w-11 border-b-2 border-dashed border-[#7c4a21]'), sentence.latin[1]);
       this.els['l2-scroll-list'].appendChild(item);
     });
   }
@@ -134,7 +203,31 @@ export default class Level2Scene extends Phaser.Scene {
     return box;
   }
 
-  // ─── 4. Ndandani ukara siji-siji ────────────────────────────────────────────
+  buildPips() {
+    const wrap = this.els['l2-pips'];
+    wrap.innerHTML = '';
+    SENTENCES.forEach((_, idx) => {
+      const pip = document.createElement('span');
+      pip.className = 'l2-pip';
+      pip.dataset.idx = String(idx);
+      wrap.appendChild(pip);
+    });
+  }
+
+  updatePips() {
+    const pips = this.els['l2-pips'].children;
+    for (let i = 0; i < pips.length; i += 1) {
+      const pip = pips[i];
+      pip.className = 'l2-pip';
+      if (i < this.answers.length) {
+        pip.classList.add(this.answers[i].correct ? 'is-done' : 'is-fail');
+      } else if (i === this.state.index && this.state.phase === 'puzzle') {
+        pip.classList.add('is-current');
+      }
+    }
+  }
+
+  // ─── 4. Ndandani Prasasti Siji-siji ─────────────────────────────────────────
 
   startPuzzle() {
     if (this.state.phase !== 'scroll') return;
@@ -142,6 +235,9 @@ export default class Level2Scene extends Phaser.Scene {
     this.state.timerRunning = true;
     this.hideModal(this.els['l2-scroll']);
     this.fadeOut(this.els['l2-chest-stage'], true);
+    this.els['l2-bg-scene'].classList.remove('is-zoomed');
+    this.els['l2-bg-scene'].classList.add('is-gameplay');
+    this.els['l2-bg-dim'].style.backgroundColor = 'rgba(16, 10, 6, 0.48)';
     const puzzle = this.els['l2-puzzle'];
     puzzle.classList.replace('hidden', 'flex');
     this.fadeIn(puzzle);
@@ -153,7 +249,10 @@ export default class Level2Scene extends Phaser.Scene {
     this.state.index = index;
     this.state.placed = null;
     this.state.busy = false;
-    this.els['l2-step'].textContent = `Ukara ${index + 1} / ${SENTENCES.length}`;
+    this.els['l2-step'].textContent = `Larik ${index + 1} / ${SENTENCES.length}`;
+    this.els['l2-tablet-card'].classList.remove('is-restored');
+    this.els['l2-correction'].classList.replace('flex', 'hidden');
+    this.els['l2-correction'].innerHTML = '';
 
     this.slot = document.createElement('span');
     this.slot.className = 'l2-slot';
@@ -162,20 +261,23 @@ export default class Level2Scene extends Phaser.Scene {
     fitText(this.els['l2-sentence'], 42, 24);
 
     const target = document.createElement('span');
-    target.className = 'mx-1 rounded-md border-b-2 border-dashed border-[#2c2924] bg-[#2c2924]/10 px-2';
+    target.className = 'mx-1 rounded-md border border-majapahit-gold/55 bg-majapahit-gold/20 px-2.5 py-0.5 text-majapahit-light-gold';
     target.textContent = sentence.latinAnswer;
     this.els['l2-latin'].replaceChildren(sentence.latin[0], target, sentence.latin[1]);
 
     const options = Phaser.Utils.Array.Shuffle([sentence.answer, ...sentence.distractors]);
-    this.els['l2-options'].replaceChildren(...options.map((value) => this.createTile(value)));
+    this.els['l2-options'].replaceChildren(...options.map((value, shardIdx) => this.createTile(value, shardIdx)));
+    this.updatePips();
     this.updateButtons();
   }
 
-  createTile(value) {
+  createTile(value, shardIdx) {
     const tile = document.createElement('button');
+    tile.type = 'button';
     tile.className = 'l2-tile animate-wa-pop';
-    tile.textContent = value;
+    tile.dataset.shard = String(shardIdx % 4);
     tile.dataset.value = value;
+    tile.textContent = value;
     // Animasi muncul (fill-mode both) menahan opacity, jadi dilepas agar status `is-used` terlihat
     tile.addEventListener('animationend', () => tile.classList.remove('animate-wa-pop'), { once: true });
     tile.addEventListener('pointerdown', (event) => this.onTileDown(event, tile));
@@ -225,7 +327,7 @@ export default class Level2Scene extends Phaser.Scene {
   onTileUp(event) {
     if (!this.drag) return;
     const { tile, ghost } = this.drag;
-    // Klik tanpa seret = langsung pasang; seret = pasang hanya jika dilepas di atas papan kosong
+    // Klik tanpa seret = langsung pasang; seret = pasang hanya jika dilepas di atas ceruk kosong
     if (!ghost || this.isOverSlot(event)) this.placeTile(tile);
     this.endDrag();
   }
@@ -245,9 +347,48 @@ export default class Level2Scene extends Phaser.Scene {
     tile.classList.add('is-used');
     this.slot.textContent = tile.dataset.value;
     this.slot.classList.add('is-filled');
+    this.slot.classList.remove('is-snapped');
+    void this.slot.offsetWidth;
+    this.slot.classList.add('is-snapped');
     fitText(this.els['l2-sentence'], 42, 24);
+    this.spawnSlotBurst('place');
     sfxWrite();
     this.updateButtons();
+  }
+
+  /** Bledug watu & kilau tipis ing pinggir ceruk nalika pecahan dipasang utawa pulih. */
+  spawnSlotBurst(mode = 'place') {
+    const inner = this.els['l2-tablet-inner'];
+    if (!inner || !this.slot) return;
+    const innerRect = inner.getBoundingClientRect();
+    const slotRect = this.slot.getBoundingClientRect();
+    const scale = (this.uiContainer.getBoundingClientRect().width || 1280) / 1280;
+    const cx = (slotRect.left - innerRect.left + slotRect.width / 2) / scale;
+    const cy = (slotRect.top - innerRect.top + slotRect.height / 2) / scale;
+    const count = mode === 'correct' ? 14 : 9;
+
+    for (let i = 0; i < count; i += 1) {
+      const puff = document.createElement('span');
+      const angle = (Math.PI * 2 * i) / count;
+      const dist = (mode === 'correct' ? 68 : 48) + (i % 3) * 16;
+      const size = mode === 'correct' ? 6 + (i % 3) * 2 : 5 + (i % 3) * 2;
+      const isGold = mode === 'correct' || i % 2 === 0;
+      puff.className = 'l2-dust-puff';
+      Object.assign(puff.style, {
+        left: `${cx + Math.cos(angle) * 36}px`,
+        top: `${cy + Math.sin(angle) * 18}px`,
+        width: `${size}px`,
+        height: `${size}px`,
+        background: isGold
+          ? 'radial-gradient(circle, #fff5cc 0%, #e5b34b 75%, transparent 100%)'
+          : 'radial-gradient(circle, #c8bea8 0%, #7d7365 80%, transparent 100%)',
+        boxShadow: isGold ? '0 0 8px rgba(255,222,135,.85)' : 'none',
+        '--dx': `${Math.cos(angle) * dist}px`,
+        '--dy': `${Math.sin(angle) * (dist * 0.65)}px`
+      });
+      inner.appendChild(puff);
+      setTimeout(() => puff.remove(), 580);
+    }
   }
 
   clearSlot() {
@@ -255,7 +396,8 @@ export default class Level2Scene extends Phaser.Scene {
     this.state.placed.classList.remove('is-used');
     this.state.placed = null;
     this.slot.textContent = '';
-    this.slot.classList.remove('is-filled');
+    this.slot.classList.remove('is-filled', 'is-snapped');
+    fitText(this.els['l2-sentence'], 42, 24);
     this.updateButtons();
   }
 
@@ -265,12 +407,13 @@ export default class Level2Scene extends Phaser.Scene {
     this.els['l2-btn-reset'].disabled = empty;
   }
 
-  /** Uji coba: lompat tahap (kothak → perintah → gulungan → papan) utawa lewati ukara (dicathet salah). */
+  /** Uji coba: lompat tahap (relung → peti → lontar → papan → finale) utawa lewati ukara. */
   skip() {
     const { phase } = this.state;
+    if (phase === 'niche') { this.inspectNiche(); return; }
     if (phase === 'chest') { this.openChest(); return; }
-    if (phase === 'command') { this.showScroll(); return; }
     if (phase === 'scroll') { this.startPuzzle(); return; }
+    if (phase === 'finale') { this.finishLevel(); return; }
     if (phase !== 'puzzle' || this.state.busy) return;
     this.state.busy = true;
     this.endDrag();
@@ -283,8 +426,9 @@ export default class Level2Scene extends Phaser.Scene {
       note: 'Dilewati'
     });
     this.updateHud();
+    this.updatePips();
     if (this.state.index < SENTENCES.length - 1) this.showSentence(this.state.index + 1);
-    else this.finishLevel();
+    else this.showFinale();
   }
 
   async checkAnswer() {
@@ -294,7 +438,18 @@ export default class Level2Scene extends Phaser.Scene {
     const sentence = SENTENCES[this.state.index];
     const value = this.state.placed.dataset.value;
     const correct = isSameAksara(value, sentence.answer);
+
     this.slot.classList.add(correct ? 'is-correct' : 'is-wrong');
+    if (correct) {
+      this.els['l2-tablet-card'].classList.add('is-restored');
+      this.spawnSlotBurst('correct');
+    } else {
+      const box = this.els['l2-correction'];
+      box.innerHTML = `<span class="text-[#f0b5ad]">Pecahan sing trep:</span> <span class="font-local-javanese pb-2 pt-0.5 text-[20px] leading-none text-majapahit-light-gold"></span> <span class="text-stone-soft/75">(${sentence.latinAnswer})</span>`;
+      box.querySelector('.font-local-javanese').textContent = sentence.answer;
+      box.classList.replace('hidden', 'flex');
+    }
+
     this.answers.push({
       question: `${sentence.latin[0]}____${sentence.latin[1]} (${sentence.latinAnswer})`,
       playerAnswer: value,
@@ -303,14 +458,40 @@ export default class Level2Scene extends Phaser.Scene {
     });
     if (correct) ScoreManager.addBonus(level2Data.scoring.correct);
     this.updateHud();
+    this.updatePips();
 
-    await showFeedback(correct);
+    await showFeedback(correct, { duration: correct ? 1450 : 1850 });
     if (!this.sys.isActive()) return;
     if (this.state.index < SENTENCES.length - 1) this.showSentence(this.state.index + 1);
-    else this.finishLevel();
+    else this.showFinale();
+  }
+
+  // ─── 5. Momen Prasasti Wutuh Sumunar → Papan Skor ───────────────────────────
+
+  showFinale() {
+    if (this.state.phase === 'finale' || this.state.phase === 'finished') return;
+    this.state.phase = 'finale';
+    this.state.timerRunning = false;
+
+    const correctCount = this.answers.filter((answer) => answer.correct).length;
+    const linesHost = this.els['l2-finale-lines'];
+    linesHost.innerHTML = '';
+    // Tampilake 3 cuplikan ukara prasasti Candi Brahu sing wis wutuh nyawiji & sumunar emas
+    [SENTENCES[0], SENTENCES[6], SENTENCES[9]].forEach((sentence) => {
+      const row = document.createElement('p');
+      row.className = 'whitespace-nowrap pb-3 pt-1 font-local-javanese text-[22px] leading-none text-[#ffe8a6] drop-shadow-[0_0_10px_rgba(242,210,138,.55)]';
+      row.textContent = `${sentence.before}${sentence.answer}${sentence.after}`;
+      linesHost.appendChild(row);
+    });
+    this.els['l2-finale-summary'].textContent = `${correctCount} saka ${SENTENCES.length} pecahan prasasti kasil dipulihake kanthi trep!`;
+
+    this.fadeOut(this.els['l2-puzzle'], true);
+    this.showModal(this.els['l2-finale']);
+    sfxReward();
   }
 
   finishLevel() {
+    if (this.state.phase === 'finished') return;
     this.state.phase = 'finished';
     this.state.timerRunning = false;
     const correctCount = this.answers.filter((answer) => answer.correct).length;
