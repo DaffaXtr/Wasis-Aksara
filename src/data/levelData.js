@@ -30,7 +30,7 @@ export const candiData = {
     name: 'Candi Brahu',
     location: 'Dhusun Muteran, Desa Kejagan, Trowulan, Mojokerto',
     image: '/assets/images/candi-brahu.webp',
-    background: '/assets/images/candi-brahu.webp',
+    background: '/assets/images/bg-candi-brahu.webp',
     // Dibuat ulang dengan: node tools/build_candi_trowulan.mjs
     model3d: { src: '/assets/models/candi-brahu.glb' },
     history: [
@@ -44,7 +44,7 @@ export const candiData = {
     name: 'Candi Bajang Ratu',
     location: 'Dhusun Kraton, Desa Temon, Trowulan, Mojokerto',
     image: '/assets/images/candi-bajang-ratu.webp',
-    background: '/assets/images/candi-bajang-ratu.webp',
+    background: '/assets/images/bg-candi-bajang-ratu.webp',
     model3d: { src: '/assets/models/candi-bajang-ratu.glb' },
     history: [
       'Candi Bajang Ratu dumunung ing Dhusun Kraton, Desa Temon, Kecamatan Trowulan, Kabupaten Mojokerto, Jawa Timur. Candi iki minangka gapura suci kang nduweni corak agama Hindu lan dipercaya dibangun kanggo ngurmati sedahe Raja Jayanegara, raja kapindho ing Karajan Majapahit.',
@@ -56,7 +56,7 @@ export const candiData = {
     name: 'Candi Wringin Lawang',
     location: 'Desa Jatipasar, Trowulan, Mojokerto',
     image: '/assets/images/candi-wringin-lawang.webp',
-    background: '/assets/images/candi-wringin-lawang.webp',
+    background: '/assets/images/bg-candi-wringin-lawang.webp',
     model3d: { src: '/assets/models/candi-wringin-lawang.glb' },
     history: [
       'Candi Wringin Lawang dumunung ing Desa Jatipasar, Kecamatan Trowulan, Kabupaten Mojokerto. Candi iki minangka salah sawijining tinggalan arkeologi saka Karajan Majapahit kang diprakirakake dibangun ing abad kaping 14.',
@@ -81,7 +81,7 @@ export const levelData = [
     candi: 'tikus',
     title: 'Misteri Cathetan Patirtan',
     description: 'Nyilem ing patirtan, usap lumut ing watu, banjur tulis 10 tembung Latin dadi aksara Jawa.',
-    reward: { id: 'kunci', name: 'Kunci', icon: '🔑' },
+    reward: { id: 'kunci', name: 'Kunci', icon: '🔑', image: '/assets/images/item-kunci.webp' },
     guide: [
       'Sugeng rawuh ing Candi Tikus, Baskara! Aku Ki Pandhu, pemandu sing bakal ngancani lakumu ing Trowulan.',
       'Candi Tikus iki patirtan peninggalan Majapahit. Menara utamane diubengi wolung menara cilik, lan ana 17 pancuran banyu awujud kembang teratai lan makara.',
@@ -94,12 +94,12 @@ export const levelData = [
     sceneKey: 'Level2Scene',
     candi: 'brahu',
     title: 'Ndandani Prasasti Kuno',
-    description: 'Bukak kothak prasasti, banjur jangkepi 10 ukara rumpang kanthi nyeret aksara sing trep.',
-    reward: { id: 'kaca_pembesar', name: 'Kaca Pembesar', icon: '🔍' },
+    description: 'Tilikana relung Candi Brahu, bukak peti watu prasasti, banjur jangkepi 10 ukara rumpang nganggo pecahan watu aksara.',
+    reward: { id: 'kaca_pembesar', name: 'Kaca Pembesar', icon: '🔍', image: '/assets/images/item-kaca-pembesar.webp' },
     guide: [
-      'Kowe wis tekan Candi Brahu, Baskara. Candi iki diprakirakake candi paling tuwa ing Trowulan, lan payone mirip stupa.',
+      'Kowe wis tekan Candi Brahu, Baskara. Candi bata abang iki diprakirakake candi paling tuwa ing Trowulan, lan payone mirip stupa.',
       'Jenenge dipercaya asal saka tembung Waharu utawa Warahu ing Prasasti Alasantan taun 939 Masehi, jaman Raja Mpu Sindok.',
-      'Misimu: bukaken kothak prasasti iki. Prasastine wis rusak, mula jangkepana 10 ukara rumpang kanthi nyeret aksara sing trep. Ganjarane Kaca Pembesar!'
+      'Delengen relung ing tengah awak Candi Brahu kae! Ing kono sinimpen peti watu isi prasasti sing wis rusak. Jangkepana 10 ukara rumpang nganggo pecahan watu aksara supaya prasasti pulih, lan kowe bakal antuk pusaka Kaca Pembesar!'
     ],
     map: { temple: [36.2, 39.5], plate: [30.74, 47.82, 41.51, 52.39] }
   },
@@ -108,12 +108,12 @@ export const levelData = [
     sceneKey: 'Level3Scene',
     candi: 'bajang_ratu',
     title: 'Nemokke Ukara',
-    description: 'Golekana tembung sing salah ing 10 ukara, banjur bener-ake nganggo keyboard aksara.',
-    reward: { id: 'gulungan_kertas', name: 'Gulungan Kertas', icon: '📜' },
+    description: 'Tilikana lawang Gapura Bajang Ratu, bukak lontar pusaka, banjur benerna 10 ukara sing kliru nganggo keyboard aksara.',
+    reward: { id: 'gulungan_kertas', name: 'Gulungan Kertas', icon: '📜', image: '/assets/images/item-gulungan-kertas.webp' },
     guide: [
-      'Iki Gapura Bajang Ratu, Baskara. Gapura suci iki dibangun kanggo ngurmati Raja Jayanegara, raja kapindho Majapahit.',
-      'Bajang tegese cilik, ratu tegese raja, amarga Jayanegara munggah tahta nalika umur 15 taun.',
-      'Misimu: ing kene ana gulungan kertas. Ing njerone ana 10 ukara sing panulisane salah. Golekana tembung sing salah, banjur bener-ake nganggo keyboard aksara!'
+      'Iki Gapura Bajang Ratu, Baskara. Gapura paduraksa suci iki dibangun kanggo ngurmati Raja Jayanegara, raja kapindho Majapahit.',
+      'Bajang tegese cilik, ratu tegese raja, amarga Jayanegara munggah tahta nalika umur 15 taun. Ukiran ing gapura iki endah banget!',
+      'Tilikana lawang tengah gapura suci kae! Ing kono sinimpen naskah lontar sing sapérangan tembunge kliru panulisane. Gunakna ketelitianmu lan Kaca Pembesar kanggo nemokake tembung sing salah, banjur benerna nganggo keyboard aksara!'
     ],
     map: { temple: [61.6, 21.5], plate: [55.56, 29.97, 67.46, 34.75] }
   },
@@ -122,12 +122,12 @@ export const levelData = [
     sceneKey: 'Level4Scene',
     candi: 'wringin_lawang',
     title: 'Komik Mini Aksara',
-    description: 'Pilih tema, banjur isenana gelembung pacelathon ing 3 panel komik nganggo aksara Jawa.',
-    reward: { id: 'mahkota', name: 'Mahkota', icon: '👑' },
+    description: 'Tilikana celah Gapura Wringin Lawang, pilih tema crita, banjur isenana gelembung komik nganggo aksara Jawa.',
+    reward: { id: 'mahkota', name: 'Mahkota', icon: '👑', image: '/assets/images/item-mahkota.webp' },
     guide: [
-      'Saiki kowe ana ing Candi Wringin Lawang, gapura bentar sing dumadi saka rong bangunan kapisah tanpa payon.',
-      'Gapura iki diprakirakake lawang mlebu menyang kompleks kraton Majapahit, lan wit ringin ing sacedhake akeh mitose.',
-      'Iki tantangan pungkasan, Baskara! Gawea komik mini nganggo aksara Jawa supaya gerbang pungkasan kabukak.'
+      'Saiki kowe ana ing Candi Wringin Lawang, gapura bentar bata abang sing dumadi saka rong bangunan kapisah tanpa payon.',
+      'Gapura iki diprakirakake lawang mlebu menyang kompleks kraton Majapahit, lan wit ringin ing sacedhake ngemu akeh crita rakyat.',
+      'Iki tantangan pungkasan, Baskara! Tilikana celah tengah gapura sing sumunar kae. Gunakna Gulungan Kertas pusakamu kanggo ngrampungake komik mini aksara Jawa supaya gerbang kraton kabukak lan kowe antuk Mahkota!'
     ],
     map: { temple: [81.3, 40.4], plate: [74.64, 49.42, 87.92, 54.2] }
   }

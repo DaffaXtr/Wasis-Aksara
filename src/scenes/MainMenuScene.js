@@ -4,7 +4,8 @@ import mainMenuTemplate from '../templates/MainMenuOverlay.html?raw';
 import SaveManager from '../managers/SaveManager.js';
 import { levelData } from '../data/levelData.js';
 import { renderCP, renderEvaluasi, renderKamus, renderMateri, renderPandhuan, renderProfil, renderTP } from '../ui/menuPanels.js';
-import { showConfirm } from '../ui/overlayKit.js';
+import { renderRewardBadge, showConfirm } from '../ui/overlayKit.js';
+import { sfxOpen, sfxWrite } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
 /**
@@ -96,17 +97,42 @@ export default class MainMenuScene extends Phaser.Scene {
         x: { min: 0, max: 1280 },
         y: -20,
         lifespan: 10000,
-        speedY: { min: 40, max: 100 },
-        speedX: { min: -20, max: 20 },
-        scale: { min: 0.3, max: 0.8 },
+        speedY: { min: 35, max: 85 },
+        speedX: { min: -22, max: 22 },
+        scale: { min: 0.3, max: 0.75 },
         quantity: 1,
-        frequency: 800 + Math.random() * 400,
+        frequency: 950 + Math.random() * 450,
         angle: { min: 0, max: 360 },
         rotate: { start: 0, end: 360 },
-        rotateSpeed: { min: 30, max: 120 },
-        gravityY: 15,
-        alpha: { min: 0.6, max: 0.9 }
+        rotateSpeed: { min: 30, max: 110 },
+        gravityY: 12,
+        alpha: { min: 0.45, max: 0.8 }
       });
+    });
+
+    // Kunang-kunang & cahya emas sing mumbul alon ing latar candi & lentera
+    if (!this.textures.exists('mote-gold')) {
+      const moteCanvas = this.textures.createCanvas('mote-gold', 24, 24);
+      const mctx = moteCanvas.context;
+      const grad = mctx.createRadialGradient(12, 12, 1, 12, 12, 11);
+      grad.addColorStop(0, 'rgba(255, 250, 220, 1)');
+      grad.addColorStop(0.45, 'rgba(242, 200, 100, 0.75)');
+      grad.addColorStop(1, 'rgba(212, 166, 74, 0)');
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, 24, 24);
+      moteCanvas.refresh();
+    }
+    this.add.particles(0, 0, 'mote-gold', {
+      x: { min: 360, max: 1060 },
+      y: { min: 380, max: 690 },
+      lifespan: { min: 3600, max: 6200 },
+      speedY: { min: -38, max: -14 },
+      speedX: { min: -16, max: 16 },
+      scale: { start: 0.35, end: 0.85 },
+      alpha: { start: 0.85, end: 0 },
+      blendMode: 'ADD',
+      quantity: 1,
+      frequency: 260
     });
 
     // 2. KONTROL INTERAKSI DOM UI OVERLAY (TAILWIND)
@@ -124,6 +150,7 @@ export default class MainMenuScene extends Phaser.Scene {
 
     // Helper function for smooth scene transitions (100% fullscreen)
     const startSceneWithFade = (sceneKey) => {
+      sfxOpen();
       if (overlay) {
         overlay.style.transition = 'opacity 0.5s ease-in-out';
         overlay.style.opacity = '0';
@@ -156,6 +183,7 @@ export default class MainMenuScene extends Phaser.Scene {
 
     // Membuka modal informasi dengan isi dari menuPanels (CP, TP, Materi, Pandhuan, Evaluasi, Profil, Kamus)
     const openInfo = (renderPanel) => {
+      sfxOpen();
       infoBody.innerHTML = '';
       infoBody.scrollTop = 0;
       infoFooter.innerHTML = '';
@@ -166,12 +194,33 @@ export default class MainMenuScene extends Phaser.Scene {
       openModal(infoModal);
     };
 
-    // 3. PROGRES PEMAIN (candi rampung = item yang sudah didapat)
+    // 3. PROGRES PEMAIN RPG HUD (pangkat, bintang, skor, bar candi, & 4 soket relik pusaka)
+    const RANKS = ['Calon Penjelajah', 'Penjelajah Trowulan', 'Panjaga Prasasti', 'Ksatria Aksara', 'Empu Majapahit'];
     const completed = levelData.filter((level) => currentSave.items.includes(level.reward.id));
+    const totalStars = (currentSave.stars || []).reduce((sum, val) => sum + (val || 0), 0);
     document.getElementById('menu-progress-text').textContent = `${completed.length}/${levelData.length} Candi`;
-    document.getElementById('menu-progress-items').textContent = completed.map((level) => level.reward.icon).join(' ');
+    const rankEl = document.getElementById('menu-player-rank');
+    if (rankEl) rankEl.textContent = RANKS[Math.min(completed.length, RANKS.length - 1)];
+    const starsEl = document.getElementById('menu-player-stars');
+    if (starsEl) starsEl.textContent = `★ ${totalStars}/${levelData.length * 3}`;
+    const scoreEl = document.getElementById('menu-player-score');
+    if (scoreEl) scoreEl.textContent = `${currentSave.score || 0} Pts`;
+    const evalSub = document.getElementById('menu-eval-sub');
+    if (evalSub && currentSave.evaluation?.best != null) {
+      evalSub.textContent = `Biji Terbaik: ${currentSave.evaluation.best}`;
+    }
+
+    const itemsHost = document.getElementById('menu-progress-items');
+    if (itemsHost) {
+      itemsHost.innerHTML = levelData.map((level) => {
+        const owned = currentSave.items.includes(level.reward.id);
+        const label = owned ? `✓ ${level.reward.name} (Wis Diduweni)` : `${level.reward.name} (Durung Diduweni)`;
+        return `<span class="wa-relic-slot ${owned ? 'is-owned' : 'is-locked'}" title="${label}">${renderRewardBadge(level.reward, 'h-5 w-5 object-contain')}</span>`;
+      }).join('');
+    }
     this.time.delayedCall(300, () => {
-      document.getElementById('menu-progress-bar').style.width = `${(completed.length / levelData.length) * 100}%`;
+      const bar = document.getElementById('menu-progress-bar');
+      if (bar) bar.style.width = `${(completed.length / levelData.length) * 100}%`;
     });
 
     // Ikon tombol Swara mengikuti status bisu AudioManager
@@ -192,7 +241,7 @@ export default class MainMenuScene extends Phaser.Scene {
       'nav-btn-kamus': () => openInfo(renderKamus),
       'nav-btn-profil': () => openInfo(renderProfil),
       'quick-btn-pandhuan': () => openInfo(renderPandhuan),
-      'quick-btn-audio': () => updateAudioIcon(AudioManager.toggleMute()),
+      'quick-btn-audio': () => { sfxWrite(); updateAudioIcon(AudioManager.toggleMute()); },
       'quick-btn-reset': async () => {
         const confirmed = await showConfirm({
           title: 'Busak Progres?',

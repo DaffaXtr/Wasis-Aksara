@@ -3,6 +3,7 @@ import AudioManager from '../managers/AudioManager.js';
 import SaveManager from '../managers/SaveManager.js';
 import mapOverlayTemplate from '../templates/MapOverlay.html?raw';
 import { candiData, levelData } from '../data/levelData.js';
+import { renderRewardBadge } from '../ui/overlayKit.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
 /**
@@ -120,7 +121,7 @@ export default class MapScene extends Phaser.Scene {
       slot('candi').textContent = candiData[info.candi]?.name || '';
       slot('description').textContent = info.description;
       slot('score').textContent = `Skor Terbaik: ${currentSave.scores[i - 1] || 0}`;
-      slot('reward').textContent = `Hadiah: ${info.reward.icon} ${info.reward.name}`;
+      slot('reward').innerHTML = `Hadiah: ${renderRewardBadge(info.reward, 'inline-block h-4 w-4 object-contain align-middle -mt-0.5')} ${info.reward.name}`;
       const [actionLabel, actionClasses] = ACTION_STYLES[status];
       slot('action').textContent = actionLabel;
       slot('action').classList.add(...actionClasses.split(' '));
@@ -150,7 +151,7 @@ export default class MapScene extends Phaser.Scene {
           .map((s) => `<span class="${s < starsCount ? 'text-majapahit-gold' : 'text-stone-light'}">★</span>`)
           .join('');
         slot('stars').classList.remove('hidden');
-        slot('item').textContent = info.reward.icon;
+        slot('item').innerHTML = renderRewardBadge(info.reward, 'h-5 w-5 object-contain');
         slot('item').classList.replace('hidden', 'flex');
       }
 
@@ -160,7 +161,7 @@ export default class MapScene extends Phaser.Scene {
     // Penghitung pusaka pada kotak kanan atas
     const collected = levelData.filter((info) => currentSave.items.includes(info.reward.id));
     document.getElementById('map-item-count').textContent = `${collected.length}/${levelData.length}`;
-    document.getElementById('map-item-icons').textContent = collected.map((info) => info.reward.icon).join(' ');
+    document.getElementById('map-item-icons').innerHTML = collected.map((info) => renderRewardBadge(info.reward, 'inline-block h-5 w-5 object-contain align-middle')).join(' ');
 
     // Cleanup on scene shutdown
     this.events.once('shutdown', () => {

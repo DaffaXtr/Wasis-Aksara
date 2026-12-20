@@ -158,32 +158,26 @@ export function showHistoryPopup(level) {
   });
 }
 
-// Karakter pemandu "Ki Pandhu" (SVG sauntara, bisa diganti gambar): blangkon, beskap, lan kumis.
-const GUIDE_SVG = `
-<svg viewBox="0 0 220 260" class="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="kp-beskap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b20"/><stop offset="1" stop-color="#1f1510"/></linearGradient>
-    <linearGradient id="kp-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d5e"/><stop offset="1" stop-color="#a86f45"/></linearGradient>
-    <pattern id="kp-batik" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#5a3418"/><circle cx="6" cy="6" r="3" fill="none" stroke="#d4a64a" stroke-width="1.2"/><circle cx="0" cy="0" r="1.4" fill="#d4a64a"/><circle cx="12" cy="12" r="1.4" fill="#d4a64a"/></pattern>
-  </defs>
-  <path d="M22 260 Q26 182 110 172 Q194 182 198 260 Z" fill="url(#kp-beskap)"/>
-  <path d="M110 174 L88 260 H132 Z" fill="#f3e6c8"/>
-  <path d="M110 176 L96 260 H124 Z" fill="url(#kp-batik)"/>
-  <circle cx="134" cy="206" r="3.5" fill="#d4a64a"/><circle cx="136" cy="226" r="3.5" fill="#d4a64a"/><circle cx="138" cy="246" r="3.5" fill="#d4a64a"/>
-  <rect x="96" y="150" width="28" height="28" rx="8" fill="url(#kp-skin)"/>
-  <ellipse cx="110" cy="112" rx="46" ry="52" fill="url(#kp-skin)"/>
-  <ellipse cx="64" cy="116" rx="7" ry="11" fill="#b67a4e"/><ellipse cx="156" cy="116" rx="7" ry="11" fill="#b67a4e"/>
-  <path d="M60 96 Q60 46 110 44 Q160 46 160 96 Q150 78 110 76 Q70 78 60 96 Z" fill="url(#kp-batik)" stroke="#3a220c" stroke-width="2"/>
-  <path d="M60 96 Q110 70 160 96" fill="none" stroke="#d4a64a" stroke-width="3"/>
-  <ellipse cx="160" cy="92" rx="10" ry="14" fill="url(#kp-batik)" stroke="#3a220c" stroke-width="2"/>
-  <path d="M84 104 Q93 99 101 104" fill="none" stroke="#3a2416" stroke-width="3" stroke-linecap="round"/>
-  <path d="M119 104 Q127 99 136 104" fill="none" stroke="#3a2416" stroke-width="3" stroke-linecap="round"/>
-  <ellipse cx="93" cy="113" rx="4" ry="4.5" fill="#2a1a10"/><ellipse cx="127" cy="113" rx="4" ry="4.5" fill="#2a1a10"/>
-  <circle cx="94.5" cy="111.5" r="1.3" fill="#fff"/><circle cx="128.5" cy="111.5" r="1.3" fill="#fff"/>
-  <path d="M110 116 Q106 130 110 133 Q114 134 116 131" fill="none" stroke="#8a5534" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M90 140 Q110 132 130 140 Q120 146 110 142 Q100 146 90 140 Z" fill="#e8e1d4"/>
-  <ellipse class="kp-mouth" cx="110" cy="148" rx="7" ry="3.5" fill="#6b2d1c"/>
-</svg>`;
+// Potret karakter pemandu "Ki Pandhu" kanthi bingkai lengkung Majapahit.
+const GUIDE_PORTRAIT = `
+<div class="kp-portrait-wrap relative flex h-full w-full items-end justify-center">
+  <div class="kp-aura pointer-events-none absolute inset-x-3 bottom-2 top-5 rounded-t-[120px] rounded-b-2xl bg-majapahit-gold/20 blur-md transition-opacity duration-300 opacity-55"></div>
+  <div class="kp-frame relative h-[282px] w-[232px] overflow-hidden rounded-t-[116px] rounded-b-2xl border-2 border-majapahit-gold bg-[#241911] shadow-[0_14px_30px_rgba(0,0,0,.75),inset_0_0_24px_rgba(212,166,74,.22)]">
+    <img src="/assets/images/ki-pandhu.webp" alt="Ki Pandhu" class="h-full w-full object-cover object-top select-none" draggable="false" />
+    <div class="pointer-events-none absolute inset-0 rounded-t-[114px] rounded-b-2xl ring-1 ring-inset ring-majapahit-light-gold/35"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1c130c]/90 via-[#1c130c]/30 to-transparent"></div>
+    <div class="kp-voice-bars pointer-events-none absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-end gap-1 rounded-full border border-majapahit-gold/60 bg-stone-dark/90 px-2.5 py-1 opacity-0 transition-opacity duration-200">
+      <span class="kp-bar h-2 w-1 rounded-full bg-majapahit-light-gold"></span>
+      <span class="kp-bar h-3.5 w-1 rounded-full bg-majapahit-gold"></span>
+      <span class="kp-bar h-2.5 w-1 rounded-full bg-majapahit-light-gold"></span>
+      <span class="kp-bar h-3 w-1 rounded-full bg-majapahit-gold"></span>
+    </div>
+  </div>
+  <svg class="pointer-events-none absolute -top-1 left-1/2 h-8 w-16 -translate-x-1/2 drop-shadow-[0_2px_6px_rgba(0,0,0,.7)]" viewBox="0 0 64 32" aria-hidden="true">
+    <path d="M32 3 L40 15 L54 19 L40 23 L32 29 L24 23 L10 19 L24 15 Z" fill="#d4a64a" stroke="#3e2a14" stroke-width="1.5"/>
+    <circle cx="32" cy="17" r="4" fill="#fff2cc"/>
+  </svg>
+</div>`;
 
 /** Suara Jawa/Indonesia saka mesin teks-dadi-swara browser (yen ana). */
 function pickVoice() {
@@ -214,8 +208,8 @@ export async function showGuide(level, { finishLabel = 'Miwiti Misi' } = {}) {
   const voice = await waitForVoices();
   const modal = mount(`
     <div class="wa-modal-container z-60 opacity-0 transition-opacity duration-300" style="background-color: rgba(0,0,0,.55); backdrop-filter: none;">
-      <div class="relative flex h-[720px] w-[1280px] items-end justify-center gap-0 pb-10">
-        <div class="kp-guide relative h-[300px] w-[254px] shrink-0 animate-wa-float drop-shadow-[0_14px_24px_rgba(0,0,0,.6)]">${GUIDE_SVG}</div>
+      <div class="relative flex h-[720px] w-[1280px] items-end justify-center gap-4 pb-10">
+        <div class="kp-guide relative mb-8 h-[296px] w-[244px] shrink-0 animate-wa-float">${GUIDE_PORTRAIT}</div>
         <div class="relative mb-16 flex min-h-[200px] w-[700px] flex-col rounded-2xl border-2 border-majapahit-gold bg-stone-dark/97 px-7 pb-5 pt-5 shadow-[0_15px_40px_rgba(0,0,0,0.85)]">
           <span class="absolute -left-[14px] bottom-10 h-6 w-6 rotate-45 border-b-2 border-l-2 border-majapahit-gold bg-stone-dark"></span>
           <div class="flex items-center justify-between">
@@ -505,8 +499,21 @@ export function addSkipButton(exitButton, onSkip) {
 }
 
 /**
+ * Merender ikon item pusaka (gambar ilustrasi bila tersedia, fallback emoji).
+ * @param {{ name: string, icon: string, image?: string }} item
+ * @param {string} imgClass
+ */
+export function renderRewardBadge(item, imgClass = 'inline-block h-5 w-5 object-contain align-middle') {
+  if (!item) return '';
+  if (item.image) {
+    return `<img src="${item.image}" alt="${item.name}" title="${item.name}" class="${imgClass}" draggable="false" />`;
+  }
+  return `<span>${item.icon}</span>`;
+}
+
+/**
  * Modal item hadiah setelah papan skor.
- * @param {{ name: string, icon: string }} item
+ * @param {{ name: string, icon: string, image?: string }} item
  * @param {{ isNew?: boolean }} options - false bila item sudah pernah didapat (main ulang)
  */
 export function showItemReward(item, { isNew = true } = {}) {
@@ -514,9 +521,9 @@ export function showItemReward(item, { isNew = true } = {}) {
     <div class="wa-modal-container z-60 opacity-0 transition-opacity duration-500">
       <div class="bg-stone-dark/98 w-[460px] rounded-2xl border-2 border-majapahit-gold p-7 text-center shadow-[0_15px_40px_rgba(0,0,0,0.85)]">
         <h2 data-slot="title" class="font-cinzel text-[22px] font-bold uppercase tracking-widest text-majapahit-light-gold"></h2>
-        <div class="relative mx-auto my-4 flex h-[150px] w-[150px] items-center justify-center">
+        <div class="relative mx-auto my-4 flex h-[156px] w-[156px] items-center justify-center">
           <div class="absolute inset-0 rounded-full bg-majapahit-gold/25 animate-wa-pulse-glow"></div>
-          <span data-slot="icon" class="relative animate-wa-pop text-[86px] leading-none"></span>
+          <div data-slot="icon" class="relative flex items-center justify-center animate-wa-pop text-[86px] leading-none"></div>
         </div>
         <h3 data-slot="name" class="font-cinzel text-[18px] font-bold uppercase tracking-wider text-majapahit-gold"></h3>
         <p data-slot="text" class="mt-1 mb-5 font-poppins text-[12px] leading-relaxed text-stone-soft"></p>
@@ -525,8 +532,16 @@ export function showItemReward(item, { isNew = true } = {}) {
     </div>`);
 
   const slot = (name) => modal.querySelector(`[data-slot="${name}"]`);
-  slot('title').textContent = isNew ? 'Item Anyar!' : 'Item Wis Diduweni';
-  slot('icon').textContent = item.icon;
+  slot('title').textContent = isNew ? 'Pusaka Anyar!' : 'Pusaka Wis Diduweni';
+  if (item.image) {
+    const img = document.createElement('img');
+    img.src = item.image;
+    img.alt = item.name;
+    img.className = 'h-[132px] w-[132px] object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,.7)]';
+    slot('icon').appendChild(img);
+  } else {
+    slot('icon').textContent = item.icon;
+  }
   slot('name').textContent = item.name;
   slot('text').textContent = isNew
     ? `Kowe entuk ${item.name}. Item iki bakal mbantu lakumu ing tantangan sabanjure.`

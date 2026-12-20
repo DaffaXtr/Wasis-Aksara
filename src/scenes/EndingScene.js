@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import SaveManager from '../managers/SaveManager.js';
 import endingTemplate from '../templates/EndingOverlay.html?raw';
 import { levelData } from '../data/levelData.js';
+import { renderRewardBadge } from '../ui/overlayKit.js';
 import { sfxReward } from '../utils/sfx.js';
 import { fadeTransitionIn, fadeTransitionOut } from '../utils/transition.js';
 
@@ -22,7 +23,7 @@ export default class EndingScene extends Phaser.Scene {
 
     this.gameContainer = document.getElementById('wasis-aksara-game')?.parentElement;
     if (this.gameContainer) {
-      this.gameContainer.style.backgroundImage = "linear-gradient(rgba(20,14,8,.6), rgba(20,14,8,.6)), url('/assets/images/candi-wringin-lawang.webp')";
+      this.gameContainer.style.backgroundImage = "linear-gradient(rgba(20,14,10,.62), rgba(16,11,8,.72)), url('/assets/images/bg-candi-wringin-lawang.webp')";
       this.gameContainer.style.backgroundSize = 'cover';
       this.gameContainer.style.backgroundPosition = 'center';
     }
@@ -47,7 +48,7 @@ export default class EndingScene extends Phaser.Scene {
         <span class="text-[16px] tracking-wider">${[0, 1, 2].map((s) => `<span class="${s < stars ? 'text-majapahit-gold' : 'text-stone-light'}">★</span>`).join('')}</span>
         <span class="font-poppins text-[13px] text-stone-soft">${answers.length ? `${answers.filter((answer) => answer.correct).length} / ${answers.length}` : '—'}</span>
         <span class="font-cinzel text-[15px] font-bold text-majapahit-light-gold">${save.scores[index] || 0}</span>
-        <span class="text-[20px] leading-none" title="${info.reward.name}">${save.items.includes(info.reward.id) ? info.reward.icon : '·'}</span>`;
+        <span class="flex items-center justify-center text-[20px] leading-none" title="${info.reward.name}">${save.items.includes(info.reward.id) ? renderRewardBadge(info.reward, 'h-6 w-6 object-contain') : '·'}</span>`;
       row.querySelector('[data-slot="title"]').textContent = info.title;
       $('ending-levels').appendChild(row);
     });
