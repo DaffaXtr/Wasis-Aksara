@@ -87,7 +87,7 @@ export const levelData = [
       'Candi Tikus iki patirtan peninggalan Majapahit. Menara utamane diubengi wolung menara cilik, lan ana 17 pancuran banyu awujud kembang teratai lan makara.',
       'Misimu: nyilema menyang dhasar blumbang, usapen lumut ing watu kuna, banjur tulisen 10 tembung sing ana ing kono nganggo aksara Jawa. Yen kasil, kowe oleh Kunci!'
     ],
-    map: { temple: [19.7, 63.5], plate: [11.96, 71.41, 27.87, 76.3] }
+    map: { temple: [24.0, 69.0], plate: [17.8, 81.8, 34.8, 86.2] }
   },
   {
     level: 2,
@@ -101,7 +101,7 @@ export const levelData = [
       'Jenenge dipercaya asal saka tembung Waharu utawa Warahu ing Prasasti Alasantan taun 939 Masehi, jaman Raja Mpu Sindok.',
       'Delengen relung ing tengah awak Candi Brahu kae! Ing kono sinimpen peti watu isi prasasti sing wis rusak. Jangkepana 10 ukara rumpang nganggo pecahan watu aksara supaya prasasti pulih, lan kowe bakal antuk pusaka Kaca Pembesar!'
     ],
-    map: { temple: [36.2, 39.5], plate: [30.74, 47.82, 41.51, 52.39] }
+    map: { temple: [37.5, 42.0], plate: [29.5, 57.6, 46.5, 62.0] }
   },
   {
     level: 3,
@@ -115,7 +115,7 @@ export const levelData = [
       'Bajang tegese cilik, ratu tegese raja, amarga Jayanegara munggah tahta nalika umur 15 taun. Ukiran ing gapura iki endah banget!',
       'Tilikana lawang tengah gapura suci kae! Ing kono sinimpen naskah lontar sing sapérangan tembunge kliru panulisane. Gunakna ketelitianmu lan Kaca Pembesar kanggo nemokake tembung sing salah, banjur benerna nganggo keyboard aksara!'
     ],
-    map: { temple: [61.6, 21.5], plate: [55.56, 29.97, 67.46, 34.75] }
+    map: { temple: [61.0, 27.5], plate: [52.5, 44.0, 69.5, 48.4] }
   },
   {
     level: 4,
@@ -129,7 +129,7 @@ export const levelData = [
       'Gapura iki diprakirakake lawang mlebu menyang kompleks kraton Majapahit, lan wit ringin ing sacedhake ngemu akeh crita rakyat.',
       'Iki tantangan pungkasan, Baskara! Tilikana celah tengah gapura sing sumunar kae. Gunakna Gulungan Kertas pusakamu kanggo ngrampungake komik mini aksara Jawa supaya gerbang kraton kabukak lan kowe antuk Mahkota!'
     ],
-    map: { temple: [81.3, 40.4], plate: [74.64, 49.42, 87.92, 54.2] }
+    map: { temple: [81.0, 46.0], plate: [72.0, 62.8, 90.0, 67.2] }
   }
 ];
 

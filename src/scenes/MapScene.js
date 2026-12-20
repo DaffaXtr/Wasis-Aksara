@@ -112,9 +112,9 @@ export default class MapScene extends Phaser.Scene {
       // Tooltip di atas candi, atau di bawah papan nama untuk candi yang letaknya tinggi
       const tooltip = slot('tooltip');
       if (info.map.temple[1] < 35) {
-        tooltip.style.top = `${plateY1 - templeY + 44}px`;
+        tooltip.style.top = `${plateY1 - templeY + 34}px`;
       } else {
-        tooltip.style.bottom = '76px';
+        tooltip.style.bottom = '106px';
       }
       slot('heading').textContent = `TANTANGAN ${romanNumerals[i - 1]}`;
       slot('title').textContent = info.title;

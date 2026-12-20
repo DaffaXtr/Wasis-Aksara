@@ -773,138 +773,143 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .wa-logo-breathe { animation: wa-logo-glow 4.2s ease-in-out infinite; }
 
 .wa-rpg-hud {
-  border-radius: 38px 16px 16px 38px;
-  border: 2px solid #b98c39;
+  border-radius: 48px 14px 14px 48px;
+  border: 1.5px solid rgba(212,166,74,.78);
   background:
-    radial-gradient(ellipse at 18% 20%, rgba(212,166,74,.18) 0%, transparent 55%),
-    linear-gradient(180deg, rgba(46,34,24,.95) 0%, rgba(26,19,13,.96) 100%);
-  box-shadow: inset 0 1px 0 rgba(255,238,190,.35), inset 0 -2px 6px rgba(0,0,0,.65), 0 12px 28px rgba(0,0,0,.72);
+    radial-gradient(ellipse at 18% 20%, rgba(212,166,74,.14) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(38,27,18,.95) 0%, rgba(22,15,10,.96) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255,238,190,.28), inset 0 -2px 6px rgba(0,0,0,.6), 0 12px 28px rgba(0,0,0,.72);
 }
-.wa-avatar-ring {
-  background: linear-gradient(135deg, #fff3cc 0%, #d4a64a 42%, #6e4e19 76%, #ffe39c 100%);
-  box-shadow: 0 0 16px rgba(212,166,74,.45), 0 4px 10px rgba(0,0,0,.7);
+.wa-avatar-crest {
+  background-image: url('/assets/images/buttons/btn-medallion-circle.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.78));
 }
 .wa-xp-track {
-  border: 1.5px solid rgba(176,134,56,.75);
-  background: #160f0a;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,.9);
+  border: 1px solid rgba(212,166,74,.65);
+  background: rgba(16,10,6,.82);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.85);
 }
 .wa-xp-fill {
-  background: linear-gradient(90deg, #9e6e22 0%, #d4a64a 45%, #ffe69e 100%);
-  box-shadow: 0 0 10px rgba(242,210,138,.75), inset 0 1px 0 rgba(255,255,255,.55);
+  background: linear-gradient(90deg, #9e6e22 0%, #d4a64a 48%, #ffe69e 100%);
+  box-shadow: 0 0 10px rgba(242,210,138,.65), inset 0 1px 0 rgba(255,255,255,.55);
 }
 .wa-relic-slot {
   display: flex;
-  height: 27px;
-  width: 27px;
+  height: 26px;
+  width: 26px;
   align-items: center;
   justify-content: center;
-  border-radius: 7px;
-  border: 1.5px solid rgba(139,106,43,.55);
-  background: radial-gradient(circle, #2a1e15 0%, #17100b 100%);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.85);
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  border-radius: 6px;
+  border-bottom: 1.5px solid rgba(139,106,43,.45);
+  background: transparent;
+  transition: transform .2s ease, border-color .2s ease, filter .2s ease;
 }
 .wa-relic-slot.is-owned {
-  border-color: #f2d28a;
-  background: radial-gradient(circle, rgba(212,166,74,.32) 0%, rgba(36,25,16,.95) 100%);
-  box-shadow: 0 0 10px rgba(242,210,138,.45), inset 0 1px 0 rgba(255,244,210,.35);
+  border-bottom-color: #f2d28a;
+  filter: drop-shadow(0 0 6px rgba(242,210,138,.45));
 }
-.wa-relic-slot.is-owned:hover { transform: scale(1.14); }
-.wa-relic-slot.is-locked img { filter: grayscale(1) brightness(.38); opacity: .45; }
+.wa-relic-slot.is-owned:hover { transform: scale(1.18); }
+.wa-relic-slot.is-locked img { filter: grayscale(1) brightness(.38); opacity: .42; }
 
 .wa-hero-start {
-  background-image: url('/assets/images/Button.svg');
+  background-image: url('/assets/images/buttons/btn-hero-gold.png');
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
   background-color: transparent;
   border: 0;
-  filter: drop-shadow(0 10px 18px rgba(0,0,0,.68)) drop-shadow(0 0 16px rgba(212,166,74,.32));
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.72)) drop-shadow(0 0 18px rgba(212,166,74,.34));
   transition: transform .22s cubic-bezier(.2,.8,.3,1), filter .22s ease;
 }
 .wa-hero-start:hover {
   transform: translateY(-2px) scale(1.045);
-  filter: drop-shadow(0 14px 24px rgba(0,0,0,.78)) drop-shadow(0 0 26px rgba(255,224,135,.72)) brightness(1.06);
+  filter: drop-shadow(0 14px 24px rgba(0,0,0,.8)) drop-shadow(0 0 28px rgba(255,224,135,.72)) brightness(1.08);
 }
 .wa-hero-start:active { transform: translateY(1px) scale(.97); }
 .wa-hero-sheen {
   position: absolute;
-  inset-y: 6px;
+  inset-y: 12px;
   left: 0;
   width: 72px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,252,235,.65) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255,252,235,.55) 50%, transparent 100%);
   animation: wa-sheen-sweep 4.4s ease-in-out infinite;
 }
 
 .wa-quest-btn {
   display: flex;
-  height: 58px;
+  height: 70px;
   width: 100%;
   align-items: center;
+  justify-content: flex-start;
   gap: 10px;
-  padding: 0 20px 0 16px;
+  padding: 0 36px 0 42px;
   border: 0;
   background-color: transparent;
-  background-image: url('/assets/images/Button Dark.svg');
+  background-image: url('/assets/images/buttons/btn-quest-dark.png');
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  filter: drop-shadow(0 8px 14px rgba(0,0,0,.65));
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.68));
   cursor: pointer;
   transition: transform .2s ease, filter .2s ease;
 }
 .wa-quest-btn:hover {
   transform: translateY(-2px) scale(1.03);
-  filter: drop-shadow(0 10px 18px rgba(0,0,0,.75)) drop-shadow(0 0 16px rgba(212,166,74,.45)) brightness(1.12);
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.78)) drop-shadow(0 0 18px rgba(212,166,74,.48)) brightness(1.12);
 }
 .wa-quest-btn:active { transform: translateY(1px) scale(.97); }
 .wa-quest-emblem {
   display: flex;
-  height: 36px;
-  width: 36px;
+  height: 30px;
+  width: 30px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1.5px solid rgba(255,227,158,.75);
-  background: radial-gradient(circle, #382716 0%, #1e140b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,244,210,.35), 0 2px 6px rgba(0,0,0,.6);
+  border: 1px solid rgba(255,227,158,.45);
+  background: radial-gradient(circle, rgba(56,39,22,.65) 0%, rgba(24,16,9,.72) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,244,210,.25), 0 2px 5px rgba(0,0,0,.45);
 }
 
 .wa-codex-plaque {
   display: flex;
-  height: 54px;
+  height: 66px;
   width: 100%;
   align-items: center;
+  justify-content: flex-start;
   gap: 10px;
-  padding: 0 16px;
+  padding: 0 34px 0 38px;
   border: 0;
   background-color: transparent;
-  background-image: url('/assets/images/button kecil.svg');
+  background-image: url('/assets/images/buttons/btn-codex-small.png');
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  filter: drop-shadow(0 6px 12px rgba(0,0,0,.62));
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.65));
   cursor: pointer;
   transition: transform .18s ease, filter .18s ease;
 }
 .wa-codex-plaque:hover {
   transform: translateY(-2px) scale(1.025);
-  filter: drop-shadow(0 9px 16px rgba(0,0,0,.72)) drop-shadow(0 0 12px rgba(212,166,74,.42)) brightness(1.14);
+  filter: drop-shadow(0 9px 16px rgba(0,0,0,.74)) drop-shadow(0 0 14px rgba(212,166,74,.45)) brightness(1.14);
 }
 .wa-codex-plaque:active { transform: translateY(1px) scale(.97); }
 .wa-codex-icon {
   display: flex;
-  height: 32px;
-  width: 32px;
+  height: 28px;
+  width: 28px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  border: 1.5px solid rgba(212,166,74,.75);
-  background: linear-gradient(180deg, #2d2015 0%, #1b120b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,238,190,.25);
+  border-radius: 7px;
+  border: 1px solid rgba(212,166,74,.48);
+  background: linear-gradient(180deg, rgba(45,32,21,.72) 0%, rgba(24,16,10,.76) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,238,190,.2);
 }
 
 .wa-rpg-medallion {
@@ -917,43 +922,39 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   cursor: pointer;
   transition: transform .2s ease;
 }
-.wa-rpg-medallion:hover { transform: translateY(-2px) scale(1.05); }
+.wa-rpg-medallion:hover { transform: translateY(-2px) scale(1.06); }
 .wa-rpg-medallion:active { transform: scale(.96); }
 .wa-medallion-orb {
   display: flex;
-  height: 58px;
-  width: 58px;
+  height: 68px;
+  width: 68px;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
-  border: 2.5px solid #e5bd66;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255,227,158,.24) 0%, transparent 55%),
-    linear-gradient(180deg, #473322 0%, #23180f 100%);
-  box-shadow: inset 0 2px 0 rgba(255,245,214,.38), 0 8px 18px rgba(0,0,0,.72), 0 0 0 2px #26190f;
-  transition: box-shadow .2s ease, border-color .2s ease;
+  border: 0;
+  background-color: transparent;
+  background-image: url('/assets/images/buttons/btn-medallion-circle.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.75));
+  transition: filter .2s ease;
 }
 .wa-rpg-medallion:hover .wa-medallion-orb {
-  border-color: #fff2cc;
-  box-shadow: inset 0 2px 0 rgba(255,248,224,.5), 0 10px 20px rgba(0,0,0,.78), 0 0 18px rgba(242,210,138,.55);
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.8)) drop-shadow(0 0 16px rgba(242,210,138,.6)) brightness(1.12);
 }
-.wa-medallion-ribbon {
-  margin-top: -7px;
-  position: relative;
-  z-index: 2;
+.wa-medallion-label {
+  margin-top: 3px;
   white-space: nowrap;
-  border-radius: 9999px;
-  border: 1.5px solid #cfa043;
-  background: linear-gradient(180deg, #362518 0%, #1d130b 100%);
-  padding: 2px 10px;
   font-family: var(--font-cinzel);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: .08em;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--color-majapahit-cream);
-  box-shadow: 0 4px 10px rgba(0,0,0,.7);
+  text-shadow: 0 2px 6px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.85);
+  transition: color .2s ease;
 }
+.wa-rpg-medallion:hover .wa-medallion-label { color: #fff4cf; }
 
 .wa-sys-orb {
   display: flex;
@@ -969,39 +970,85 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .wa-sys-orb:active { transform: scale(.94); }
 .wa-sys-circle {
   display: flex;
-  height: 46px;
-  width: 46px;
+  height: 56px;
+  width: 56px;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
-  border: 2px solid #c99b42;
-  background: linear-gradient(180deg, #433020 0%, #21160e 100%);
-  box-shadow: inset 0 1px 0 rgba(255,238,195,.32), 0 6px 14px rgba(0,0,0,.72);
-  transition: border-color .18s ease, box-shadow .18s ease;
+  border: 0;
+  background-color: transparent;
+  background-image: url('/assets/images/buttons/btn-medallion-circle.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.75));
+  transition: filter .18s ease;
 }
 .wa-sys-orb:hover .wa-sys-circle {
-  border-color: #ffe7a3;
-  box-shadow: inset 0 1px 0 rgba(255,246,215,.45), 0 8px 16px rgba(0,0,0,.78), 0 0 14px rgba(242,210,138,.5);
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,.8)) drop-shadow(0 0 14px rgba(242,210,138,.55)) brightness(1.12);
 }
 .wa-sys-label {
-  margin-top: -5px;
-  border-radius: 9999px;
-  border: 1px solid rgba(185,140,57,.75);
-  background: #1c130c;
-  padding: 1px 7px;
-  font-family: var(--font-poppins);
-  font-size: 8px;
+  margin-top: 2px;
+  font-family: var(--font-cinzel);
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--color-stone-soft);
-  box-shadow: 0 2px 6px rgba(0,0,0,.75);
+  color: var(--color-majapahit-cream);
+  text-shadow: 0 2px 6px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.85);
 }
 
 .wa-codex-modal {
   background:
     radial-gradient(ellipse at 50% 0%, rgba(212,166,74,.14) 0%, transparent 58%),
     linear-gradient(180deg, rgba(48,36,26,.98) 0%, rgba(30,22,16,.99) 100%);
+}
+
+/* Peta Jelajah Candi: aura cahya emas alus tanpa garis cincin kaku nalika candi di-hover */
+@keyframes map-temple-pulse {
+  0%, 100% { transform: scale(0.95); opacity: .72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.map-temple-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 52%,
+    rgba(255, 240, 178, .55) 0%,
+    rgba(255, 206, 88, .32) 32%,
+    rgba(212, 166, 74, .12) 56%,
+    rgba(212, 166, 74, 0) 76%
+  );
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity .3s ease, transform .38s cubic-bezier(.2, .85, .3, 1);
+}
+.map-node:hover .map-temple-glow {
+  opacity: 1;
+  transform: scale(1.04);
+  animation: map-temple-pulse 2.2s ease-in-out infinite;
+}
+.map-node:hover .map-nameplate {
+  border-color: #c9973e;
+  background: #fff4d4;
+  box-shadow: 0 6px 16px rgba(30,18,6,.5), 0 0 18px rgba(255,214,110,.75);
+  transform: translateY(-2px);
+}
+.map-reward-medallion {
+  background-image: url('/assets/images/buttons/btn-medallion-circle.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.65));
+}
+.map-tooltip-card {
+  background-image: url('/assets/images/buttons/panel-info-popup.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,.85));
 }
 
 /* Full-viewport Modal Container & Backdrop that seamlessly covers 100% of any screen aspect ratio */

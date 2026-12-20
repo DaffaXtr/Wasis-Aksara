@@ -1,43 +1,47 @@
 <div id="map-overlay" class="absolute inset-0 hidden pointer-events-none select-none w-full h-full">
   <!-- Peta 4 candi (di dalam overlay 1280×720 agar posisi node selalu pas di semua rasio layar) -->
-  <img src="/assets/images/map-4candi.webp" alt="" draggable="false" class="absolute inset-0 h-full w-full select-none" />
+  <img src="/assets/images/map-4candi-new.jpg" alt="" draggable="false" class="absolute inset-0 h-full w-full object-cover select-none" />
 
-  <!-- Judul pada gulungan kayu bawaan gambar -->
-  <div class="absolute flex flex-col items-center justify-center text-center" style="left: 4.49%; top: 5.84%; width: 31.28%; height: 17.33%;">
-    <h1 class="font-cinzel text-[25px] font-bold leading-none tracking-wider text-[#3f2a14]">PETA JELAJAH CANDI</h1>
-    <p class="mt-2 font-poppins text-[11px] font-bold uppercase tracking-widest text-[#5c3d1b]">✦ Kumpulna 4 Pusaka Aksara ✦</p>
+  <!-- Judul Peta (tanpa gulungan bawaan gambar) -->
+  <div class="absolute left-6 top-5 z-20 flex flex-col items-start">
+    <h1 class="font-cinzel text-[27px] font-extrabold leading-none tracking-[0.08em] text-[#2f1b0a] [text-shadow:0_1px_0_rgba(255,244,210,.9),0_2px_10px_rgba(255,240,200,.85)]">PETA JELAJAH CANDI</h1>
+    <p class="mt-1.5 font-poppins text-[11px] font-bold uppercase tracking-[0.2em] text-[#4d2f12] [text-shadow:0_1px_0_rgba(255,244,210,.9)]">✦ Kumpulna 4 Pusaka Aksara ✦</p>
   </div>
 
-  <!-- Penghitung pusaka pada kotak bawaan gambar (ikon rune tetap dari gambar) -->
-  <div class="absolute flex flex-col justify-center" style="left: 80.7%; top: 10.2%; width: 12%; height: 9.46%;">
-    <span class="font-poppins text-[10px] font-bold uppercase tracking-wider text-[#3f2a14]">Pusaka Terkumpul</span>
-    <div class="flex items-baseline gap-2">
-      <span id="map-item-count" class="font-cinzel text-[20px] font-bold leading-tight text-[#3f2a14]">0/4</span>
-      <span id="map-item-icons" class="text-[13px] leading-none"></span>
+  <!-- Penghitung pusaka kanan atas -->
+  <div class="absolute right-6 top-5 z-20 flex flex-col items-end rounded-xl border border-[#8b5e24]/60 bg-[#f6e4bc]/88 px-4 py-2 shadow-[0_6px_16px_rgba(40,22,6,.28)] backdrop-blur-[2px]">
+    <span class="font-poppins text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#4d2f12]">Pusaka Terkumpul</span>
+    <div class="mt-0.5 flex items-center gap-2.5">
+      <span id="map-item-count" class="font-cinzel text-[21px] font-extrabold leading-none text-[#2f1b0a]">0/4</span>
+      <span id="map-item-icons" class="flex items-center gap-1 leading-none"></span>
     </div>
   </div>
 
   <!-- LEVEL NODES: dibangun MapScene dari levelData memakai template di bawah -->
   <div id="map-nodes"></div>
 
-  <!-- Tombol kembali ke menu utama -->
-  <button id="map-btn-home" class="absolute bottom-4 left-4 z-30 flex flex-col items-center justify-center bg-stone-dark/90 border-2 border-majapahit-dark-gold/80 rounded-xl w-14 h-14 hover:border-majapahit-gold hover:bg-stone-light hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-xl group pointer-events-auto" title="Menu utama">
-    <svg class="w-5 h-5 text-majapahit-light-gold group-hover:text-majapahit-cream transition-colors duration-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-      <polyline points="9 22 9 12 15 12 15 22"></polyline>
-    </svg>
-    <span class="font-poppins text-[8px] text-stone-soft/90 group-hover:text-stone-soft font-bold mt-0.5 tracking-wider uppercase">Utama</span>
+  <!-- Tombol kembali ke menu utama (serasi medali Majapahit di Home, tanpa pill) -->
+  <button id="map-btn-home" type="button" class="wa-rpg-medallion absolute bottom-4 left-5 z-30 pointer-events-auto group" title="Menu utama">
+    <span class="wa-medallion-orb h-[60px] w-[60px]">
+      <svg class="h-6 w-6 text-[#ffe8ad] drop-shadow-[0_2px_4px_rgba(0,0,0,.85)] transition-colors duration-200 group-hover:text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+    </span>
+    <span class="wa-medallion-label">Utama</span>
   </button>
 
   <template id="map-node-template">
-    <div class="absolute group">
+    <div class="map-node absolute group">
       <!-- Area candi (klik untuk masuk level) -->
-      <div class="absolute h-[124px] w-[132px] -translate-x-1/2 -translate-y-1/2" data-slot="temple">
+      <div class="absolute h-[146px] w-[166px] -translate-x-1/2 -translate-y-1/2" data-slot="temple">
+        <!-- Cahya emas lembut nalika candi di-hover -->
+        <div class="map-temple-glow pointer-events-none"></div>
         <!-- Kabut kertas untuk candi terkunci -->
         <div class="pointer-events-none absolute -inset-3 hidden rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,190,120,.88)_0%,rgba(232,190,120,.78)_45%,rgba(232,190,120,0)_72%)]" data-slot="fog"></div>
         <!-- Cincin denyut untuk candi aktif -->
-        <div class="pointer-events-none absolute left-1/2 top-1/2 hidden h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-majapahit-gold/80 animate-ping" data-slot="pulse"></div>
-        <button class="pointer-events-auto absolute inset-0 cursor-pointer rounded-full transition-all duration-200 hover:bg-[radial-gradient(ellipse_at_center,rgba(255,229,166,.55)_0%,rgba(255,229,166,0)_70%)] focus-visible:outline-2 focus-visible:outline-majapahit-gold disabled:cursor-not-allowed" data-slot="button"></button>
+        <div class="pointer-events-none absolute left-1/2 top-1/2 hidden h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ffe28a]/85 animate-ping" data-slot="pulse"></div>
+        <button class="pointer-events-auto absolute inset-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-majapahit-gold disabled:cursor-not-allowed" data-slot="button"></button>
         <!-- Gembok (terkunci) -->
         <div class="pointer-events-none absolute left-1/2 top-1/2 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#7e4e16] bg-stone-dark/85 shadow-lg" data-slot="lock">
           <svg class="h-5 w-5 text-majapahit-light-gold/80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -45,26 +49,26 @@
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
         </div>
-        <!-- Item yang sudah didapat (rampung) -->
-        <span class="pointer-events-none absolute -right-1 top-1 hidden h-9 w-9 items-center justify-center rounded-full border-2 border-majapahit-gold bg-stone-dark text-[18px] leading-none shadow-lg animate-wa-pop" data-slot="item"></span>
+        <!-- Item pusaka yang sudah didapat (bingkai medali Majapahit) -->
+        <span class="map-reward-medallion pointer-events-none absolute -right-1 top-1 hidden h-10 w-10 items-center justify-center animate-wa-pop" data-slot="item"></span>
       </div>
 
-      <!-- Papan nama (menutup papan bawaan gambar) + status di bawahnya -->
+      <!-- Papan nama + status bintang bersih tanpa pill -->
       <div class="pointer-events-none absolute flex -translate-x-1/2 flex-col items-center" data-slot="plate-wrap">
-        <div class="flex items-center justify-center whitespace-nowrap rounded-[3px] border-2 border-[#7e4e16] bg-[#e6b871] px-3 font-cinzel text-[11.5px] font-bold uppercase tracking-wide text-[#3f2a14] shadow-[0_2px_4px_rgba(60,35,10,.35)]" data-slot="plate"></div>
-        <span class="mt-1.5 hidden rounded-[3px] bg-[#8c2d17] px-3 py-0.5 font-cinzel text-[11px] font-bold uppercase tracking-widest text-majapahit-cream shadow-md" data-slot="ribbon">Saat Ini</span>
-        <span class="mt-1 hidden rounded-full bg-stone-dark/80 px-2 py-0.5 text-[12px] leading-none tracking-wider" data-slot="stars"></span>
+        <div class="map-nameplate flex items-center justify-center whitespace-nowrap rounded-md border border-[#6e4516] bg-[#f4e2b8]/95 px-3.5 font-cinzel text-[11px] font-extrabold uppercase tracking-wider text-[#2f1b0a] shadow-[0_4px_12px_rgba(30,18,6,.45)] transition-all duration-200" data-slot="plate"></div>
+        <span class="mt-1.5 hidden rounded-[3px] bg-[#8c2d17] px-3 py-0.5 font-cinzel text-[10.5px] font-bold uppercase tracking-widest text-majapahit-cream shadow-md" data-slot="ribbon">Saat Ini</span>
+        <span class="mt-1 hidden text-[14px] leading-none tracking-[0.2em] [text-shadow:0_1px_3px_rgba(0,0,0,.95),0_0_6px_rgba(0,0,0,.7)]" data-slot="stars"></span>
       </div>
 
-      <!-- Tooltip detail (hover) -->
-      <div class="pointer-events-none absolute z-50 w-64 -translate-x-1/2 rounded-xl border-2 border-majapahit-gold bg-stone-dark/95 p-4 text-stone-soft opacity-0 shadow-[0_4px_20px_rgba(0,0,0,0.8)] transition-all duration-300 group-hover:opacity-100" data-slot="tooltip">
-        <div class="mb-2 border-b border-majapahit-dark-gold/30 pb-1 text-center font-cinzel text-xs font-bold text-majapahit-light-gold" data-slot="heading"></div>
-        <div class="text-center font-marcellus text-lg font-semibold leading-tight text-majapahit-cream" data-slot="title"></div>
-        <div class="mt-0.5 text-center font-poppins text-[10px] uppercase tracking-wider text-majapahit-light-gold/80" data-slot="candi"></div>
-        <div class="mt-2 mb-2 text-center font-poppins text-[11px] text-stone-soft/80" data-slot="description"></div>
-        <div class="text-center font-poppins text-[10px] text-majapahit-light-gold/80" data-slot="score"></div>
-        <div class="mt-0.5 text-center font-poppins text-[10px] text-stone-soft/80" data-slot="reward"></div>
-        <div class="mt-2.5 rounded-md border py-1 text-center font-poppins text-[10px] font-bold uppercase tracking-wider" data-slot="action"></div>
+      <!-- Tooltip detail (hover) nganggo bingkai ukir Majapahit -->
+      <div class="map-tooltip-card pointer-events-none absolute z-50 w-[280px] -translate-x-1/2 px-7 py-7 text-stone-soft opacity-0 transition-all duration-300 group-hover:opacity-100" data-slot="tooltip">
+        <div class="mb-2 border-b border-majapahit-gold/35 pb-1 text-center font-cinzel text-[11px] font-bold tracking-[0.14em] text-[#ffe59e]" data-slot="heading"></div>
+        <div class="text-center font-marcellus text-[19px] font-semibold leading-tight text-[#fff6dc]" data-slot="title"></div>
+        <div class="mt-0.5 text-center font-poppins text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f0cf7f]" data-slot="candi"></div>
+        <div class="mt-2.5 mb-2.5 text-center font-poppins text-[11px] leading-relaxed text-[#f2e8d4]" data-slot="description"></div>
+        <div class="text-center font-poppins text-[10.5px] font-semibold text-[#ffe59e]" data-slot="score"></div>
+        <div class="mt-0.5 text-center font-poppins text-[10.5px] text-[#f2e8d4]" data-slot="reward"></div>
+        <div class="mt-3 rounded-md border py-1.5 text-center font-cinzel text-[10.5px] font-extrabold uppercase tracking-[0.16em]" data-slot="action"></div>
       </div>
     </div>
   </template>
