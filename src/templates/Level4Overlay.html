@@ -1,22 +1,30 @@
-<div id="level4-overlay" class="absolute inset-0 hidden pointer-events-none select-none transition-opacity duration-500">
+<div id="level4-overlay" class="absolute inset-0 hidden overflow-hidden pointer-events-none select-none transition-opacity duration-500">
+  <!-- 0. Latar 16:9 Gapura Wringin Lawang (terkunci 1280x720) & Atmosfer Senja-Wengi Kraton Majapahit -->
+  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <img id="l4-bg-scene" src="/assets/images/bg-candi-wringin-lawang.webp" alt="Gapura Wringin Lawang" class="l4-bg-scene h-full w-full object-cover select-none" draggable="false" />
+    <div id="l4-bg-dim" class="absolute inset-0 bg-gradient-to-b from-[#15101e]/32 via-transparent to-[#140e09]/65 transition-colors duration-700"></div>
+    <div class="l4-portal-column absolute inset-x-0 top-0 h-full"></div>
+    <div id="l4-fireflies" class="absolute inset-0 overflow-hidden"></div>
+  </div>
+
   <!-- HUD Top Bar -->
-  <div id="l4-hud" class="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-5 pt-4 opacity-0 transition-opacity duration-500">
-    <div class="flex h-[52px] w-[210px] flex-col items-center justify-center" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%;background-repeat:no-repeat">
-      <span class="font-cinzel text-[11px] font-bold uppercase tracking-widest text-majapahit-light-gold">Level 4</span>
+  <div id="l4-hud" class="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-5 pt-4 opacity-0 transition-opacity duration-500">
+    <div class="flex h-[52px] w-[236px] flex-col items-center justify-center" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%;background-repeat:no-repeat">
+      <span class="font-cinzel text-[10px] font-bold uppercase tracking-widest text-majapahit-light-gold">Level 4 · Wringin Lawang</span>
       <span class="font-poppins text-[10px] font-semibold text-stone-soft">Komik Mini Aksara</span>
     </div>
-    <div class="flex items-center gap-3.5 pointer-events-auto">
+    <div class="pointer-events-auto flex items-center gap-3.5">
       <div class="flex h-[50px] w-[130px] flex-col items-center justify-center pt-0.5" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%">
         <span class="font-poppins text-[8.5px] uppercase tracking-widest text-stone-soft/75">Waktu</span>
-        <span id="l4-time-val" class="font-cinzel text-[15px] font-bold text-majapahit-cream leading-tight">00:00</span>
+        <span id="l4-time-val" class="font-cinzel text-[15px] font-bold leading-tight text-majapahit-cream">00:00</span>
       </div>
       <div class="flex h-[50px] w-[130px] flex-col items-center justify-center pt-0.5" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%">
         <span class="font-poppins text-[8.5px] uppercase tracking-widest text-stone-soft/75">Gelembung</span>
-        <span id="l4-progress-val" class="font-cinzel text-[15px] font-bold text-majapahit-cream leading-tight">0 / 0</span>
+        <span id="l4-progress-val" class="font-cinzel text-[15px] font-bold leading-tight text-majapahit-cream">0 / 0</span>
       </div>
-      <div class="flex h-[50px] w-[130px] flex-col items-center justify-center pt-0.5" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%">
+      <div class="flex h-[50px] w-[142px] flex-col items-center justify-center px-2 pt-0.5" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%">
         <span class="font-poppins text-[8.5px] uppercase tracking-widest text-stone-soft/75">Tema</span>
-        <span id="l4-theme-val" class="max-w-[118px] truncate font-poppins text-[11px] font-bold text-majapahit-light-gold leading-tight">—</span>
+        <span id="l4-theme-val" class="max-w-[124px] truncate font-poppins text-[10.5px] font-bold leading-tight text-majapahit-light-gold">—</span>
       </div>
       <button id="l4-btn-exit" class="ml-1 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-majapahit-dark-gold/80 bg-stone-dark/85 text-stone-soft transition hover:scale-105 hover:border-majapahit-gold hover:text-majapahit-cream active:scale-95" title="Kembali ke peta" aria-label="Kembali ke peta">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -28,59 +36,135 @@
     </div>
   </div>
 
-  <!-- 1. Prompt: lembaran prasasti kang critane ora rampung -->
+  <!-- 1. Sorotan Celah Gapura Bentar Wringin Lawang -->
+  <div id="l4-gate-stage" class="absolute inset-0 z-10 hidden opacity-0 transition-opacity duration-500">
+    <button id="l4-gate-btn" type="button" class="pointer-events-auto group absolute left-[637px] top-[418px] flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center border-0 bg-transparent p-0 focus-visible:outline-none" aria-label="Tilikana celah Gapura Wringin Lawang">
+      <span class="relative flex h-[178px] w-[86px] items-center justify-center">
+        <span class="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,233,156,.78)_0%,rgba(212,166,74,.26)_56%,transparent_78%)] animate-pulse"></span>
+        <span class="relative flex h-[154px] w-[62px] flex-col items-center justify-center gap-1 rounded-full border-2 border-majapahit-light-gold bg-majapahit-gold/25 shadow-[0_0_32px_rgba(255,224,138,.95),inset_0_0_24px_rgba(255,244,195,.65)] transition-transform duration-200 group-hover:scale-108">
+          <img src="/assets/images/item-mahkota.webp" alt="" class="h-7 w-7 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,.8)]" draggable="false" />
+          <span class="font-local-javanese pb-2 text-[21px] leading-none text-majapahit-cream drop-shadow-[0_2px_6px_rgba(0,0,0,.9)]">ꦮ</span>
+        </span>
+      </span>
+      <span class="mt-3 flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-majapahit-gold bg-stone-dark/94 px-5 py-1.5 shadow-[0_8px_22px_rgba(0,0,0,.82)] transition-transform group-hover:scale-105">
+        <span class="animate-wa-pointer-bounce text-[17px] leading-none">👆</span>
+        <span class="font-poppins text-[12px] font-bold uppercase tracking-wider text-majapahit-cream">Tilikana Gerbang Kraton Wringin Lawang</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- 2. Prompt: Prasasti & Gulungan Crita Gerbang Pungkasan -->
   <div id="l4-prompt" class="wa-modal-container z-50 hidden opacity-0 transition-opacity duration-300">
-    <div class="w-[680px]">
-      <div class="l2-scroll-rod"></div>
-      <div class="l2-scroll-paper px-12 py-7 text-center">
-        <p class="font-poppins text-[10px] font-bold uppercase tracking-widest text-[#6b4a22]">Perintah Tantangan</p>
-        <h2 class="mt-1 font-cinzel text-[24px] font-bold uppercase tracking-widest text-[#4a2f14]">Komik Mini Aksara</h2>
-        <div class="mx-auto mt-3 h-px w-2/3 bg-[#8b6a2b]/60"></div>
-        <p id="l4-prompt-text" class="mt-4 font-poppins text-[15px] font-semibold leading-relaxed text-[#4a2f14]"></p>
+    <div class="w-[740px]">
+      <div class="l2-scroll-rod flex items-center justify-between px-2">
+        <span class="l2-rod-finial"></span>
+        <span class="l2-rod-finial"></span>
       </div>
-      <div class="l2-scroll-rod"></div>
-      <div class="mt-5 flex justify-center">
-        <button id="l4-btn-prompt-next" class="kenney-button h-11 w-[240px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">Pilih Tema ›</button>
+      <div class="l2-scroll-paper relative overflow-hidden px-11 py-6 text-center">
+        <div class="mx-auto flex w-fit items-center gap-2 rounded-full border border-[#8b6331]/60 bg-[#dfc58b]/80 px-4 py-1">
+          <img src="/assets/images/item-gulungan-kertas.webp" alt="" class="h-5 w-5 object-contain" draggable="false" />
+          <span class="font-poppins text-[10px] font-bold uppercase tracking-widest text-[#5a3716]">Tantangan Pungkasan · Lawang Kraton Majapahit</span>
+        </div>
+
+        <h2 class="mt-2 font-cinzel text-[25px] font-bold uppercase tracking-widest text-[#3d230e]">Komik Mini Aksara</h2>
+        <div class="mx-auto mt-2.5 h-px w-2/3 bg-[#8b6a2b]/60"></div>
+        <p id="l4-prompt-text" class="mt-3.5 font-poppins text-[14px] font-semibold leading-relaxed text-[#4a2f14]"></p>
+
+        <div class="mt-4 flex items-center justify-center gap-4 rounded-xl border border-[#8b6331]/55 bg-[#e8d29e]/85 px-5 py-3 text-left">
+          <img src="/assets/images/item-mahkota.webp" alt="Mahkota" class="h-12 w-12 shrink-0 object-contain drop-shadow" draggable="false" />
+          <div>
+            <p class="font-cinzel text-[12px] font-bold uppercase tracking-wider text-[#4a2a10]">Ganjaran Pusaka Pungkasan: Mahkota Majapahit</p>
+            <p class="font-poppins text-[11.5px] leading-snug text-[#5c391a]">Pilih 1 saka 3 tema crita, banjur isenana saben gelembung pacelathon (minimal 3 aksara saben gelembung) nganggo keyboard aksara Jawa.</p>
+          </div>
+        </div>
+      </div>
+      <div class="l2-scroll-rod flex items-center justify-between px-2">
+        <span class="l2-rod-finial"></span>
+        <span class="l2-rod-finial"></span>
+      </div>
+      <div class="mt-4 flex justify-center">
+        <button id="l4-btn-prompt-next" type="button" class="kenney-button h-11 w-[250px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">Pilih Tema Komik ›</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. Milih tema komik -->
+  <!-- 3. Milih Tema Komik (Kertu Sampul Berilustrasi) -->
   <div id="l4-themes" class="wa-modal-container z-50 hidden opacity-0 transition-opacity duration-300">
     <div class="flex w-[1160px] flex-col items-center">
-      <p class="font-poppins text-[11px] font-bold uppercase tracking-widest text-majapahit-light-gold/80">Langkah 1</p>
-      <h2 class="font-cinzel text-[26px] font-bold uppercase tracking-widest text-majapahit-light-gold">Pilihen Tema Komikmu</h2>
-      <div id="l4-theme-list" class="mt-6 grid w-full grid-cols-3 gap-5"></div>
+      <span class="rounded-full border border-majapahit-gold/50 bg-stone-dark/85 px-4 py-1 font-poppins text-[10.5px] font-bold uppercase tracking-[0.2em] text-majapahit-light-gold">Langkah 1 · Ngrakit Crita</span>
+      <h2 class="mt-1.5 font-cinzel text-[26px] font-bold uppercase tracking-widest text-majapahit-cream drop-shadow">Pilihen Tema Komikmu</h2>
+      <div id="l4-theme-list" class="mt-4 grid w-full grid-cols-3 gap-5"></div>
     </div>
   </div>
 
-  <!-- 3. Komik: 3 panel kanthi gelembung pacelathon -->
-  <div id="l4-comic" class="absolute inset-x-0 top-[80px] z-10 flex flex-col items-center opacity-0 transition-opacity duration-500">
-    <p id="l4-comic-title" class="rounded-md border border-majapahit-dark-gold/70 bg-stone-dark/85 px-4 py-1 font-cinzel text-[14px] font-bold uppercase tracking-widest text-majapahit-light-gold"></p>
+  <!-- 4. Kanvas Komik: 3 Panel Berilustrasi kanthi Gelembung Pacelathon -->
+  <div id="l4-comic" class="absolute inset-x-0 top-[74px] z-10 hidden flex-col items-center opacity-0 transition-opacity duration-500">
+    <div class="flex w-[1222px] items-center justify-between px-1">
+      <div class="flex items-center gap-2.5">
+        <p id="l4-comic-title" class="rounded-lg border border-majapahit-gold/75 bg-stone-dark/92 px-4 py-1 font-cinzel text-[13.5px] font-bold uppercase tracking-wider text-majapahit-light-gold shadow"></p>
+        <div id="l4-bubble-pips" class="flex items-center gap-1.5" aria-hidden="true"></div>
+      </div>
+      <button id="l4-btn-switch-theme" type="button" class="pointer-events-auto flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-majapahit-dark-gold/80 bg-stone-dark/88 px-3 font-poppins text-[11px] font-semibold text-stone-soft transition hover:border-majapahit-gold hover:text-majapahit-cream">
+        <span>⇄</span><span>Ganti Tema</span>
+      </button>
+    </div>
+
     <div id="l4-panels" class="pointer-events-auto mt-2 grid grid-cols-3 gap-3.5"></div>
   </div>
 
-  <!-- Panel keyboard -->
-  <div id="l4-kb-panel" class="absolute inset-x-0 bottom-0 z-30 h-[262px] translate-y-full transition-transform duration-500 ease-out pointer-events-auto">
-    <div class="l1-board-solid flex h-full w-full gap-5 border-t-4 border-majapahit-gold/90 px-6 pb-3 pt-3 shadow-[0_-14px_44px_rgba(0,0,0,.65)]">
-      <div class="flex w-[310px] shrink-0 flex-col gap-2">
-        <div class="rounded-xl border border-majapahit-gold/40 bg-stone-dark/90 px-3 py-1.5">
-          <p id="l4-selected-label" class="font-poppins text-[10px] font-bold uppercase tracking-wider text-majapahit-light-gold/90"></p>
-          <p id="l4-selected-prompt" class="font-poppins text-[12px] font-semibold leading-snug text-majapahit-cream"></p>
+  <!-- Panel Meja Komikus & Keyboard Aksara -->
+  <div id="l4-kb-panel" class="pointer-events-auto absolute inset-x-0 bottom-0 z-30 h-[264px] translate-y-full transition-transform duration-500 ease-out">
+    <div class="l3-scribe-desk flex h-full w-full gap-5 border-t-4 border-majapahit-gold px-6 pb-3 pt-3 shadow-[0_-16px_44px_rgba(0,0,0,.78)]">
+      <div class="flex w-[324px] shrink-0 flex-col gap-2">
+        <!-- Info Gelembung Aktif + Navigasi Gelembung -->
+        <div class="rounded-xl border border-majapahit-gold/50 bg-[#261a12]/95 px-3 py-1.5 shadow-inner">
+          <div class="flex items-center justify-between gap-2">
+            <p id="l4-selected-label" class="font-cinzel text-[11px] font-bold uppercase tracking-wider text-majapahit-light-gold"></p>
+            <div class="flex items-center gap-1">
+              <button id="l4-btn-prev-bubble" type="button" class="flex h-6 w-6 cursor-pointer items-center justify-center rounded border border-majapahit-dark-gold/70 bg-stone-dark text-[12px] font-bold text-majapahit-cream hover:border-majapahit-gold" title="Gelembung sadurunge">‹</button>
+              <button id="l4-btn-next-bubble" type="button" class="flex h-6 w-6 cursor-pointer items-center justify-center rounded border border-majapahit-dark-gold/70 bg-stone-dark text-[12px] font-bold text-majapahit-cream hover:border-majapahit-gold" title="Gelembung sabanjure">›</button>
+            </div>
+          </div>
+          <p id="l4-selected-prompt" class="mt-0.5 font-poppins text-[11.5px] font-semibold leading-snug text-majapahit-cream"></p>
         </div>
-        <div class="flex flex-1 flex-col rounded-xl border-2 border-majapahit-gold/70 bg-[#241c16] px-3 py-1.5">
+
+        <!-- Status Pesen & Itungan Suku Kata Aksara + Conto Inspirasi -->
+        <div class="flex flex-1 flex-col justify-between rounded-xl border-2 border-majapahit-gold/70 bg-gradient-to-b from-[#221811] to-[#19110c] px-3 py-1.5 shadow-inner">
           <div class="flex items-center justify-between">
-            <p class="font-poppins text-[10px] font-bold uppercase tracking-wider text-majapahit-light-gold/90">Pesen</p>
-            <p id="l4-count" class="font-poppins text-[10px] font-bold text-stone-soft/70"></p>
+            <p class="font-poppins text-[9.5px] font-bold uppercase tracking-wider text-majapahit-light-gold/90">Status Gelembung</p>
+            <span id="l4-count" class="rounded-full border border-majapahit-dark-gold/60 bg-stone-dark/90 px-2 py-0.5 font-poppins text-[9.5px] font-bold text-stone-soft/80">0 / min. 3 aksara</span>
           </div>
           <p id="l4-msg" class="flex flex-1 items-center justify-center text-center font-poppins text-[11px] font-semibold leading-snug text-stone-soft/80"></p>
+          <p id="l4-example-hint" class="truncate border-t border-majapahit-dark-gold/35 pt-1 text-center font-poppins text-[10px] italic text-majapahit-light-gold/75"></p>
         </div>
+
         <div class="flex gap-2">
-          <button id="l4-btn-help" class="wa-util h-11 w-11 shrink-0 cursor-pointer text-[16px] font-bold text-majapahit-light-gold" title="Tutorial keyboard">?</button>
-          <button id="l4-btn-finish" class="kenney-button h-11 flex-1 cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100">Rampungake ✓</button>
+          <button id="l4-btn-help" type="button" class="wa-util h-10 w-10 shrink-0 cursor-pointer text-[15px] font-bold text-majapahit-light-gold" title="Tutorial keyboard">?</button>
+          <button id="l4-btn-finish" type="button" class="kenney-button h-10 flex-1 cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100">Buka Gerbang ✓</button>
         </div>
       </div>
+
       <div id="l4-kb-mount" class="flex flex-1 items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- 5. Penutup Klimaks: Komik Pusaka Rampung & Gerbang Kraton Wringin Lawang Kabukak! -->
+  <div id="l4-finale" class="wa-modal-container z-50 hidden opacity-0 transition-opacity duration-500">
+    <div class="relative flex w-[960px] flex-col items-center rounded-2xl border-2 border-majapahit-gold bg-gradient-to-b from-[#2b1e14]/98 via-[#20160f]/98 to-[#170f0a]/98 px-8 pb-6 pt-5 text-center shadow-[0_22px_60px_rgba(0,0,0,.92)]">
+      <div class="pointer-events-none absolute left-1/2 top-[180px] h-[260px] w-[660px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,229,150,.48)_0%,rgba(212,166,74,.16)_55%,transparent_76%)] animate-pulse"></div>
+
+      <div class="flex items-center gap-2 rounded-full border border-majapahit-gold/65 bg-majapahit-gold/15 px-4 py-1">
+        <img src="/assets/images/item-mahkota.webp" alt="" class="h-5 w-5 object-contain" draggable="false" />
+        <span class="font-poppins text-[10.5px] font-bold uppercase tracking-[0.2em] text-majapahit-light-gold">Gerbang Kraton Wringin Lawang Kabukak!</span>
+      </div>
+      <h2 id="l4-finale-title" class="mt-1.5 font-cinzel text-[24px] font-bold uppercase tracking-wider text-majapahit-cream drop-shadow-[0_2px_10px_rgba(212,166,74,.55)]">Komik Aksaramu Wis Rampung!</h2>
+
+      <!-- Pameran Mini 3 Panel Komik Karya Pemain -->
+      <div id="l4-finale-strip" class="relative mt-3.5 grid w-full grid-cols-3 gap-3.5"></div>
+
+      <p class="mt-3.5 max-w-[680px] font-poppins text-[12.5px] leading-relaxed text-stone-soft/90">Crita aksara Jawamu wis nguripake prasasti pungkasan ing Gapura Wringin Lawang. Dalan mlebu menyang Kraton Majapahit saiki kabukak!</p>
+
+      <button id="l4-btn-finale-next" type="button" class="kenney-button mt-4 h-11 w-[270px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">Deleng Skor & Mahkota ›</button>
     </div>
   </div>
 </div>
