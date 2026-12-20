@@ -1,22 +1,30 @@
-<div id="level3-overlay" class="absolute inset-0 hidden pointer-events-none select-none transition-opacity duration-500">
+<div id="level3-overlay" class="absolute inset-0 hidden overflow-hidden pointer-events-none select-none transition-opacity duration-500">
+  <!-- 0. Latar 16:9 Gapura Bajang Ratu (terkunci 1280x720 agar titik lawang paduraksa selalu presisi) & Atmosfer Esuk Suci -->
+  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <img id="l3-bg-scene" src="/assets/images/bg-candi-bajang-ratu.webp" alt="Gapura Bajang Ratu" class="l3-bg-scene h-full w-full object-cover select-none" draggable="false" />
+    <div id="l3-bg-dim" class="absolute inset-0 bg-gradient-to-b from-[#141a22]/30 via-transparent to-[#17110b]/60 transition-colors duration-700"></div>
+    <div class="l3-sacred-rays absolute -inset-12"></div>
+    <div id="l3-petals" class="absolute inset-0 overflow-hidden"></div>
+  </div>
+
   <!-- HUD Top Bar -->
-  <div id="l3-hud" class="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-5 opacity-0 transition-opacity duration-500">
-    <div class="flex h-[52px] w-[210px] flex-col items-center justify-center" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%;background-repeat:no-repeat">
-      <span class="font-cinzel text-[11px] font-bold uppercase tracking-widest text-majapahit-light-gold">Level 3</span>
+  <div id="l3-hud" class="absolute inset-x-0 top-0 z-30 flex items-start justify-between p-5 opacity-0 transition-opacity duration-500">
+    <div class="flex h-[52px] w-[230px] flex-col items-center justify-center" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%;background-repeat:no-repeat">
+      <span class="font-cinzel text-[10.5px] font-bold uppercase tracking-widest text-majapahit-light-gold">Level 3 · Bajang Ratu</span>
       <span class="font-poppins text-[10px] font-semibold text-stone-soft">Nemokke Ukara</span>
     </div>
-    <div class="flex items-center gap-3.5 pointer-events-auto">
+    <div class="pointer-events-auto flex items-center gap-3.5">
       <div class="flex h-[50px] w-[130px] flex-col items-center justify-center pt-0.5" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%">
         <span class="font-poppins text-[8.5px] uppercase tracking-widest text-stone-soft/75">Waktu</span>
-        <span id="l3-time-val" class="font-cinzel text-[15px] font-bold text-majapahit-cream leading-tight">00:00</span>
+        <span id="l3-time-val" class="font-cinzel text-[15px] font-bold leading-tight text-majapahit-cream">00:00</span>
       </div>
       <div class="flex h-[50px] w-[130px] flex-col items-center justify-center pt-0.5" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%">
         <span class="font-poppins text-[8.5px] uppercase tracking-widest text-stone-soft/75">Ukara</span>
-        <span id="l3-progress-val" class="font-cinzel text-[15px] font-bold text-majapahit-cream leading-tight">0 / 10</span>
+        <span id="l3-progress-val" class="font-cinzel text-[15px] font-bold leading-tight text-majapahit-cream">0 / 10</span>
       </div>
       <div class="flex h-[50px] w-[130px] flex-col items-center justify-center pt-0.5" style="background-image:url('/assets/images/bingkai kecil.svg');background-size:100% 100%">
         <span class="font-poppins text-[8.5px] uppercase tracking-widest text-stone-soft/75">Skor</span>
-        <span id="l3-score-val" class="font-cinzel text-[15px] font-bold text-majapahit-light-gold leading-tight">0</span>
+        <span id="l3-score-val" class="font-cinzel text-[15px] font-bold leading-tight text-majapahit-light-gold">0</span>
       </div>
       <button id="l3-btn-exit" class="ml-1 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-majapahit-dark-gold/80 bg-stone-dark/85 text-stone-soft transition hover:scale-105 hover:border-majapahit-gold hover:text-majapahit-cream active:scale-95" title="Kembali ke peta" aria-label="Kembali ke peta">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -28,94 +36,282 @@
     </div>
   </div>
 
-  <!-- 1. Gulungan kertas sing ditemokake -->
-  <div id="l3-scroll-stage" class="absolute inset-0 z-10 flex flex-col items-center justify-center opacity-0 transition-opacity duration-500">
-    <button id="l3-rolled" class="pointer-events-auto relative mt-28 cursor-pointer border-0 bg-transparent p-0 transition-transform duration-200 hover:-rotate-2 hover:scale-105 focus-visible:outline-2 focus-visible:outline-majapahit-gold" aria-label="Bukak gulungan kertas">
-      <svg width="320" height="130" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+  <!-- 1. Sorotan Lawang Paduraksa Gapura Bajang Ratu -->
+  <div id="l3-gate-stage" class="absolute inset-0 z-10 hidden opacity-0 transition-opacity duration-500">
+    <button id="l3-gate-btn" type="button" class="pointer-events-auto group absolute left-[660px] top-[504px] flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center border-0 bg-transparent p-0 focus-visible:outline-none" aria-label="Tilikana lawang Gapura Bajang Ratu">
+      <span class="relative flex h-[156px] w-[74px] items-center justify-center">
+        <span class="absolute -inset-5 rounded-full bg-[radial-gradient(circle,rgba(255,232,160,.7)_0%,rgba(212,166,74,.22)_58%,transparent_78%)] animate-pulse"></span>
+        <span class="relative flex h-[138px] w-[52px] items-center justify-center rounded-t-xl rounded-b-sm border-2 border-majapahit-light-gold bg-majapahit-gold/22 shadow-[0_0_26px_rgba(242,210,138,.9),inset_0_0_20px_rgba(255,238,185,.6)] transition-transform duration-200 group-hover:scale-108">
+          <span class="font-local-javanese pb-2 text-[22px] leading-none text-majapahit-cream drop-shadow-[0_2px_6px_rgba(0,0,0,.9)]">ꦤ</span>
+        </span>
+      </span>
+      <span class="mt-2.5 flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-majapahit-gold bg-stone-dark/92 px-4 py-1.5 shadow-[0_8px_20px_rgba(0,0,0,.78)] transition-transform group-hover:scale-105">
+        <span class="animate-wa-pointer-bounce text-[17px] leading-none">👆</span>
+        <span class="font-poppins text-[12px] font-bold uppercase tracking-wider text-majapahit-cream">Tilikana Lawang Gapura Bajang Ratu</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- 2. Adegan Rekal Ukir & Naskah Lontar Pusaka Tersegel -->
+  <div id="l3-scroll-stage" class="absolute inset-0 z-10 hidden flex-col items-center justify-center opacity-0 transition-opacity duration-500">
+    <div id="l3-scroll-glow" class="pointer-events-none absolute left-1/2 top-[356px] h-[320px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,236,178,.88)_0%,rgba(212,166,74,.34)_44%,transparent_72%)] opacity-0 transition-opacity duration-700"></div>
+    <div id="l3-scroll-sparks" class="pointer-events-none absolute left-1/2 top-[330px] h-[240px] w-[380px] -translate-x-1/2 -translate-y-1/2"></div>
+
+    <div class="mt-14 rounded-full border border-majapahit-gold/55 bg-stone-dark/85 px-4 py-1 backdrop-blur-xs">
+      <p class="font-cinzel text-[11px] font-bold uppercase tracking-[0.2em] text-majapahit-light-gold">Ambang Suci Gapura Bajang Ratu</p>
+    </div>
+
+    <button id="l3-rolled" type="button" class="l3-rolled-artefact pointer-events-auto relative mt-2 cursor-pointer border-0 bg-transparent p-0 transition-transform duration-250 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-majapahit-gold" aria-label="Bukak segel gulungan lontar">
+      <svg width="450" height="310" viewBox="0 0 450 310" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="l3-paper" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f6e9c4"/><stop offset=".55" stop-color="#e3c98f"/><stop offset="1" stop-color="#b9975a"/>
+          <linearGradient id="l3-lontar-cyl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff4d4"/>
+            <stop offset="0.32" stop-color="#efd89f"/>
+            <stop offset="0.72" stop-color="#cca662"/>
+            <stop offset="1" stop-color="#967035"/>
           </linearGradient>
-          <linearGradient id="l3-rod" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#3a220c"/>
+          <linearGradient id="l3-gold-orn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe9ab"/>
+            <stop offset="0.5" stop-color="#d4a64a"/>
+            <stop offset="1" stop-color="#7c581d"/>
+          </linearGradient>
+          <linearGradient id="l3-teak" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6b4222"/>
+            <stop offset="0.55" stop-color="#472a14"/>
+            <stop offset="1" stop-color="#291609"/>
+          </linearGradient>
+          <linearGradient id="l3-brick" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ab4f32"/>
+            <stop offset="0.55" stop-color="#843820"/>
+            <stop offset="1" stop-color="#542112"/>
+          </linearGradient>
+          <linearGradient id="l3-silk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c93b2b"/>
+            <stop offset="0.55" stop-color="#962317"/>
+            <stop offset="1" stop-color="#5e130b"/>
           </linearGradient>
         </defs>
-        <ellipse cx="160" cy="116" rx="140" ry="10" fill="rgba(0,0,0,.35)"/>
-        <rect x="34" y="34" width="252" height="70" rx="35" fill="url(#l3-paper)" stroke="#8b6a2b" stroke-width="2"/>
-        <path d="M60 46 H262 M60 92 H262" stroke="#c9a96a" stroke-width="2" opacity=".7"/>
-        <rect x="14" y="44" width="26" height="52" rx="8" fill="url(#l3-rod)"/>
-        <rect x="280" y="44" width="26" height="52" rx="8" fill="url(#l3-rod)"/>
-        <rect x="148" y="30" width="24" height="78" rx="4" fill="#9e2b1e"/>
-        <path d="M160 108 l-12 20 M160 108 l12 20" stroke="#9e2b1e" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Bayangan dhasar -->
+        <ellipse cx="225" cy="292" rx="198" ry="13" fill="rgba(0,0,0,0.6)"/>
+
+        <!-- Umpak Bata Abang Berukir Relief Gapura Bajang Ratu -->
+        <g>
+          <rect x="36" y="256" width="378" height="32" rx="4" fill="url(#l3-brick)" stroke="#2c140c" stroke-width="2.5"/>
+          <line x1="112" y1="256" x2="112" y2="288" stroke="#3b1a10" stroke-width="2"/>
+          <line x1="225" y1="256" x2="225" y2="288" stroke="#3b1a10" stroke-width="2"/>
+          <line x1="338" y1="256" x2="338" y2="288" stroke="#3b1a10" stroke-width="2"/>
+          <!-- Panil ukiran sulur padma -->
+          <rect x="62" y="232" width="326" height="24" rx="3" fill="#544d45" stroke="#26221e" stroke-width="2.5"/>
+          <path d="M84 244 Q102 235 120 244 T156 244 T192 244 T228 244 T264 244 T300 244 T336 244 T366 244" fill="none" stroke="url(#l3-gold-orn)" stroke-width="2" opacity="0.72"/>
+        </g>
+
+        <!-- Rekal / Penyangga Kayu Jati Ukir Majapahit -->
+        <g>
+          <path d="M102 232 L126 168 L148 168 L134 232 Z" fill="url(#l3-teak)" stroke="#1f1006" stroke-width="2.5"/>
+          <path d="M348 232 L324 168 L302 168 L316 232 Z" fill="url(#l3-teak)" stroke="#1f1006" stroke-width="2.5"/>
+          <rect x="116" y="196" width="218" height="14" rx="4" fill="url(#l3-teak)" stroke="#1f1006" stroke-width="2"/>
+          <circle cx="225" cy="203" r="4.5" fill="url(#l3-gold-orn)"/>
+        </g>
+
+        <!-- Awak Gulungan Naskah Lontar Pusaka -->
+        <g class="l3-scroll-body">
+          <!-- Pucuk panggulung emas lotus kiwa & tengen -->
+          <path d="M38 132 L58 118 H76 V170 H58 L38 156 Z" fill="url(#l3-gold-orn)" stroke="#3a250b" stroke-width="2.5"/>
+          <circle cx="34" cy="144" r="10" fill="url(#l3-gold-orn)" stroke="#3a250b" stroke-width="2.2"/>
+          <path d="M412 132 L392 118 H374 V170 H392 L412 156 Z" fill="url(#l3-gold-orn)" stroke="#3a250b" stroke-width="2.5"/>
+          <circle cx="416" cy="144" r="10" fill="url(#l3-gold-orn)" stroke="#3a250b" stroke-width="2.2"/>
+
+          <!-- Tabung Lontar Tergulung -->
+          <rect x="72" y="106" width="306" height="76" rx="36" fill="url(#l3-lontar-cyl)" stroke="#6e4d1f" stroke-width="2.5"/>
+          <!-- Gelang kuningan ing pinggir lontar -->
+          <rect x="78" y="107" width="14" height="74" rx="4" fill="url(#l3-gold-orn)" opacity="0.9"/>
+          <rect x="358" y="107" width="14" height="74" rx="4" fill="url(#l3-gold-orn)" opacity="0.9"/>
+          <!-- Serat godhong lontar & bayangan lipatan kertas -->
+          <line x1="102" y1="124" x2="348" y2="124" stroke="#b8924d" stroke-width="1.6" opacity="0.7"/>
+          <line x1="100" y1="160" x2="350" y2="160" stroke="#7d5b25" stroke-width="2" opacity="0.65"/>
+          <text x="152" y="150" text-anchor="middle" font-family="javanese" font-size="18" fill="#5e3c16" opacity="0.65">ꦧꦗꦁꦫꦠꦸ</text>
+          <text x="302" y="150" text-anchor="middle" font-family="javanese" font-size="18" fill="#5e3c16" opacity="0.65">ꦩꦗꦥꦲꦶꦠ꧀</text>
+        </g>
+
+        <!-- Pita Sutra Abang & Segel Emas Surya Majapahit (lepas nalika diklik) -->
+        <g class="l3-seal-group">
+          <!-- Buntut pita nggantung -->
+          <path d="M213 176 L194 234 L209 224 L220 238 L225 180 Z" fill="url(#l3-silk)" stroke="#3d0b06" stroke-width="2"/>
+          <path d="M237 176 L258 232 L243 222 L232 236 L225 180 Z" fill="url(#l3-silk)" stroke="#3d0b06" stroke-width="2"/>
+          <!-- Sabuk pita tengah -->
+          <rect x="205" y="103" width="40" height="82" rx="6" fill="url(#l3-silk)" stroke="#3d0b06" stroke-width="2.2"/>
+          <line x1="211" y1="105" x2="211" y2="183" stroke="url(#l3-gold-orn)" stroke-width="1.8"/>
+          <line x1="239" y1="105" x2="239" y2="183" stroke="url(#l3-gold-orn)" stroke-width="1.8"/>
+          <!-- Medali Segel Surya Majapahit -->
+          <circle cx="225" cy="144" r="26" fill="#42260d" stroke="url(#l3-gold-orn)" stroke-width="3"/>
+          <path d="M225 121 L230 136 L246 136 L233 145 L238 160 L225 151 L212 160 L217 145 L204 136 L220 136 Z" fill="url(#l3-gold-orn)"/>
+          <circle cx="225" cy="144" r="5" fill="#fff4d2"/>
+        </g>
       </svg>
     </button>
-    <div id="l3-rolled-hint" class="pointer-events-none mt-6 flex items-center gap-2 rounded-full border-2 border-majapahit-gold bg-stone-dark/90 px-4 py-1.5 shadow-lg">
+
+    <div id="l3-rolled-hint" class="pointer-events-none mt-1 flex items-center gap-2 rounded-full border-2 border-majapahit-gold bg-stone-dark/92 px-5 py-1.5 shadow-lg">
       <span class="animate-wa-pointer-bounce text-[18px] leading-none">👆</span>
-      <span class="font-poppins text-[12px] font-bold uppercase tracking-wider text-majapahit-cream">Kowe nemokake gulungan kertas, klik kanggo mbukak</span>
+      <span class="font-poppins text-[12px] font-bold uppercase tracking-wider text-majapahit-cream">Klik segel Surya Majapahit kanggo mbukak naskah lontar</span>
     </div>
   </div>
 
-  <!-- 2. Perintah tantangan ing gulungan sing kabukak -->
+  <!-- 3. Naskah Lontar Membentang: Perintah Tantangan & Pandhuan Kaca Pembesar -->
   <div id="l3-command" class="wa-modal-container z-50 hidden opacity-0 transition-opacity duration-300">
-    <div class="w-[640px]">
-      <div class="l2-scroll-rod"></div>
-      <div id="l3-command-paper" class="l3-unroll l2-scroll-paper">
-        <div class="px-12 py-7 text-center">
-          <p class="font-poppins text-[10px] font-bold uppercase tracking-widest text-[#6b4a22]">Perintah Tantangan</p>
-          <h2 id="l3-command-title" class="mt-1 font-cinzel text-[24px] font-bold uppercase tracking-widest text-[#4a2f14]"></h2>
-          <div class="mx-auto mt-3 h-px w-2/3 bg-[#8b6a2b]/60"></div>
-          <p id="l3-command-text" class="mt-4 font-poppins text-[14px] font-semibold leading-relaxed text-[#4a2f14]"></p>
+    <div class="w-[740px]">
+      <div class="l2-scroll-rod flex items-center justify-between px-2">
+        <span class="l2-rod-finial"></span>
+        <span class="l2-rod-finial"></span>
+      </div>
+      <div id="l3-command-paper" class="l3-unroll l2-scroll-paper relative overflow-hidden">
+        <div class="px-11 py-6 text-center">
+          <div class="mx-auto flex w-fit items-center gap-2 rounded-full border border-[#8b6331]/60 bg-[#dfC58B]/80 px-4 py-1">
+            <img src="/assets/images/item-kaca-pembesar.webp" alt="" class="h-5 w-5 object-contain" draggable="false" />
+            <span class="font-poppins text-[10px] font-bold uppercase tracking-widest text-[#5a3716]">Naskah Gapura Bajang Ratu · Perintah Tantangan</span>
+          </div>
+
+          <h2 id="l3-command-title" class="mt-2 font-cinzel text-[24px] font-bold uppercase tracking-widest text-[#3d230e]"></h2>
+          <div class="mx-auto mt-2.5 h-px w-2/3 bg-[#8b6a2b]/60"></div>
+          <p id="l3-command-text" class="mt-3 font-poppins text-[13.5px] font-semibold leading-relaxed text-[#4a2f14]"></p>
+
+          <!-- 2 Langkah Visual Cara Nggarap -->
+          <div class="mt-4 grid grid-cols-2 gap-3 text-left">
+            <div class="flex items-center gap-3 rounded-xl border border-[#8b6331]/55 bg-[#e8d29e]/85 px-3.5 py-2.5">
+              <img src="/assets/images/item-kaca-pembesar.webp" alt="" class="h-10 w-10 shrink-0 object-contain drop-shadow" draggable="false" />
+              <div>
+                <p class="font-cinzel text-[11.5px] font-bold uppercase tracking-wider text-[#4a2a10]">1. Tilikana Tembunge</p>
+                <p class="font-poppins text-[11px] leading-snug text-[#5c391a]">Klik siji tembung ing lembar lontar sing panulisan aksarane kliru.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-[#8b6331]/55 bg-[#e8d29e]/85 px-3.5 py-2.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#7a4b1e] bg-[#4e2e14] font-local-javanese pb-1.5 text-[20px] leading-none text-majapahit-light-gold">ꦏꦺ</span>
+              <div>
+                <p class="font-cinzel text-[11.5px] font-bold uppercase tracking-wider text-[#4a2a10]">2. Benerna Aksarane</p>
+                <p class="font-poppins text-[11px] leading-snug text-[#5c391a]">Ketik panulisan sing trep nganggo keyboard aksara ing meja panulisan.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="l2-scroll-rod"></div>
-      <div class="mt-5 flex justify-center">
-        <button id="l3-btn-command-next" class="kenney-button h-11 w-[240px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">Miwiti ›</button>
+      <div class="l2-scroll-rod flex items-center justify-between px-2">
+        <span class="l2-rod-finial"></span>
+        <span class="l2-rod-finial"></span>
+      </div>
+      <div class="mt-4 flex justify-center">
+        <button id="l3-btn-command-next" type="button" class="kenney-button h-11 w-[250px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">Miwiti Nliti Naskah ›</button>
       </div>
     </div>
   </div>
 
-  <!-- 3. Ukara siji-siji: klik tembung sing salah, bener-ake nganggo keyboard -->
-  <div id="l3-puzzle" class="absolute inset-0 z-10 hidden flex-col items-center pt-[100px] opacity-0 transition-opacity duration-500">
-    <div class="flex w-[1060px] items-center justify-between px-2">
-      <span id="l3-step" class="rounded-md border border-majapahit-dark-gold/70 bg-stone-dark/85 px-3 py-1 font-poppins text-[12px] font-bold text-majapahit-light-gold">Ukara 1 / 10</span>
-      <span class="rounded-md bg-stone-dark/80 px-3 py-1 font-poppins text-[11px] text-stone-soft/80">Klik tembung sing salah, banjur tulisen sing bener.</span>
-    </div>
-
-    <div class="l2-tablet mt-3 flex w-[1060px] flex-col items-center px-10 pb-5 pt-5">
-      <div class="l2-tablet-inner flex min-h-[120px] w-full items-center justify-center px-4">
-        <p id="l3-sentence" class="l1-stone-text pointer-events-auto font-local-javanese text-[40px] leading-none whitespace-nowrap"></p>
+  <!-- 4. Papan Pemeriksaan Lembar Rontal Pusaka (tetep katon wutuh sanajan panel keyboard munggah) -->
+  <div id="l3-puzzle" class="absolute inset-0 z-10 hidden flex-col items-center pt-[80px] opacity-0 transition-opacity duration-500">
+    <!-- Baris status + 10 indikator bilah lontar -->
+    <div class="flex w-[1080px] items-center justify-between px-2">
+      <div class="flex items-center gap-3">
+        <span id="l3-step" class="rounded-lg border border-majapahit-gold/70 bg-stone-dark/90 px-3.5 py-1 font-cinzel text-[12.5px] font-bold tracking-wider text-majapahit-light-gold shadow">Lontar 1 / 10</span>
+        <div id="l3-pips" class="flex items-center gap-1.5" aria-hidden="true"></div>
       </div>
-      <p id="l3-latin" class="mt-3 font-poppins text-[15px] font-semibold text-[#2c2924]"></p>
+      <span class="flex items-center gap-2 rounded-lg border border-majapahit-dark-gold/50 bg-stone-dark/85 px-3.5 py-1 font-poppins text-[11px] text-stone-soft/90">
+        <img src="/assets/images/item-kaca-pembesar.webp" alt="" class="h-4 w-4 object-contain" draggable="false" />
+        <span>Klik tembung sing kliru panulisane, banjur tulisen sing bener.</span>
+      </span>
     </div>
 
-    <p id="l3-prompt" class="mt-10 rounded-full border-2 border-majapahit-gold bg-stone-dark/90 px-5 py-2 font-poppins text-[13px] font-bold uppercase tracking-wider text-majapahit-cream shadow-lg">👆 Klik tembung sing salah ing prasasti</p>
+    <!-- Rekal Kayu Jati & Lembar Rontal Pusaka -->
+    <div id="l3-manuscript-card" class="l3-lectern relative mt-2 flex w-[1080px] flex-col items-center overflow-hidden px-8 pb-4 pt-5">
+      <div class="l2-brick-trim pointer-events-none absolute inset-x-0 top-0 h-2.5"></div>
+
+      <!-- Lembar Godhong Lontar Kuno (teks mangsi peteng kontras dhuwur) -->
+      <div id="l3-rontal-leaf" class="l3-rontal-leaf relative flex min-h-[126px] w-full items-center justify-center px-11 py-2">
+        <!-- Bolongan tali rontal kiwa & tengen khas naskah Jawa Kuna -->
+        <span class="l3-rontal-hole left-3.5"></span>
+        <span class="l3-rontal-hole right-3.5"></span>
+        <p id="l3-sentence" class="pointer-events-auto relative z-10 whitespace-nowrap pb-4 pt-2 font-local-javanese text-[38px] leading-none text-[#2b180a]"></p>
+      </div>
+
+      <!-- Transliterasi Latin & Alasan Kaidah Aksara (muncul nalika salah) -->
+      <div class="mt-2.5 flex min-h-[28px] w-full flex-col items-center justify-center gap-1.5 px-2">
+        <p id="l3-latin" class="font-poppins text-[14.5px] font-semibold text-[#f5e7c6] drop-shadow-[0_1px_2px_rgba(0,0,0,.75)]"></p>
+        <div id="l3-reason-box" class="hidden max-w-[960px] flex-wrap items-center justify-center gap-2 rounded-lg border border-majapahit-gold/70 bg-[#22160d]/96 px-3.5 py-1 font-poppins text-[11.5px] text-majapahit-cream shadow-md"></div>
+      </div>
+
+      <div class="l2-brick-trim pointer-events-none absolute inset-x-0 bottom-0 h-2"></div>
+    </div>
+
+    <!-- Petunjuk sadurunge pemain milih tembung -->
+    <div id="l3-prompt" class="mt-8 flex items-center gap-2.5 rounded-full border-2 border-majapahit-gold bg-stone-dark/92 px-5 py-2 shadow-[0_10px_24px_rgba(0,0,0,.7)]">
+      <img src="/assets/images/item-kaca-pembesar.webp" alt="" class="h-6 w-6 object-contain animate-wa-float" draggable="false" />
+      <span class="font-poppins text-[12.5px] font-bold uppercase tracking-wider text-majapahit-cream">Klik tembung sing kliru panulisane ing lembar lontar</span>
+    </div>
   </div>
 
-  <!-- Panel keyboard aksara -->
-  <div id="l3-kb-panel" class="absolute inset-x-0 bottom-0 z-30 hidden h-[318px] translate-y-full transition-transform duration-500 ease-out pointer-events-auto">
-    <div class="l1-board-solid flex h-full w-full gap-5 border-t-4 border-majapahit-gold/90 px-6 pb-4 pt-4 shadow-[0_-14px_44px_rgba(0,0,0,.65)]">
-      <!-- Kiri: tembung sing dipilih + wangsulan -->
-      <div class="flex w-[310px] shrink-0 flex-col gap-2.5">
-        <div class="rounded-xl border border-majapahit-gold/40 bg-stone-dark/90 px-3 py-2">
-          <p class="font-poppins text-[10px] font-bold uppercase tracking-wider text-majapahit-light-gold/90">Tembung sing kok pilih</p>
-          <div class="flex items-center justify-between gap-2">
-            <span id="l3-selected-aksara" class="font-local-javanese whitespace-nowrap pb-4 pt-2 text-[28px] leading-none text-[#f0b5ad]"></span>
-            <span id="l3-selected-latin" class="font-poppins text-[12px] font-semibold text-stone-soft/80"></span>
+  <!-- Panel Meja Panulisan & Keyboard Aksara -->
+  <div id="l3-kb-panel" class="pointer-events-auto absolute inset-x-0 bottom-0 z-30 hidden h-[318px] translate-y-full transition-transform duration-500 ease-out">
+    <div class="l3-scribe-desk flex h-full w-full gap-5 border-t-4 border-majapahit-gold px-6 pb-4 pt-3.5 shadow-[0_-16px_44px_rgba(0,0,0,.78)]">
+      <!-- Kiri: Tembung sing diteliti + Papan Tulis Koreksi -->
+      <div class="flex w-[320px] shrink-0 flex-col gap-2">
+        <div class="rounded-xl border border-[#9e5a42]/65 bg-[#2a1c15]/95 px-3.5 py-2 shadow-inner">
+          <div class="flex items-center justify-between">
+            <p class="flex items-center gap-1.5 font-poppins text-[9.5px] font-bold uppercase tracking-wider text-[#f3c58a]">
+              <img src="/assets/images/item-kaca-pembesar.webp" alt="" class="h-3.5 w-3.5 object-contain" draggable="false" />
+              <span>Tembung sing Diteliti</span>
+            </p>
+            <span id="l3-selected-latin" class="rounded bg-majapahit-gold/20 px-2 py-0.5 font-poppins text-[11px] font-bold text-majapahit-light-gold"></span>
+          </div>
+          <div class="mt-0.5 flex items-center justify-between gap-2">
+            <span id="l3-selected-aksara" class="whitespace-nowrap pb-3.5 pt-1.5 font-local-javanese text-[27px] leading-none text-[#f4a59a] line-through decoration-[#d95f52]/80 decoration-2"></span>
+            <span class="font-poppins text-[9.5px] italic text-stone-soft/55">klik lontar kanggo ganti</span>
           </div>
         </div>
-        <div class="flex flex-1 flex-col rounded-xl border-2 border-majapahit-gold/70 bg-[#241c16] px-3 py-2">
-          <p class="font-poppins text-[10px] font-bold uppercase tracking-wider text-majapahit-light-gold/90">Wangsulanmu</p>
-          <div class="flex flex-1 items-center justify-center">
-            <span id="l3-preview" class="l3-caret font-local-javanese whitespace-nowrap pb-5 pt-2 text-[34px] leading-none text-majapahit-cream"></span>
+
+        <div class="relative flex flex-1 flex-col rounded-xl border-2 border-majapahit-gold/80 bg-gradient-to-b from-[#231912] to-[#1a120d] px-3.5 py-2 shadow-inner">
+          <p class="font-poppins text-[9.5px] font-bold uppercase tracking-wider text-majapahit-light-gold/90">Panulisan sing Bener</p>
+          <div class="relative flex flex-1 items-center justify-center">
+            <span id="l3-preview-placeholder" class="pointer-events-none absolute font-poppins text-[11px] italic text-stone-soft/35">Ketik nganggo keyboard aksara…</span>
+            <span id="l3-preview" class="l3-caret whitespace-nowrap pb-5 pt-2 font-local-javanese text-[33px] leading-none text-majapahit-cream"></span>
           </div>
         </div>
+
         <div class="flex gap-2">
-          <button id="l3-btn-help" class="wa-util h-11 w-11 shrink-0 cursor-pointer text-[16px] font-bold text-majapahit-light-gold" title="Tutorial keyboard">?</button>
-          <button id="l3-btn-check" class="kenney-button h-11 flex-1 cursor-pointer font-poppins text-[13px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100">Priksa ✓</button>
+          <button id="l3-btn-help" type="button" class="wa-util h-11 w-11 shrink-0 cursor-pointer text-[16px] font-bold text-majapahit-light-gold" title="Tutorial keyboard">?</button>
+          <button id="l3-btn-check" type="button" class="kenney-button h-11 flex-1 cursor-pointer font-poppins text-[12.5px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100">Priksa Naskah ✓</button>
         </div>
       </div>
-      <!-- Kanan: keyboard aksara -->
+
+      <!-- Kanan: Keyboard Aksara Jawa -->
       <div id="l3-kb-mount" class="flex flex-1 items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- 5. Penutup Momen Naskah Lontar Gapura Bajang Ratu Pulih & Sumunar -->
+  <div id="l3-finale" class="wa-modal-container z-50 hidden opacity-0 transition-opacity duration-500">
+    <div class="relative flex w-[820px] flex-col items-center rounded-2xl border-2 border-majapahit-gold bg-gradient-to-b from-[#2c1e13]/98 via-[#21160e]/98 to-[#18100a]/98 px-9 pb-7 pt-6 text-center shadow-[0_20px_55px_rgba(0,0,0,.9)]">
+      <div class="pointer-events-none absolute left-1/2 top-[195px] h-[250px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,232,162,.45)_0%,rgba(212,166,74,.15)_52%,transparent_75%)] animate-pulse"></div>
+
+      <span class="rounded-full border border-majapahit-gold/60 bg-majapahit-gold/15 px-4 py-1 font-poppins text-[10.5px] font-bold uppercase tracking-[0.2em] text-majapahit-light-gold">Naskah Pusaka Gapura Bajang Ratu</span>
+      <h2 class="mt-2 font-cinzel text-[25px] font-bold uppercase tracking-wider text-majapahit-cream drop-shadow-[0_2px_10px_rgba(212,166,74,.55)]">Naskah Lontar Wis Pulih!</h2>
+
+      <!-- Naskah Lontar Kerajaan Wutuh -->
+      <div class="relative mt-4 w-[690px]">
+        <div class="l2-scroll-rod flex items-center justify-between px-2">
+          <span class="l2-rod-finial"></span>
+          <span class="l2-rod-finial"></span>
+        </div>
+        <div class="l2-scroll-paper px-8 py-4 shadow-[0_0_32px_rgba(212,166,74,.4)]">
+          <p class="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a3716]">꧁ Piwulang Luhur Gapura Bajang Ratu ꧂</p>
+          <div id="l3-finale-lines" class="mt-2 flex flex-col items-center gap-1 rounded-xl border border-[#8b6331]/45 bg-[#f7ebd0]/70 px-4 py-2.5"></div>
+        </div>
+        <div class="l2-scroll-rod flex items-center justify-between px-2">
+          <span class="l2-rod-finial"></span>
+          <span class="l2-rod-finial"></span>
+        </div>
+      </div>
+
+      <p id="l3-finale-summary" class="mt-4 font-poppins text-[13.5px] font-semibold text-majapahit-light-gold"></p>
+      <p class="mt-1 max-w-[610px] font-poppins text-[12.5px] leading-relaxed text-stone-soft/85">Kabeh cathetan babagan Gapura Bajang Ratu wis katiti priksa lan sinerat trep miturut paugeran aksara Jawa.</p>
+
+      <button id="l3-btn-finale-next" type="button" class="kenney-button mt-5 h-11 w-[250px] cursor-pointer font-poppins text-[12px] font-bold uppercase tracking-widest text-stone-dark transition hover:scale-105 active:scale-95">Deleng Papan Skor ›</button>
     </div>
   </div>
 </div>
